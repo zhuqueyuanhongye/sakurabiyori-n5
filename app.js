@@ -18,6 +18,9 @@ const paths={
 const ic=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`
 const titles=['动词分类与基本形','ます形及相关句型','て形及相关句型 ①','て形相关句型 ②','た形及相关句型','ない形及相关句型','动词活用总结','敬体与简体','简体小句']
 const nums=titles.map((_,i)=>9+i),num=n=>String(n).padStart(2,'0'),lesson=n=>words.filter(x=>x.n===n)
+const verbs=[...lesson(0),...words.filter(x=>x.n!==0&&x.pos.includes('动词'))]
+const wordOrigin=x=>x.n===0?'N5 补充':'第 '+num(x.n)+' 课'
+const verbFilters={all:'全部动词',foundation:'N5 补充',course:'课内动词',one:'一类动词',two:'二类动词',three:'三类动词',again:'待复习',star:'已收藏'}
 const read=()=>{try{return JSON.parse(localStorage.hanabiyori)||{}}catch{return {}}}
 const db={errors:{},runs:{},modes:{},marks:{},stars:{},sessions:{},tests:{},...read()}
 if(db.examVersion!==2){Object.assign(db,{runs:{},tests:{},modes:{},errors:{},examVersion:2})}
@@ -27,7 +30,7 @@ function save(){try{localStorage.hanabiyori=JSON.stringify(db)}catch{toast('浏�
 const active=x=>db.marks[x.w]===1,done=n=>lesson(n).filter(active).length
 function scene(n){if(n===17)return '<div class="scene seashore"></div>';const i=n-9;return `<div class="scene"><img alt="" loading="lazy" decoding="async" fetchpriority="low" src="assets/scenes.webp" style="left:-${(i%2)*100}%;top:${50-(Math.floor(i/2)*100+50)*1.8}%" ></div>`}
 const star=x=>`<button class="icon ${db.stars[x.w]?'gold':''}" data-star="${x.w}" aria-label="${db.stars[x.w]?'取消收藏':'收藏'}">${ic('star')}</button>`
-const sound=x=>`<button class="sound" data-sound="${x.w}" aria-label="播放${x.w}" title="${x.src}">${ic('sound')}</button>`
+const sound=(x,key=x.w)=>`<button class="sound" data-sound="${key}" aria-label="播放${x.w}" title="${x.src}">${ic('sound')}</button>`
 const link=n=>'#cards/'+n
 function home(){
  const last=db.last||9
@@ -37,7 +40,8 @@ function home(){
  <h1>日语复习手帖</h1>
  <p lang="ja">今日も、少しずつ。</p>
  <a class="primary" href="${link(last)}">${db.last?'继续复习':'开始复习'} <em>·</em> 第 ${num(last)} 课 ${ic('arrow')}</a></div></section>
- <section class="sectionHead"><h2><img src="assets/sakura.svg" alt="">课程目录</h2><small>全 ${nums.length} 课　·　${words.length} 个单词</small><div class="toggle">${['grid','list'].map((k,i)=>`<button aria-label="${i?'列表':'卡片'}视图" data-view="${i}" class="${+!!db.list===i?'selected':''}">${ic(k)}</button>`).join('')}</div></section>
+ <a class="verb-entry" href="#verbs"><span class="verb-symbol" lang="ja">動</span><div><h3>动词总复习</h3><small>${verbs.length} 个动词　·　含 ${lesson(0).length} 个 N5 补充动词</small></div><span class="verb-count">已掌握 ${verbs.filter(active).length} / ${verbs.length}</span>${ic('next')}</a>
+ <section class="sectionHead"><h2><img src="assets/sakura.svg" alt="">课程目录</h2><small>全 ${nums.length} 课　·　${words.length-lesson(0).length} 个单词</small><div class="toggle">${['grid','list'].map((k,i)=>`<button aria-label="${i?'列表':'卡片'}视图" data-view="${i}" class="${+!!db.list===i?'selected':''}">${ic(k)}</button>`).join('')}</div></section>
  <section class="courses ${db.list?'list':''}">${nums.map(n=>{
  let d=done(n),len=lesson(n).length
  return `<a class="course" href="${link(n)}">${scene(n)}<b class="num">第 ${num(n)} 课</b><div class="details"><h3>${titles[n-9]}</h3>
@@ -51,10 +55,11 @@ function render(){
  stopAudio();if(dialog.open)dialog.close()
  const parts=location.hash.slice(1).split('/')
  page=parts[0]||'home'; n=Number(parts[1])
- if(!['stars','history'].includes(page)&&!nums.includes(n))page='home'
- if(!['stars','history','home','notes','quiz','cards'].includes(page))page='cards'
- $('nav').innerHTML=[['home','book','复习首页'],['stars','star','单词收藏'],['history','chart','学习记录']].map(([id,k,t])=>`<a class="${page===id?'on':''}" href="#${id}">${ic(k)}${t}</a>`).join('')
+ if(!['verbs','stars','history'].includes(page)&&!nums.includes(n))page='home'
+ if(!['verbs','stars','history','home','notes','quiz','cards'].includes(page))page='cards'
+ $('nav').innerHTML=[['home','book','复习首页'],['verbs','cards','动词复习'],['stars','star','单词收藏'],['history','chart','学习记录']].map(([id,k,t])=>`<a class="${page===id?'on':''}" href="#${id}">${ic(k)}${t}</a>`).join('')
  if(page==='home')home()
+ else if(page==='verbs')verbReview()
  else if(page==='stars')favorites()
  else if(page==='history')historyPage()
  else{
@@ -72,7 +77,28 @@ function render(){
 window.onhashchange=render
 
 const filters={all:'全部单词',class:'课堂词',extra:'课后词',again:'待复习',star:'已收藏'}
-function pool(f){return (n==='stars'?words.filter(x=>db.stars[x.w]):lesson(n)).filter(x=>({all:true,class:!x.after,extra:x.after,again:db.marks[x.w]===-1,star:db.stars[x.w]})[f]).map(x=>x.w)}
+function verbReview(){
+ n='verbs'
+ main.innerHTML=`<section class="sectionHead verb-heading"><h2>${ic('cards')}动词总复习</h2><small>${verbs.length} 个动词　·　已掌握 <span id="verbDone"></span></small></section><section id="content"></section>`
+ session=db.sessions.verbs
+ if(!session||!verbFilters[session.f])return newDeck('all')
+ const valid=pool(session.f)
+ const selected=session.a[session.i]
+ const retained=session.a.filter(w=>valid.includes(w))
+ const added=valid.filter(w=>!retained.includes(w))
+ session.a=session.random?[...retained,...mix(added)]:valid
+ session.i=selected&&session.a.includes(selected)?session.a.indexOf(selected):Math.min(session.i,session.a.length)
+ save()
+ card()
+}
+function pool(f){
+ const source=n==='verbs'?verbs:n==='stars'?words.filter(x=>db.stars[x.w]):lesson(n)
+ return source.filter(x=>({
+  all:true,class:!x.after,extra:x.after,again:db.marks[x.w]===-1,star:db.stars[x.w],
+  foundation:x.n===0,course:x.n!==0,one:x.pos==='一类动词',two:x.pos==='二类动词',
+  three:x.pos==='三类动词'||x.pos==='名词・する动词'
+ })[f]).map(x=>x.w)
+}
 function newDeck(f,random=false){
  let a=pool(f)
  if(random){const first=session?.a[session.i]??a[0];a=mix(a);if(a.length>1&&a[0]===first){const j=1+Math.floor(Math.random()*(a.length-1));[a[0],a[j]]=[a[j],a[0]]}}
@@ -101,7 +127,15 @@ function verbForms(entry){
  const reading=entry.r+(isSuruNoun?'する':'')
  let suffix=base.slice(-1)
  let endings
- if(entry.pos==='一类动词'){
+ if(base.endsWith('来る')){
+  suffix='来る'
+  endings=['来ます','来て','来ない','来た']
+ }else if(base.endsWith('行く')){
+  endings=['きます','って','かない','った']
+ }else if(base==='ある'){
+  suffix='ある'
+  endings=['あります','あって','ない','あった']
+ }else if(entry.pos==='一类动词'){
   endings=godanEndings[suffix]
  }else if(entry.pos==='二类动词'){
   endings=['ます','て','ない','た']
@@ -113,7 +147,7 @@ function verbForms(entry){
  const kanaStem=reading.slice(0,-suffix.length)
  const labels=['原形','ます形','て形','ない形','た形']
  const rows=[suffix,...endings].map((ending,index)=>{
-  const kana=kanaStem===stem?'':kanaStem+ending
+  const kana=base.endsWith('来る')?kanaStem+['くる','きます','きて','こない','きた'][index]:kanaStem===stem?'':kanaStem+ending
   const key=formAudioKey(entry,index)
   const source=key===entry.w?entry.src:'Google 日语合成'
   return `<button type="button" class="form-row" data-sound="${key}" aria-label="播放${labels[index]} ${stem}${ending}" title="${source}">
@@ -128,16 +162,21 @@ function verbForms(entry){
 function card(show=false){
  back=show
  const {a,i,f,random}=session,len=a.length,x=words.find(x=>x.w===a[i])
- if(player && player.dataset.word!==x?.w)stopAudio()
+ const scopes=n==='verbs'?verbFilters:filters
+ if(n==='verbs')$('#verbDone').textContent=verbs.filter(active).length
+ const asVerb=n==='verbs'&&x?.pos==='名词・する动词'
+ const display=asVerb?{...x,w:x.w+'する',r:x.r+'する',pos:'三类动词',src:'Google 日语合成'}:x
+ const soundKey=asVerb?formAudioKey(x,0):x?.w
+ if(player && player.dataset.word!==soundKey)stopAudio()
  const btn=(act,k,t)=>`<button class="light" data-do="${act}">${ic(k)}${t}</button>`
- $('#content').innerHTML=`<div class="study"><div class="bar"><select aria-label="选择词组" id="scope">${Object.keys(filters).filter(k=>n!=='stars'||['all','again'].includes(k)).map(key=>`<option value="${key}" ${f===key?'selected':''}>${filters[key]} · ${pool(key).length}</option>`).join('')}</select>
+ $('#content').innerHTML=`<div class="study"><div class="bar"><select aria-label="选择词组" id="scope">${Object.keys(scopes).filter(k=>n!=='stars'||['all','again'].includes(k)).map(key=>`<option value="${key}" ${f===key?'selected':''}>${scopes[key]} · ${pool(key).length}</option>`).join('')}</select>
  ${random?btn('order','list','恢复顺序'):''}${btn('shuffle','shuffle',random?'重新打乱':'打乱顺序')}</div>
- ${x?`<div class="flash ${back?'flipped':''}"><div class="bar"><small>${n==='stars'?'第 '+num(x.n)+' 课':x.after?'课后练习':'课堂单词'}　${i+1} / ${len}</small>${db.marks[x.w]?`<small>${active(x)?'已掌握':'待复习'}</small>`:''}${star(x)}</div>
- <div class="face"><button class="flip-target" data-do="flip" aria-label="翻转卡片"></button><strong lang="ja">${x.w}</strong>
- ${back?`<div class="kana" lang="ja">${x.r}　<b>${x.t}</b></div><div class="meaning"><small>${x.pos}</small>${x.m}</div>
+ ${x?`<div class="flash ${back?'flipped':''}"><div class="bar"><small>${n==='stars'||n==='verbs'?wordOrigin(x):x.after?'课后练习':'课堂单词'}　${i+1} / ${len}</small>${db.marks[x.w]?`<small>${active(x)?'已掌握':'待复习'}</small>`:''}${star(x)}</div>
+ <div class="face"><button class="flip-target" data-do="flip" aria-label="翻转卡片"></button><strong lang="ja">${display.w}</strong>
+ ${back?`<div class="kana" lang="ja">${display.r}　<b>${display.t}</b></div><div class="meaning"><small>${display.pos}</small>${x.m}</div>
  ${verbForms(x)}
  <div class="example"><div lang="ja">${x.j}</div><span>${x.c}</span></div>${x.w==='段階'?'<small>易混词　階段（かいだん）才是楼梯。</small>':''}`:'<span class="flipHint">'+ic('flip')+' 点击翻面查看释义</span>'}</div>
- <div class="listen">${sound(x)}<span class="audio-status" data-audio-status="${x.w}" role="status">${player?.dataset.word===x.w&&!player.paused&&!player.ended?'播放中…':'播放发音'}</span>${back?`<small>${x.src}</small>`:''}</div></div>
+ <div class="listen">${sound(display,soundKey)}<span class="audio-status" data-audio-status="${soundKey}" role="status">${player?.dataset.word===soundKey&&!player.paused&&!player.ended?'播放中…':'播放发音'}</span>${back?`<small>${display.src}</small>`:''}</div></div>
  <div class="controls"><button data-do="prev" aria-label="上一个" ${i===0?'disabled':''}>${ic('prev')}</button>
  <button class="retry" data-do="again">${ic('flip')}再复习</button><button class="primary" data-do="yes">${ic('check')}已掌握</button><button data-do="next" aria-label="下一个">${ic('next')}</button></div>
  <p class="hint">← → 切换单词　 ·　 空格翻面　 ·　 R 播放读音</p>`:
@@ -145,7 +184,7 @@ function card(show=false){
  ${btn('restart','cards','复习全部')}${pool('again').length?btn('weak','flip','复习薄弱词'):''}${len?btn('prev','prev','返回上一张'):''}</div>`}</div>`
  $('#scope').onchange=e=>newDeck(e.target.value,random)
  if(back&&x?.pos.includes('动词'))loadAudioPack(formAudioKey(x,1))
- if(x)loadAudioPack(x.w).then(ready=>{
+ if(x)loadAudioPack(soundKey).then(ready=>{
   if(ready && session?.a[session.i]===x.w && a[i+1])loadAudioPack(a[i+1])
  })
 }
@@ -251,21 +290,21 @@ document.addEventListener('click',e=>{
  document.querySelectorAll('[data-star]').forEach(el=>{if(el.dataset.star===d.star)el.outerHTML=star({w:d.star})})
  syncStars(d.star)
  if(page==='stars')favorites()
- else if(page==='cards'&&session.f==='star')card()
- else if(page==='cards')$('#scope option[value=star]').textContent='已收藏 · '+pool('star').length
+ else if(['cards','verbs'].includes(page)&&session.f==='star')card()
+ else if(['cards','verbs'].includes(page))$('#scope option[value=star]').textContent='已收藏 · '+pool('star').length
  }
 })
 document.onkeydown=e=>{
  if(e.key===' '&&e.target.closest('.form-row'))return
- if(!['cards','stars'].includes(page)||!session||dialog.open||e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return
+ if(!['cards','stars','verbs'].includes(page)||!session||dialog.open||e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return
  const op={ArrowLeft:'prev',ArrowRight:'next',' ':'flip'}[e.key]
  if(op){e.preventDefault();action(op)}
- if(e.key.toLowerCase()==='r')play(session.a[session.i])
+ if(e.key.toLowerCase()==='r')play($('.listen [data-sound]')?.dataset.sound)
 }
 function syncStars(w){
  for(const [key,s] of Object.entries(db.sessions)){
  if(key!=='stars'&&s.f!=='star')continue
- if(key!=='stars'&&!lesson(+key).some(x=>x.w===w))continue
+ if(key!=='stars'&&!(key==='verbs'?verbs:lesson(+key)).some(x=>x.w===w))continue
  const at=s.a.indexOf(w)
  if(!db.stars[w]&&at>=0){
  s.a.splice(at,1)
@@ -309,13 +348,16 @@ $('#search').onclick=()=>{
  field.focus()
  field.oninput=()=>{
  const term=field.value.trim()
- const hits=term?words.filter(x=>[x.w,x.r,x.m].some(v=>v.includes(term))):[]
- $('#results').innerHTML=hits.map(x=>`<div class="row"><button class="jump" data-jump="${x.w}"><b>${x.w}</b><small>第 ${num(x.n)} 课 · ${x.m}</small></button>${sound(x)}${star(x)}</div>`).join('')||(term?'<p>没有找到匹配的单词</p>':'')
+ const hits=term?words.filter(x=>[x.w,x.r,x.m,...(x.pos==='名词・する动词'?[x.w+'する',x.r+'する']:[])].some(v=>v.includes(term))):[]
+ hits.sort((a,b)=>Number(b.w===term||b.r===term)-Number(a.w===term||a.r===term))
+ $('#results').innerHTML=hits.map(x=>`<div class="row"><button class="jump" data-jump="${x.w}"><b>${x.w}</b><small>${wordOrigin(x)} · ${x.m}</small></button>${sound(x)}${star(x)}</div>`).join('')||(term?'<p>没有找到匹配的单词</p>':'')
  document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
  const x=words.find(y=>y.w===b.dataset.jump)
- const a=lesson(x.n).map(y=>y.w)
- db.sessions[x.n]={a,i:a.indexOf(x.w),f:'all',random:false};save()
- if(location.hash===link(x.n))render();else location.hash=link(x.n)
+ const useVerbs=x.n===0||(page==='verbs'&&verbs.includes(x))
+ const a=(useVerbs?verbs:lesson(x.n)).map(y=>y.w)
+ const route=useVerbs?'#verbs':link(x.n)
+ db.sessions[useVerbs?'verbs':x.n]={a,i:a.indexOf(x.w),f:'all',random:false};save()
+ if(location.hash===route)render();else location.hash=route
  })
  }
 }
@@ -324,5 +366,5 @@ $('#info').onclick=()=>popup('复习指南',`<p>点卡片或按空格翻面，�
  <h3>音调怎么看？</h3><p>⓪ 是平板型，后接助词时不降。① 表示在第一拍后下降，② 表示在第二拍后下降，以此类推。并列数字表示多种读法。小っ、ん、长音各占一拍，きゅ等拗音算一拍。</p>
  <h3>动词活用</h3><p>翻面后，点任意一行听该形式的读音。原形沿用词卡录音，名词加する的原形及其他变形使用 Google 日语合成示范。</p>
  <h3>发音来源</h3><p>音调主要沿用课堂标注。「いっしょに」按一緒标注，「気が付く」分词标示。词典示范的音调可能与卡背的某个变体不同。</p>
- <p>184 段来自 <a href="https://jisho.org/" target="_blank">Jisho</a>，17 段来自东京大学 <a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/chi/pages/home" target="_blank">OJAD</a>，65 段为 Google 日语合成示范。卡背标注各词来源。仅供个人复习。</p>`)
+ <p>原课词卡有 184 段来自 <a href="https://jisho.org/" target="_blank">Jisho</a>，17 段来自东京大学 <a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/chi/pages/home" target="_blank">OJAD</a>，65 段为 Google 日语合成示范。N5 补充卡使用日语合成语音，按常用场景选词，音调参考 UniDic。仅供个人复习。</p>`)
 render()

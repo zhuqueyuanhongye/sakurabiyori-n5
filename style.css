@@ -215,3 +215,26 @@ main{padding:18px 0 45px}.hero{border-radius:19px}.intro{padding:185px 20px 20px
 .audio-status{font-size:14px;color:#a63d58;min-width:6em;text-align:left;cursor:default}
 .sound.playing{background:#ffdbe5!important;color:#af3456;box-shadow:0 0 0 3px #ffedf3}
 @media(max-width:700px){.listen{flex-wrap:wrap;gap:8px}.audio-status{font-size:13px}}
+
+.verb-entry{margin-top:20px;padding:16px 24px;display:flex;gap:16px;align-items:center;border:1px solid #eedbe0;border-radius:18px;background:linear-gradient(104deg,#fff5f6,#fff 65%);box-shadow:var(--shadow)}
+.verb-symbol{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#ffe1e9;color:#b33459;font:600 25px "Yu Mincho",serif}
+.verb-entry h3{font-size:18px;line-height:1.5}
+.verb-entry .verb-count{margin-left:auto;font-size:14px;color:#8f495e}
+.verb-entry>svg,.verb-heading svg{color:#ce5576}
+.verb-heading{max-width:740px;margin:0 auto 18px;justify-content:space-between}
+@media(min-width:701px) and (max-width:1020px){nav{gap:15px}nav a{font-size:14px;gap:4px}nav svg{display:none}}
+@media(max-width:700px){
+ nav{gap:4px;justify-content:space-between}
+ nav a{font-size:13px;gap:4px}
+ .verb-entry{margin-top:14px;padding:12px;gap:10px}
+ .verb-entry h3{font-size:16px}
+ .verb-entry small{font-size:12px}
+ .verb-symbol{width:40px;height:40px;font-size:22px}
+ .verb-entry .verb-count{display:none}
+ .verb-entry>svg{margin-left:auto}
+ .verb-heading{margin:0 0 14px}
+ .bar #scope{min-width:0}
+ .bar .light{white-space:nowrap}
+}
+@media(max-width:369px){nav a svg{display:none}.verb-heading small{font-size:10px}}
+
