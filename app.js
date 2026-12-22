@@ -90,6 +90,10 @@ const godanEndings={
  む:['みます','んで','まない','んだ'],
  る:['ります','って','らない','った']
 }
+function formAudioKey(entry,index){
+ if(index===0&&entry.pos!=='名词・する动词')return entry.w
+ return 'v'+String(words.indexOf(entry)).padStart(3,'0')+'-'+index
+}
 function verbForms(entry){
  if(!entry.pos.includes('动词'))return ''
  const isSuruNoun=entry.pos==='名词・する动词'
@@ -109,8 +113,15 @@ function verbForms(entry){
  const kanaStem=reading.slice(0,-suffix.length)
  const labels=['原形','ます形','て形','ない形','た形']
  const rows=[suffix,...endings].map((ending,index)=>{
-  const kana=kanaStem===stem?'':`<span class="form-kana" lang="ja">${kanaStem}${ending}</span>`
-  return `<span class="form-row"><span class="form-label">${labels[index]}</span><span class="form-word" lang="ja">${stem}<b>${ending}</b></span>${kana}</span>`
+  const kana=kanaStem===stem?'':kanaStem+ending
+  const key=formAudioKey(entry,index)
+  const source=key===entry.w?entry.src:'Google 日语合成'
+  return `<button type="button" class="form-row" data-sound="${key}" aria-label="播放${labels[index]} ${stem}${ending}" title="${source}">
+   <span class="form-label">${labels[index]}</span>
+   <span class="form-word" lang="ja">${stem}<b>${ending}</b></span>
+   <span class="form-kana" lang="ja">${kana}</span>
+   <span class="form-speaker">${ic('sound')}</span>
+  </button>`
  })
  return `<span class="verb-forms" aria-label="动词活用">${rows.join('')}</span>`
 }
@@ -122,10 +133,10 @@ function card(show=false){
  $('#content').innerHTML=`<div class="study"><div class="bar"><select aria-label="选择词组" id="scope">${Object.keys(filters).filter(k=>n!=='stars'||['all','again'].includes(k)).map(key=>`<option value="${key}" ${f===key?'selected':''}>${filters[key]} · ${pool(key).length}</option>`).join('')}</select>
  ${random?btn('order','list','恢复顺序'):''}${btn('shuffle','shuffle',random?'重新打乱':'打乱顺序')}</div>
  ${x?`<div class="flash ${back?'flipped':''}"><div class="bar"><small>${n==='stars'?'第 '+num(x.n)+' 课':x.after?'课后练习':'课堂单词'}　${i+1} / ${len}</small>${db.marks[x.w]?`<small>${active(x)?'已掌握':'待复习'}</small>`:''}${star(x)}</div>
- <button class="face" data-do="flip" aria-label="翻转卡片"><strong lang="ja">${x.w}</strong>
+ <div class="face"><button class="flip-target" data-do="flip" aria-label="翻转卡片"></button><strong lang="ja">${x.w}</strong>
  ${back?`<div class="kana" lang="ja">${x.r}　<b>${x.t}</b></div><div class="meaning"><small>${x.pos}</small>${x.m}</div>
  ${verbForms(x)}
- <div class="example"><div lang="ja">${x.j}</div><span>${x.c}</span></div>${x.w==='段階'?'<small>易混词　階段（かいだん）才是楼梯。</small>':''}`:'<span class="flipHint">'+ic('flip')+' 点击翻面查看释义</span>'}</button>
+ <div class="example"><div lang="ja">${x.j}</div><span>${x.c}</span></div>${x.w==='段階'?'<small>易混词　階段（かいだん）才是楼梯。</small>':''}`:'<span class="flipHint">'+ic('flip')+' 点击翻面查看释义</span>'}</div>
  <div class="listen">${sound(x)}<span class="audio-status" data-audio-status="${x.w}" role="status">${player?.dataset.word===x.w&&!player.paused&&!player.ended?'播放中…':'播放发音'}</span>${back?`<small>${x.src}</small>`:''}</div></div>
  <div class="controls"><button data-do="prev" aria-label="上一个" ${i===0?'disabled':''}>${ic('prev')}</button>
  <button class="retry" data-do="again">${ic('flip')}再复习</button><button class="primary" data-do="yes">${ic('check')}已掌握</button><button data-do="next" aria-label="下一个">${ic('next')}</button></div>
@@ -133,6 +144,7 @@ function card(show=false){
  `<div class="panel empty"><h2>${len?'本轮结束':'这组还没有单词'}</h2><p>已掌握 ${pool('all').filter(w=>db.marks[w]===1).length} / ${pool('all').length}　 ·　 待复习 ${pool('again').length}</p>
  ${btn('restart','cards','复习全部')}${pool('again').length?btn('weak','flip','复习薄弱词'):''}${len?btn('prev','prev','返回上一张'):''}</div>`}</div>`
  $('#scope').onchange=e=>newDeck(e.target.value,random)
+ if(back&&x?.pos.includes('动词'))loadAudioPack(formAudioKey(x,1))
  if(x)loadAudioPack(x.w).then(ready=>{
   if(ready && session?.a[session.i]===x.w && a[i+1])loadAudioPack(a[i+1])
  })
@@ -151,7 +163,10 @@ function audioStatus(word,message,playing=false){
   if(label.dataset.audioStatus===word)label.textContent=message
  })
  document.querySelectorAll('[data-sound]').forEach(button=>{
-  if(button.dataset.sound===word)button.classList.toggle('playing',playing)
+  if(button.dataset.sound===word){
+   button.classList.toggle('playing',playing)
+   button.classList.remove('preparing')
+  }
  })
 }
 function stopAudio(){
@@ -170,7 +185,15 @@ function play(w){
  audio.preload='auto'
  player=audio
  let version=0,began=false,usingPack=false,networkFailed=false,packFailed=false
- const status=(message,playing=false)=>{if(player===audio)audioStatus(w,message,playing)}
+ const status=(message,playing=false)=>{
+  if(player!==audio)return
+  audioStatus(w,message,playing)
+  const row=document.querySelector('.form-row[data-sound="'+w+'"]')
+  if(row){
+   row.classList.toggle('preparing',message.startsWith('正在')||message.startsWith('加载较慢'))
+   if(message==='请再点一次喇叭'||message.startsWith('加载较慢'))toast(message)
+  }
+ }
  function reportFailure(){
   status('加载失败，请重试')
   toast('音频加载失败，请再点一次')
@@ -233,6 +256,7 @@ document.addEventListener('click',e=>{
  }
 })
 document.onkeydown=e=>{
+ if(e.key===' '&&e.target.closest('.form-row'))return
  if(!['cards','stars'].includes(page)||!session||dialog.open||e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return
  const op={ArrowLeft:'prev',ArrowRight:'next',' ':'flip'}[e.key]
  if(op){e.preventDefault();action(op)}
@@ -298,6 +322,7 @@ $('#search').onclick=()=>{
 $('#info').onclick=()=>popup('复习指南',`<p>点卡片或按空格翻面，左右方向键换词，R 键重听。点击星星收藏单词，再到「单词收藏」跨课复习。</p>
  <p>「再复习」会将词加入本课待复习组。「已掌握」会更新课程进度。打乱只改变当前组的顺序，浏览器会保存进度。</p>
  <h3>音调怎么看？</h3><p>⓪ 是平板型，后接助词时不降。① 表示在第一拍后下降，② 表示在第二拍后下降，以此类推。并列数字表示多种读法。小っ、ん、长音各占一拍，きゅ等拗音算一拍。</p>
+ <h3>动词活用</h3><p>翻面后，点任意一行听该形式的读音。原形沿用词卡录音，名词加する的原形及其他变形使用 Google 日语合成示范。</p>
  <h3>发音来源</h3><p>音调主要沿用课堂标注。「いっしょに」按一緒标注，「気が付く」分词标示。词典示范的音调可能与卡背的某个变体不同。</p>
  <p>184 段来自 <a href="https://jisho.org/" target="_blank">Jisho</a>，17 段来自东京大学 <a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/chi/pages/home" target="_blank">OJAD</a>，65 段为 Google 日语合成示范。卡背标注各词来源。仅供个人复习。</p>`)
 render()

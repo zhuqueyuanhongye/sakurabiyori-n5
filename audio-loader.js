@@ -5,6 +5,8 @@ function registerPronunciationPack(clips){
  Object.assign(audioClips,clips)
 }
 function packForWord(word){
+ const verbMatch=/^(v\d{3})-[0-4]$/.exec(word)
+ if(verbMatch)return verbMatch[1]
  const listeningMatch=/^L(\d+)-(\d+)$/.exec(word)
  if(listeningMatch)return 'listen-'+listeningMatch[1].padStart(2,'0')+'-'+listeningMatch[2]
  const entry=words.find(item=>item.w===word)
