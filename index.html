@@ -243,6 +243,77 @@ main{padding:18px 0 45px}.hero{border-radius:19px}.intro{padding:185px 20px 20px
 }
 @media(max-width:369px){nav a svg{display:none}.verb-heading small{font-size:10px}}
 
+
+/* Listening and supplementary verbs */
+.practice-links,.modes,.priority-grid,.ear-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.practice-links{grid-template-columns:3fr 2fr}
+.ear-link{background:linear-gradient(110deg,#eaf7f6,white);border-color:#d5eae7}
+.ear-link>svg{margin-left:auto;color:#357a79}
+.ear-link .verb-symbol,.modes button:last-child .verb-symbol{background:#d5efec;color:#28716e}
+.priority-tag,.ear-kind{padding:3px 8px;border-radius:7px;color:#a13f5b;background:#ffe9ee;font-size:12px}
+.focus-line{display:flex;align-items:center;gap:16px;padding:10px 16px;background:#ffeef1;border-radius:12px;color:#a03659;font-size:14px;margin-bottom:14px}
+.focus-line button,.focus-line a{min-height:30px;gap:3px}
+#focus-list{font-weight:600;margin-right:auto}
+.priority-grid{margin:10px auto 20px;gap:8px}
+.priority-grid button{background:#fff7f8;align-items:flex-start;flex-direction:column;text-align:left;gap:1px;padding:8px 12px;border-radius:12px}
+.priority-grid button:hover{background:#ffebef}
+.ear{max-width:650px}
+.ear .sectionHead{margin-top:0;justify-content:space-between}
+.ear .sectionHead svg{color:#d24f70}
+.modes button{border:1px solid var(--line);padding:22px 6px;flex-direction:column;background:white;border-radius:18px;gap:4px}
+.modes button strong{font-size:18px;margin-top:6px}
+.modes button[aria-pressed=true]{border-color:#ec7590;box-shadow:inset 0 0 0 1px #ec7590;background:#fff4f6}
+.modes button:last-child[aria-pressed=true]{border-color:#64a49f;box-shadow:inset 0 0 0 1px #64a49f;background:#f1fbfa}
+.ear-config{display:grid;gap:14px}
+.ear-config label{display:grid;grid-template-columns:26% 1fr;align-items:center}
+.ear-config select{min-width:0;width:100%;color:#464961;background:#fffafa}
+.ear-config small,.ear-card{text-align:center}
+.ear-config .primary{margin-top:8px}
+.ear .progress{margin-top:12px}
+.ear-card{position:relative;padding:48px 24px 30px}
+.ear-play{margin:8px auto 19px;background:linear-gradient(125deg,#ff93a1,#e85678);width:98px;height:98px;box-shadow:0 0 0 10px #fff1f4,0 0 0 18px #fffbfb;border-radius:50%;color:white;font-size:36px}
+.ear-play:hover{color:white}
+.ear-play.playing{box-shadow:0 0 0 12px #ffdae3,0 0 0 22px #fff1f5}
+.ear-card [role=status]{display:block;font-size:13px;color:#a93e5d}
+#ear-answer p{color:#66697e;margin:22px 0}
+#ear-reveal{margin:auto;width:min(100%,360px)}
+.revealed{padding-top:18px}
+.revealed .ear-play{width:56px;height:56px;font-size:23px;margin:0 auto 10px;box-shadow:0 0 0 6px #fff1f4}
+.answer-meta{position:absolute;left:18px;right:18px;top:14px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.answer-meta .icon{pointer-events:auto}
+.answer-meta b{display:block;margin-top:3px}
+.ear-kind{display:inline-block;margin-top:12px}
+#ear-answer>strong{display:block;font-size:clamp(26px,7vw,38px);line-height:1.45;margin:8px auto 0}
+.base-sound{margin:8px auto;color:#32746c;font-size:15px;padding:5px 10px;background:#edf8f6;border-radius:10px}
+#ear-answer h3{margin:8px 0}
+.ear-actions{margin:18px auto;max-width:420px}
+.ear-actions button{padding:12px 4px}
+.ear .example{margin:auto;font-size:17px}
+.ear .example span{display:block}
+@media(max-width:850px){
+ .practice-links{grid-template-columns:1fr;gap:0}
+ .practice-links .verb-entry>svg{margin-left:auto}
+ .practice-links .verb-count{display:none}
+}
+@media(max-width:700px){
+ .modes{gap:9px}
+ .modes button{padding:16px 3px}
+ .modes button strong{font-size:16px}
+ .modes small{font-size:11px}
+ .ear-config select{padding:10px 6px;font-size:14px}
+ .ear-config label{font-size:14px}
+ .focus-line{padding:5px 9px;font-size:13px;gap:12px}
+ .priority-grid button{padding:8px}
+ .priority-grid small{font-size:12px}
+ .ear-card{padding:35px 12px 20px}
+ .ear-card.revealed{padding-top:18px}
+ .answer-meta{left:12px;right:12px}
+ .priority-tag{padding:2px 4px;font-size:11px}
+ .flash .bar small{font-size:12px}
+ .dlg{padding:16px}
+}
+@media(max-width:365px){.focus-line{gap:7px;font-size:12px}.modes small{font-size:10px}.flash .bar small{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -6009,7 +6080,7 @@ const $=s=>document.querySelector(s),main=$('main'),dialog=$('dialog')
 const paths={
  book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
  star:'m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z',
- chart:'M4 20V10m7 10V4m7 16v-7',
+ headphones:'M3 16v-4a9 9 0 0 1 18 0v4M3 14q0-2 2-2h2v9H5q-2 0-2-2Zm18 0q0-2-2-2h-2v9h2q2 0 2-2Z',
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
  help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3h.01',
  arrow:'M4 12h16m-6-6 6 6-6 6',next:'m9 6 6 6-6 6',prev:'m15 6-6 6 6 6',
@@ -6026,8 +6097,17 @@ const ic=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/>
 const titles=['动词分类与基本形','ます形及相关句型','て形及相关句型 ①','て形相关句型 ②','た形及相关句型','ない形及相关句型','动词活用总结','敬体与简体','简体小句']
 const nums=titles.map((_,i)=>9+i),num=n=>String(n).padStart(2,'0'),lesson=n=>words.filter(x=>x.n===n)
 const verbs=[...lesson(0),...words.filter(x=>x.n!==0&&x.pos.includes('动词'))]
-const wordOrigin=x=>x.n===0?'N5 补充':'第 '+num(x.n)+' 课'
-const verbFilters={all:'全部动词',foundation:'N5 补充',course:'课内动词',one:'一类动词',two:'二类动词',three:'三类动词',again:'待复习',star:'已收藏'}
+const priorityGroups=[
+ ['基础表达','する ある いる 要る できる なる 分かる 会う かかる 困る'],
+ ['出行与方向','来る 行く 帰る 入る 着く 渡る 曲がる 止まる 戻る 通る'],
+ ['日常与时间','起きる 食べる 休む 働く 始まる 始める 終わる 開く 閉まる 閉める'],
+ ['购物与往来','買う 売る 貸す 借りる 渡す あげる くれる もらう 送る 迎える'],
+ ['学习与交流','読む 書く 教える 習う 覚える 勉強する 電話する 頼む 呼ぶ 答える']
+]
+const priorityWords=priorityGroups.flatMap(([,group])=>group.split(' '))
+const isPriority=x=>x.n===0&&priorityWords.includes(x.w)
+const wordOrigin=x=>x.n===0?(isPriority(x)?'N5 补充 <b class="priority-tag">优先背</b>':'N5 补充'):'第 '+num(x.n)+' 课'
+const verbFilters={all:'全部动词',priority:'补充优先背',foundation:'N5 补充',course:'课内动词',one:'一类动词',two:'二类动词',three:'三类动词',again:'待复习',star:'已收藏'}
 const read=()=>{try{return JSON.parse(localStorage.hanabiyori)||{}}catch{return {}}}
 const db={errors:{},runs:{},modes:{},marks:{},stars:{},sessions:{},tests:{},...read()}
 if(db.examVersion!==2){Object.assign(db,{runs:{},tests:{},modes:{},errors:{},examVersion:2})}
@@ -6047,7 +6127,8 @@ function home(){
  <h1>日语复习手帖</h1>
  <p lang="ja">今日も、少しずつ。</p>
  <a class="primary" href="${link(last)}">${db.last?'继续复习':'开始复习'} <em>·</em> 第 ${num(last)} 课 ${ic('arrow')}</a></div></section>
- <a class="verb-entry" href="#verbs"><span class="verb-symbol" lang="ja">動</span><div><h3>动词总复习</h3><small>${verbs.length} 个动词　·　含 ${lesson(0).length} 个 N5 补充动词</small></div><span class="verb-count">已掌握 ${verbs.filter(active).length} / ${verbs.length}</span>${ic('next')}</a>
+ <div class="practice-links"><a class="verb-entry" href="#verbs"><span class="verb-symbol" lang="ja">動</span><div><h3>动词总复习</h3><small>${verbs.length} 个动词　·　含 ${lesson(0).length} 个 N5 补充动词</small></div><span class="verb-count">已掌握 ${verbs.filter(active).length} / ${verbs.length}</span>${ic('next')}</a>
+ <a class="verb-entry ear-link" href="#listen"><span class="verb-symbol">${ic('headphones')}</span><div><h3>盲听</h3><small>动词变形　·　全部单词</small></div>${ic('next')}</a></div>
  <section class="sectionHead"><h2><img src="assets/sakura.svg" alt="">课程目录</h2><small>全 ${nums.length} 课　·　${words.length-lesson(0).length} 个单词</small><div class="toggle">${['grid','list'].map((k,i)=>`<button aria-label="${i?'列表':'卡片'}视图" data-view="${i}" class="${+!!db.list===i?'selected':''}">${ic(k)}</button>`).join('')}</div></section>
  <section class="courses ${db.list?'list':''}">${nums.map(n=>{
  let d=done(n),len=lesson(n).length
@@ -6062,13 +6143,13 @@ function render(){
  stopAudio();if(dialog.open)dialog.close()
  const parts=location.hash.slice(1).split('/')
  page=parts[0]||'home'; n=Number(parts[1])
- if(!['verbs','stars','history'].includes(page)&&!nums.includes(n))page='home'
- if(!['verbs','stars','history','home','notes','quiz','cards'].includes(page))page='cards'
- $('nav').innerHTML=[['home','book','复习首页'],['verbs','cards','动词复习'],['stars','star','单词收藏'],['history','chart','学习记录']].map(([id,k,t])=>`<a class="${page===id?'on':''}" href="#${id}">${ic(k)}${t}</a>`).join('')
+ if(!['verbs','stars','listen'].includes(page)&&!nums.includes(n))page='home'
+ if(!['verbs','stars','listen','home','notes','quiz','cards'].includes(page))page='cards'
+ $('nav').innerHTML=[['home','book','复习首页'],['verbs','cards','动词复习'],['stars','star','单词收藏'],['listen','headphones','盲听']].map(([id,k,t])=>`<a class="${page===id?'on':''}" href="#${id}">${ic(k)}${t}</a>`).join('')
  if(page==='home')home()
- else if(page==='verbs')verbReview()
+ else if(page==='verbs')verbReview(parts[1])
  else if(page==='stars')favorites()
- else if(page==='history')historyPage()
+ else if(page==='listen')listenSetup(parts[1]==='priority'?'priority':'all')
  else{
  db.last=n;save()
  main.innerHTML=`<div class="crumb"><a href="#home">${ic('prev')}课程目录</a></div>
@@ -6084,10 +6165,15 @@ function render(){
 window.onhashchange=render
 
 const filters={all:'全部单词',class:'课堂词',extra:'课后词',again:'待复习',star:'已收藏'}
-function verbReview(){
+function verbReview(route){
  n='verbs'
- main.innerHTML=`<section class="sectionHead verb-heading"><h2>${ic('cards')}动词总复习</h2><small>${verbs.length} 个动词　·　已掌握 <span id="verbDone"></span></small></section><section id="content"></section>`
+ main.innerHTML=`<section class="sectionHead verb-heading"><h2>${ic('cards')}动词总复习</h2><small>${verbs.length} 个动词　·　已掌握 <span id="verbDone"></span></small></section>
+ <div class="study focus-line"><button id="focus-list">补充优先背 · ${priorityWords.length} 词清单 ${ic('next')}</button><button id="focus-cards">翻卡</button><a href="#listen/priority">${ic('headphones')}盲听</a></div>
+ <section id="content"></section>`
+ $('#focus-list').onclick=priorityList
+ $('#focus-cards').onclick=()=>newDeck('priority')
  session=db.sessions.verbs
+ if(route==='priority'&&session?.f!=='priority')return newDeck('priority')
  if(!session||!verbFilters[session.f])return newDeck('all')
  const valid=pool(session.f)
  const selected=session.a[session.i]
@@ -6098,7 +6184,20 @@ function verbReview(){
  save()
  card()
 }
+function priorityList(){
+ popup('补充优先背 · '+priorityWords.length+' 词',`<p>从 ${lesson(0).length} 个补充动词中，按日常对话的用途和听力中容易混淆的用法选出。点词直接复习。</p>`+
+ priorityGroups.map(([name,group])=>`<h3>${name}</h3><div class="priority-grid">${group.split(' ').map(w=>{
+  const x=words.find(v=>v.w===w)
+  return `<button data-focus="${w}"><strong lang="ja">${w}</strong><small>${x.r} · ${x.m}</small></button>`
+ }).join('')}</div>`).join(''))
+ document.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{
+  dialog.close()
+  newDeck('priority',false,priorityWords.indexOf(b.dataset.focus))
+  window.scrollTo(0,0)
+ })
+}
 function pool(f){
+ if(n==='verbs'&&f==='priority')return priorityWords.slice()
  const source=n==='verbs'?verbs:n==='stars'?words.filter(x=>db.stars[x.w]):lesson(n)
  return source.filter(x=>({
   all:true,class:!x.after,extra:x.after,again:db.marks[x.w]===-1,star:db.stars[x.w],
@@ -6106,10 +6205,11 @@ function pool(f){
   three:x.pos==='三类动词'||x.pos==='名词・する动词'
  })[f]).map(x=>x.w)
 }
-function newDeck(f,random=false){
+function newDeck(f,random=false,start=0){
+ if(n==='verbs'&&location.hash==='#verbs/priority'&&f!=='priority')history.replaceState(null,'','#verbs')
  let a=pool(f)
  if(random){const first=session?.a[session.i]??a[0];a=mix(a);if(a.length>1&&a[0]===first){const j=1+Math.floor(Math.random()*(a.length-1));[a[0],a[j]]=[a[j],a[0]]}}
- db.sessions[n]=session={f,random,a,i:0};save();card()
+ db.sessions[n]=session={f,random,a,i:start};save();card()
 }
 // Each ending gives the ます, て, ない and た forms, in that order.
 const godanEndings={
@@ -6127,8 +6227,8 @@ function formAudioKey(entry,index){
  if(index===0&&entry.pos!=='名词・する动词')return entry.w
  return 'v'+String(words.indexOf(entry)).padStart(3,'0')+'-'+index
 }
-function verbForms(entry){
- if(!entry.pos.includes('动词'))return ''
+const formLabels=['原形','ます形','て形','ない形','た形']
+function conjugations(entry){
  const isSuruNoun=entry.pos==='名词・する动词'
  const base=entry.w+(isSuruNoun?'する':'')
  const reading=entry.r+(isSuruNoun?'する':'')
@@ -6152,13 +6252,18 @@ function verbForms(entry){
  }
  const stem=base.slice(0,-suffix.length)
  const kanaStem=reading.slice(0,-suffix.length)
- const labels=['原形','ます形','て形','ない形','た形']
- const rows=[suffix,...endings].map((ending,index)=>{
+ return [suffix,...endings].map((ending,index)=>{
   const kana=base.endsWith('来る')?kanaStem+['くる','きます','きて','こない','きた'][index]:kanaStem===stem?'':kanaStem+ending
   const key=formAudioKey(entry,index)
+  return {stem,ending,kana,key,label:formLabels[index],text:stem+ending,reading:kana||stem+ending}
+ })
+}
+function verbForms(entry){
+ if(!entry.pos.includes('动词'))return ''
+ const rows=conjugations(entry).map(({stem,ending,kana,key,label})=>{
   const source=key===entry.w?entry.src:'Google 日语合成'
-  return `<button type="button" class="form-row" data-sound="${key}" aria-label="播放${labels[index]} ${stem}${ending}" title="${source}">
-   <span class="form-label">${labels[index]}</span>
+  return `<button type="button" class="form-row" data-sound="${key}" aria-label="播放${label} ${stem}${ending}" title="${source}">
+   <span class="form-label">${label}</span>
    <span class="form-word" lang="ja">${stem}<b>${ending}</b></span>
    <span class="form-kana" lang="ja">${kana}</span>
    <span class="form-speaker">${ic('sound')}</span>
@@ -6337,12 +6442,98 @@ function favorites(){
  }else if(!session||!session.a.length)newDeck('all')
  else card()
 }
-function historyPage(){
- const count=words.filter(active).length
- main.innerHTML=`<h2>${ic('chart')}学习记录</h2>
- <div class="metrics">${[['已掌握',count],['待复习',words.filter(x=>db.marks[x.w]===-1).length],['未标记',words.filter(x=>!db.marks[x.w]).length]].map(([title,value])=>`<div class="panel"><small>${title}</small><h2>${value}</h2></div>`).join('')}</div>
- ${nums.map(i=>`<a class="panel row" href="${link(i)}"><div class="thumb">${scene(i)}</div><div><small>第 ${num(i)} 课</small><h3>${titles[i-9]}</h3></div><div><b>已掌握 ${done(i)} / ${lesson(i).length}</b><br><small>${db.tests[i]===undefined?'尚未练习':'最近练习 '+db.tests[i]}</small></div>${ic('next')}</a>`).join('')}<p class="hint">学习进度只保存在当前浏览器。</p>`
+// Keep only the current round in memory. A retry reuses the same recording and form.
+function listenSetup(scope='all',mode='verbs',form='mix',size='10'){
+ stopAudio()
+ const isVerb=mode==='verbs'
+ const bank=isVerb?verbs:words
+ const choices={all:bank,priority:bank.filter(isPriority),foundation:lesson(0),course:bank.filter(x=>x.n),star:bank.filter(x=>db.stars[x.w])}
+ const names={all:isVerb?'全部动词':'全部单词',priority:'补充优先背',foundation:'N5 补充',course:'课内',star:'已收藏'}
+ if(!isVerb)nums.forEach(i=>{choices[i]=lesson(i);names[i]=wordOrigin(lesson(i)[0])})
+ const options=(data,selected)=>Object.entries(data).map(([v,text])=>`<option value="${v}" ${selected==v?'selected':''}>${text}</option>`).join('')
+ main.innerHTML=`<section class="study ear">
+ <div class="sectionHead"><h2>${ic('headphones')}盲听</h2><small>先听发音，再看答案</small></div>
+ <div class="modes">${[['verbs','動','动词盲听','五种形式 · '+verbs.length+' 个动词'],['words','語','全部单词盲听','按词卡读音 · '+words.length+' 个词']].map(([key,s,title,desc])=>`<button data-mode="${key}" aria-pressed="${mode===key}"><span class="verb-symbol" lang="ja">${s}</span><strong>${title}</strong><small>${desc}</small></button>`).join('')}</div>
+ <div class="panel ear-config">
+ <label>范围<select id="ear-scope">${Object.keys(choices).sort((a,b)=>Number(+a>0)-Number(+b>0)).map(k=>`<option value="${k}" ${scope===k?'selected':''}>${names[k]} · ${choices[k].length}</option>`).join('')}</select></label>
+ ${isVerb?`<label>动词形式<select id="ear-form"><option value="mix">五种形式随机混听</option>${options(formLabels,form)}</select></label>`:''}
+ <label>每轮题数<select id="ear-count">${options({10:'10 题',20:'20 题',all:'全部'},size)}</select></label>
+ <button id="ear-start" class="primary">${ic('sound')}开始盲听</button>
+ <small id="ear-note"></small></div></section>`
+ const scopeEl=$('#ear-scope'),countEl=$('#ear-count'),formEl=$('#ear-form')
+ const refresh=()=>{
+  const total=choices[scopeEl.value].length
+  $('#ear-start').disabled=!total
+  $('#ear-note').textContent=total?'本轮随机抽取 '+Math.min(+countEl.value||total,total)+' 个不同的词，结束后可重听没听出的题。':'还没有收藏，先到词卡点星星。'
+  if(location.hash==='#listen/priority'&&scopeEl.value!=='priority')history.replaceState(null,'','#listen')
+ }
+ scopeEl.onchange=countEl.onchange=refresh
+ refresh()
+ document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.mode!==mode)listenSetup(names[scopeEl.value]&&!(+scopeEl.value>0)?scopeEl.value:'all',b.dataset.mode,formEl?.value??form,countEl.value)
+ })
+ $('#ear-start').onclick=()=>{
+  const selected=scopeEl.value,chosen=formEl?.value??form,count=countEl.value
+  const setup=()=>listenSetup(selected,mode,chosen,count)
+  const start=()=>{
+   const pool=choices[selected].filter(x=>selected!=='star'||db.stars[x.w])
+   if(!pool.length)return setup()
+   const items=mix([...pool]).slice(0,+count||pool.length).map(x=>{
+    const forms=isVerb?conjugations(x):null
+    const target=isVerb?forms[chosen==='mix'?Math.floor(Math.random()*5):+chosen]:{key:x.w,text:x.w,reading:x.r,label:x.pos}
+    return {x,target,base:forms?.[0]}
+   })
+   listenRound(items,isVerb?'动词盲听':'全部单词盲听',setup,start)
+  }
+  start()
+ }
 }
+function listenRound(items,title,setup,start){
+ const missed=[]
+ let i=0
+ function question(){
+  stopAudio()
+  if(i===items.length){
+   main.innerHTML=`<section class="study ear"><div class="panel empty"><h2>本轮结束</h2><p>听出来了 ${i-missed.length} / ${i}　·　没听出 ${missed.length}</p>
+   ${missed.length?`<button class="primary" id="ear-retry">重听没听出的 ${missed.length} 题</button>`:''}
+   <button class="light" id="ear-new">再来一轮</button><button class="light" id="ear-exit">返回设置</button></div></section>`
+   if(missed.length)$('#ear-retry').onclick=()=>listenRound(mix([...missed]),title,setup,start)
+   $('#ear-new').onclick=start
+   $('#ear-exit').onclick=setup
+   return
+  }
+  const {x,target,base}=items[i]
+  main.innerHTML=`<section class="study ear">
+  <div class="bar"><button id="ear-exit">${ic('prev')}返回设置</button><b>${title}　${i+1} / ${items.length}</b></div>
+  <div class="progress"><div><i style="width:${100*(i+1)/items.length}%"></i></div></div>
+  <div class="panel ear-card">
+   <button class="ear-play" data-sound="${target.key}" aria-label="重听">${ic('sound')}</button>
+   <span data-audio-status="${target.key}" role="status">点击播放</span>
+   <div id="ear-answer"><p>${base?'想一想，原形是什么？听到的是哪种形式？':'想一想，听到的词是什么意思？'}</p>
+   <button id="ear-reveal" class="primary">查看答案 ${ic('flip')}</button></div>
+  </div></section>`
+  $('#ear-exit').onclick=setup
+  $('#ear-reveal').onclick=()=>{
+   $('.ear-card').classList.add('revealed')
+   $('#ear-answer').innerHTML=`<div class="answer-meta"><small>${wordOrigin(x)}</small>${star(x)}</div>
+   <b class="ear-kind">${target.label}</b>
+   <strong lang="ja">${target.text}</strong>
+   <div lang="ja">${target.reading}${base?'':'　'+x.t}</div>
+   ${base&&base.key!==target.key?`<button class="base-sound" data-sound="${base.key}">原形　${base.text}（${base.reading}）${ic('sound')}</button>`:''}
+   <h3>${x.m}</h3>
+   <div class="ear-actions"><button class="light" id="ear-miss">没听出</button><button class="primary" id="ear-pass">${ic('check')}听出来了</button></div>
+   <div class="example" lang="ja">${x.j}<span lang="zh-CN">${x.c}</span></div>`
+   $('#ear-miss').onclick=()=>{missed.push(items[i++]);question()}
+   $('#ear-pass').onclick=()=>{i++;question()}
+  }
+  window.scrollTo(0,0)
+  play(target.key)
+  const next=items[i+1]
+  if(next)loadAudioPack(target.key).then(()=>{if(page==='listen'&&player?.dataset.word===target.key)loadAudioPack(next.target.key)})
+ }
+ question()
+}
+
 function popup(title,body){
  $('.dlg').innerHTML=`<div class="bar"><h2>${title}</h2><button class="icon" id="close" aria-label="关闭">${ic('close')}</button></div>${body}`
  $('#close').onclick=()=>dialog.close()
@@ -6371,6 +6562,7 @@ $('#search').onclick=()=>{
 $('#info').onclick=()=>popup('复习指南',`<p>点卡片或按空格翻面，左右方向键换词，R 键重听。点击星星收藏单词，再到「单词收藏」跨课复习。</p>
  <p>「再复习」会将词加入本课待复习组。「已掌握」会更新课程进度。打乱只改变当前组的顺序，浏览器会保存进度。</p>
  <h3>音调怎么看？</h3><p>⓪ 是平板型，后接助词时不降。① 表示在第一拍后下降，② 表示在第二拍后下降，以此类推。并列数字表示多种读法。小っ、ん、长音各占一拍，きゅ等拗音算一拍。</p>
+ <h3>盲听</h3><p>动词可混听五种形式，也可只练一种。全部单词按词卡正面发音。先听再看答案，结束后可以重听本轮没听出的原题。</p>
  <h3>动词活用</h3><p>翻面后，点任意一行听该形式的读音。原形沿用词卡录音，名词加する的原形及其他变形使用 Google 日语合成示范。</p>
  <h3>发音来源</h3><p>音调主要沿用课堂标注。「いっしょに」按一緒标注，「気が付く」分词标示。词典示范的音调可能与卡背的某个变体不同。</p>
  <p>原课词卡有 184 段来自 <a href="https://jisho.org/" target="_blank">Jisho</a>，17 段来自东京大学 <a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/chi/pages/home" target="_blank">OJAD</a>，65 段为 Google 日语合成示范。N5 补充卡使用日语合成语音，按常用场景选词，音调参考 UniDic。仅供个人复习。</p>`)

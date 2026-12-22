@@ -238,3 +238,74 @@ main{padding:18px 0 45px}.hero{border-radius:19px}.intro{padding:185px 20px 20px
 }
 @media(max-width:369px){nav a svg{display:none}.verb-heading small{font-size:10px}}
 
+
+/* Listening and supplementary verbs */
+.practice-links,.modes,.priority-grid,.ear-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.practice-links{grid-template-columns:3fr 2fr}
+.ear-link{background:linear-gradient(110deg,#eaf7f6,white);border-color:#d5eae7}
+.ear-link>svg{margin-left:auto;color:#357a79}
+.ear-link .verb-symbol,.modes button:last-child .verb-symbol{background:#d5efec;color:#28716e}
+.priority-tag,.ear-kind{padding:3px 8px;border-radius:7px;color:#a13f5b;background:#ffe9ee;font-size:12px}
+.focus-line{display:flex;align-items:center;gap:16px;padding:10px 16px;background:#ffeef1;border-radius:12px;color:#a03659;font-size:14px;margin-bottom:14px}
+.focus-line button,.focus-line a{min-height:30px;gap:3px}
+#focus-list{font-weight:600;margin-right:auto}
+.priority-grid{margin:10px auto 20px;gap:8px}
+.priority-grid button{background:#fff7f8;align-items:flex-start;flex-direction:column;text-align:left;gap:1px;padding:8px 12px;border-radius:12px}
+.priority-grid button:hover{background:#ffebef}
+.ear{max-width:650px}
+.ear .sectionHead{margin-top:0;justify-content:space-between}
+.ear .sectionHead svg{color:#d24f70}
+.modes button{border:1px solid var(--line);padding:22px 6px;flex-direction:column;background:white;border-radius:18px;gap:4px}
+.modes button strong{font-size:18px;margin-top:6px}
+.modes button[aria-pressed=true]{border-color:#ec7590;box-shadow:inset 0 0 0 1px #ec7590;background:#fff4f6}
+.modes button:last-child[aria-pressed=true]{border-color:#64a49f;box-shadow:inset 0 0 0 1px #64a49f;background:#f1fbfa}
+.ear-config{display:grid;gap:14px}
+.ear-config label{display:grid;grid-template-columns:26% 1fr;align-items:center}
+.ear-config select{min-width:0;width:100%;color:#464961;background:#fffafa}
+.ear-config small,.ear-card{text-align:center}
+.ear-config .primary{margin-top:8px}
+.ear .progress{margin-top:12px}
+.ear-card{position:relative;padding:48px 24px 30px}
+.ear-play{margin:8px auto 19px;background:linear-gradient(125deg,#ff93a1,#e85678);width:98px;height:98px;box-shadow:0 0 0 10px #fff1f4,0 0 0 18px #fffbfb;border-radius:50%;color:white;font-size:36px}
+.ear-play:hover{color:white}
+.ear-play.playing{box-shadow:0 0 0 12px #ffdae3,0 0 0 22px #fff1f5}
+.ear-card [role=status]{display:block;font-size:13px;color:#a93e5d}
+#ear-answer p{color:#66697e;margin:22px 0}
+#ear-reveal{margin:auto;width:min(100%,360px)}
+.revealed{padding-top:18px}
+.revealed .ear-play{width:56px;height:56px;font-size:23px;margin:0 auto 10px;box-shadow:0 0 0 6px #fff1f4}
+.answer-meta{position:absolute;left:18px;right:18px;top:14px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.answer-meta .icon{pointer-events:auto}
+.answer-meta b{display:block;margin-top:3px}
+.ear-kind{display:inline-block;margin-top:12px}
+#ear-answer>strong{display:block;font-size:clamp(26px,7vw,38px);line-height:1.45;margin:8px auto 0}
+.base-sound{margin:8px auto;color:#32746c;font-size:15px;padding:5px 10px;background:#edf8f6;border-radius:10px}
+#ear-answer h3{margin:8px 0}
+.ear-actions{margin:18px auto;max-width:420px}
+.ear-actions button{padding:12px 4px}
+.ear .example{margin:auto;font-size:17px}
+.ear .example span{display:block}
+@media(max-width:850px){
+ .practice-links{grid-template-columns:1fr;gap:0}
+ .practice-links .verb-entry>svg{margin-left:auto}
+ .practice-links .verb-count{display:none}
+}
+@media(max-width:700px){
+ .modes{gap:9px}
+ .modes button{padding:16px 3px}
+ .modes button strong{font-size:16px}
+ .modes small{font-size:11px}
+ .ear-config select{padding:10px 6px;font-size:14px}
+ .ear-config label{font-size:14px}
+ .focus-line{padding:5px 9px;font-size:13px;gap:12px}
+ .priority-grid button{padding:8px}
+ .priority-grid small{font-size:12px}
+ .ear-card{padding:35px 12px 20px}
+ .ear-card.revealed{padding-top:18px}
+ .answer-meta{left:12px;right:12px}
+ .priority-tag{padding:2px 4px;font-size:11px}
+ .flash .bar small{font-size:12px}
+ .dlg{padding:16px}
+}
+@media(max-width:365px){.focus-line{gap:7px;font-size:12px}.modes small{font-size:10px}.flash .bar small{font-size:11px}}
+
