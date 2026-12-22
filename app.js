@@ -25,7 +25,7 @@ let timer,player,page,n,session,back=false,quiz
 function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2200)}
 function save(){try{localStorage.hanabiyori=JSON.stringify(db)}catch{toast('浏览器未能保存进度')}}
 const active=x=>db.marks[x.w]===1,done=n=>lesson(n).filter(active).length
-function scene(n){if(n===17)return '<div class="scene seashore"></div>';const i=n-9;return `<div class="scene"><img alt="" src="assets/scenes.webp" style="left:-${(i%2)*100}%;top:${50-(Math.floor(i/2)*100+50)*1.8}%" ></div>`}
+function scene(n){if(n===17)return '<div class="scene seashore"></div>';const i=n-9;return `<div class="scene"><img alt="" loading="lazy" decoding="async" fetchpriority="low" src="assets/scenes.webp" style="left:-${(i%2)*100}%;top:${50-(Math.floor(i/2)*100+50)*1.8}%" ></div>`}
 const star=x=>`<button class="icon ${db.stars[x.w]?'gold':''}" data-star="${x.w}" aria-label="${db.stars[x.w]?'取消收藏':'收藏'}">${ic('star')}</button>`
 const sound=x=>`<button class="sound" data-sound="${x.w}" aria-label="播放${x.w}" title="${x.src}">${ic('sound')}</button>`
 const link=n=>'#cards/'+n
@@ -96,7 +96,9 @@ function card(show=false){
  `<div class="panel empty"><h2>${len?'本轮结束':'这组还没有单词'}</h2><p>已掌握 ${pool('all').filter(w=>db.marks[w]===1).length} / ${pool('all').length}　 ·　 待复习 ${pool('again').length}</p>
  ${btn('restart','cards','复习全部')}${pool('again').length?btn('weak','flip','复习薄弱词'):''}${len?btn('prev','prev','返回上一张'):''}</div>`}</div>`
  $('#scope').onchange=e=>newDeck(e.target.value,random)
- if(x)loadAudioPack(x.w)
+ if(x)loadAudioPack(x.w).then(ready=>{
+  if(ready && session?.a[session.i]===x.w && a[i+1])loadAudioPack(a[i+1])
+ })
 }
 function action(k){
  const {a,i,f,random}=session
@@ -164,7 +166,7 @@ function play(w){
  }else{
   // Start the tiny individual file in the user's tap, and also prepare
   // the course pack for this and later cards.
-  start('audio/'+encodeURIComponent(w)+'.mp3?v=fast3',false)
+  start('audio/'+encodeURIComponent(w)+'.mp3?v=fast4',false)
   loadAudioPack(w).then(ready=>{
    if(player!==audio||began||usingPack)return
    if(ready&&audioClips[w])start(audioClips[w],true)
