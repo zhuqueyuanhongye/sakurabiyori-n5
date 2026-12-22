@@ -58,7 +58,7 @@ function training(){
 function storeRun(){if(quiz.mode==='full')db.runs[n]=structuredClone(quiz);save()}
 
 function question(){
- player?.pause()
+ stopAudio()
  const {mode,ids,i,pass,errors}=quiz,box=$('#content'),all=exercises()
  const total=ids.length,x=all.find(y=>y.id===ids[i])
  const leave='<button class="light" id="leave">もどる</button>'
@@ -104,7 +104,7 @@ function question(){
  buttons.forEach((b,k)=>b.onclick=()=>{choice=k;buttons.forEach(el=>el.classList.toggle('picked',el===b));$('#submit').disabled=false})
  $('#submit').onclick=()=>answer(choice)
  $('#skip').onclick=()=>answer(-1)
- $('#leave').onclick=()=>{player?.pause();training()}
+ $('#leave').onclick=()=>{stopAudio();training()}
  if(word)play(word)
  if(box.getBoundingClientRect().top<0)box.scrollIntoView()
 }

@@ -25,7 +25,7 @@ let timer,player,page,n,session,back=false,quiz
 function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2200)}
 function save(){try{localStorage.hanabiyori=JSON.stringify(db)}catch{toast('浏览器未能保存进度')}}
 const active=x=>db.marks[x.w]===1,done=n=>lesson(n).filter(active).length
-function scene(n){if(n===17)return '<div class="scene seashore"></div>';const i=n-9;return `<div class="scene"><img alt="" src="assets/scenes.png" style="left:-${(i%2)*100}%;top:${50-(Math.floor(i/2)*100+50)*1.8}%" ></div>`}
+function scene(n){if(n===17)return '<div class="scene seashore"></div>';const i=n-9;return `<div class="scene"><img alt="" src="assets/scenes.webp" style="left:-${(i%2)*100}%;top:${50-(Math.floor(i/2)*100+50)*1.8}%" ></div>`}
 const star=x=>`<button class="icon ${db.stars[x.w]?'gold':''}" data-star="${x.w}" aria-label="${db.stars[x.w]?'取消收藏':'收藏'}">${ic('star')}</button>`
 const sound=x=>`<button class="sound" data-sound="${x.w}" aria-label="播放${x.w}" title="${x.src}">${ic('sound')}</button>`
 const link=n=>'#cards/'+n
@@ -48,7 +48,7 @@ function home(){
 $('#search').innerHTML=ic('search')
 $('#info').innerHTML=ic('help')
 function render(){
- player?.pause();if(dialog.open)dialog.close()
+ stopAudio();if(dialog.open)dialog.close()
  const parts=location.hash.slice(1).split('/')
  page=parts[0]||'home'; n=Number(parts[1])
  if(!['stars','history'].includes(page)&&!nums.includes(n))page='home'
@@ -81,7 +81,7 @@ function newDeck(f,random=false){
 function card(show=false){
  back=show
  const {a,i,f,random}=session,len=a.length,x=words.find(x=>x.w===a[i])
- if(player && player.dataset.word!==x?.w)player.pause()
+ if(player && player.dataset.word!==x?.w)stopAudio()
  const btn=(act,k,t)=>`<button class="light" data-do="${act}">${ic(k)}${t}</button>`
  $('#content').innerHTML=`<div class="study"><div class="bar"><select aria-label="选择词组" id="scope">${Object.keys(filters).filter(k=>n!=='stars'||['all','again'].includes(k)).map(key=>`<option value="${key}" ${f===key?'selected':''}>${filters[key]} · ${pool(key).length}</option>`).join('')}</select>
  ${random?btn('order','list','恢复顺序'):''}${btn('shuffle','shuffle',random?'重新打乱':'打乱顺序')}</div>
@@ -96,6 +96,7 @@ function card(show=false){
  `<div class="panel empty"><h2>${len?'本轮结束':'这组还没有单词'}</h2><p>已掌握 ${pool('all').filter(w=>db.marks[w]===1).length} / ${pool('all').length}　 ·　 待复习 ${pool('again').length}</p>
  ${btn('restart','cards','复习全部')}${pool('again').length?btn('weak','flip','复习薄弱词'):''}${len?btn('prev','prev','返回上一张'):''}</div>`}</div>`
  $('#scope').onchange=e=>newDeck(e.target.value,random)
+ if(x)loadAudioPack(x.w)
 }
 function action(k){
  const {a,i,f,random}=session
@@ -114,25 +115,68 @@ function audioStatus(word,message,playing=false){
   if(button.dataset.sound===word)button.classList.toggle('playing',playing)
  })
 }
+function stopAudio(){
+ const previous=player
+ player=null
+ if(previous){
+  previous.pause()
+  audioStatus(previous.dataset.word,'播放发音')
+ }
+}
 function play(w){
  if(!w)return
- player?.pause()
- const recording=typeof pronunciationAudio==='object'?pronunciationAudio[w]:null
- const audio=new Audio(recording||'audio/'+encodeURIComponent(w)+'.mp3')
+ stopAudio()
+ const audio=new Audio()
  audio.dataset.word=w
  audio.preload='auto'
  player=audio
- audioStatus(w,'正在准备…')
- audio.addEventListener('playing',()=>{if(player===audio)audioStatus(w,'播放中…',true)})
- audio.addEventListener('waiting',()=>{if(player===audio&&!audio.paused)audioStatus(w,'正在加载…')})
- audio.addEventListener('ended',()=>{if(player===audio)audioStatus(w,'再听一次')})
- audio.addEventListener('pause',()=>{if(player===audio&&!audio.ended)audioStatus(w,'播放发音')})
- audio.play().catch(error=>{
-  if(player!==audio||error.name==='AbortError')return
-  const message=error.name==='NotAllowedError'?'请再点一次喇叭':'播放失败，请重试'
-  audioStatus(w,message)
-  toast(message)
- })
+ let version=0,began=false,usingPack=false,networkFailed=false,packFailed=false
+ const status=(message,playing=false)=>{if(player===audio)audioStatus(w,message,playing)}
+ function reportFailure(){
+  status('加载失败，请重试')
+  toast('音频加载失败，请再点一次')
+ }
+ function start(source,embedded){
+  if(player!==audio||began)return
+  const attempt=++version
+  usingPack=embedded
+  audio.src=source
+  status('正在准备…')
+  audio.play().catch(error=>{
+   if(player!==audio||attempt!==version||error.name==='AbortError')return
+   if(error.name==='NotAllowedError'){
+    status('请再点一次喇叭')
+    return
+   }
+   if(!embedded&&!packFailed){
+    networkFailed=true
+    status('正在加载本课音频…')
+    return
+   }
+   reportFailure()
+  })
+ }
+ audio.addEventListener('playing',()=>{began=true;status('播放中…',true)})
+ audio.addEventListener('waiting',()=>status('正在加载…'))
+ audio.addEventListener('ended',()=>status('再听一次'))
+ if(audioClips[w]){
+  start(audioClips[w],true)
+ }else{
+  // Start the tiny individual file in the user's tap, and also prepare
+  // the course pack for this and later cards.
+  start('audio/'+encodeURIComponent(w)+'.mp3?v=fast3',false)
+  loadAudioPack(w).then(ready=>{
+   if(player!==audio||began||usingPack)return
+   if(ready&&audioClips[w])start(audioClips[w],true)
+   else{
+    packFailed=true
+    if(networkFailed)reportFailure()
+   }
+  })
+ }
+ setTimeout(()=>{
+  if(player===audio&&!began)status('加载较慢，请稍等或重试')
+ },6500)
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return

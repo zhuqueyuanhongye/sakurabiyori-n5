@@ -3,7 +3,201 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>桜日和 · 日语复习手帖</title>
-<link rel="icon" href="assets/sakura.svg"><link rel="stylesheet" href="style.css?v=audio2">
+<link rel="icon" href="assets/sakura.svg"><style>:root{--ink:#282c47;--muted:#73768b;--pink:#ec657f;--line:#eee7e9;--soft:#fff0f3;--shadow:0 5px 20px #773c550d}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:linear-gradient(110deg,#fff9f9,transparent 60%),#fcfaf9;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh}
+button,a,select,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a,select{cursor:pointer;transition:.18s}
+button,a,.brand,.tools,.top,nav,.eyebrow,.sectionHead,.toggle,.stats,.progress,h2,.chapter,.crumb,.tabs,.bar,.listen,.controls,.row,.start,.metrics{display:flex;align-items:center}
+a,button{gap:8px;text-decoration:none}
+button{padding:0;border:0;background:none;justify-content:center}
+button:hover,a:hover{color:var(--pink)}
+button:disabled{opacity:.35;cursor:default}
+svg{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p{margin:0}h2{font-size:24px;gap:10px}h3{font-size:18px}
+small,.hint,.stats,.progress{color:var(--muted);font-size:13px}
+header{background:#fffeffef;border-bottom:1px solid var(--line)}
+.wrap{width:min(1180px,90%);margin:auto}
+.top{height:76px;justify-content:space-between}
+.brand{font:bold 26px "Yu Mincho",SimSun,serif;letter-spacing:2px;gap:10px;-webkit-text-stroke:.4px}
+.brand img{width:39px}
+nav{height:100%;gap:44px}nav a,.tabs a{height:100%;color:#626579;position:relative;font-weight:500}
+.on{color:var(--pink);font-weight:650}
+.on:after{content:'';position:absolute;bottom:0;width:80%;left:10%;height:3px;background:#fa859a;border-radius:5px}
+.tools{gap:19px;font-size:18px}.tools button{padding:3px}
+.avatar{border-radius:50%;background:url(assets/avatar.webp) 36% 45% / 151% auto;width:39px;height:39px;box-shadow:0 0 0 3px #ffe6ed}
+main{padding:30px 0 70px}
+.hero{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(112deg,#ffe2e8,#fff4f2 33%,#fed1de 57%);box-shadow:var(--shadow);isolation:isolate}
+.cover,.pattern,.petals{position:absolute;inset:0;z-index:-1}
+.cover{left:40%;background:url(assets/cover.webp) center 26%/cover no-repeat;mask-image:linear-gradient(96deg,transparent 6%,#0003 14%,black 36%)}
+.pattern{opacity:.55;background:radial-gradient(circle at 50% 100%,transparent 18%,white 19% 21%,transparent 22% 34%,white 35% 37%,transparent 38% 51%,white 52% 54%,transparent 55% 68%,white 69% 71%,transparent 72%) 0 0 /46px 23px;mask-image:radial-gradient(ellipse 50% 45% at 13% 108%,black,transparent)}
+.petals i{position:absolute;width:14px;height:23px;border-radius:90% 0 90% 20%;background:linear-gradient(#f58ea9,#ffc4d2);opacity:.75}
+.intro{padding:40px 5.3% 43px}
+.eyebrow{color:#a84d65;gap:13px;letter-spacing:1.3px;font-weight:600;font-size:14px}
+.eyebrow span{width:30px;height:1px;background:#eb9aab}
+.eyebrow b{font-size:15px;letter-spacing:2px}
+h1{font:bold clamp(40px,4.4vw,64px)/1.35 'STKaiti','KaiTi','SimSun',serif;letter-spacing:4px;margin:12px 0 3px;-webkit-text-stroke:.6px}
+.intro p{color:#835f74;font:500 18px/1.7 'Yu Mincho',serif;letter-spacing:3px}
+.primary{background:linear-gradient(110deg,#fa7a8e,#eb5d80);border:0;color:white;font-weight:600;box-shadow:0 6px 14px #de587636;border-radius:14px;padding:13px 25px}
+.primary:hover{color:white;transform:translateY(-2px);box-shadow:0 8px 20px #de587659}
+.intro a{margin-top:26px;width:max-content;border-radius:30px;gap:10px;font-size:16px}
+.intro a svg{margin-left:10px}.intro em{font-style:normal}
+.sectionHead{gap:18px;margin:29px 0 19px}
+.sectionHead h2 img{width:25px}.sectionHead small{padding-top:4px;font-size:14px}
+.toggle{margin-left:auto;background:white;border:1px solid var(--line);padding:3px;border-radius:12px;box-shadow:var(--shadow)}
+.toggle button{width:38px;height:31px;border-radius:8px;color:#9294a2}
+.toggle .selected{background:#ffe8ee;color:var(--pink)}
+.courses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px 21px}
+.course,.panel,.flash,dialog{background:white;border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.course{position:relative;display:block;border-radius:19px}
+.course:hover{transform:translateY(-4px);box-shadow:0 9px 25px #7c435221}
+.scene{position:relative;aspect-ratio:2.4;overflow:hidden;background:#ffebe9}
+.scene img{width:200%;position:absolute;height:720%;object-fit:fill}
+.num{position:absolute;top:13px;left:13px;padding:3px 12px;border-radius:20px;color:#32354f;font-weight:650;font-size:13px;background:#fffef9f2;box-shadow:0 2px 8px #2a254517}
+.details{padding:14px 18px 16px}
+.stats{gap:6px;margin:7px 0 12px}.stats span{width:1px;height:12px;background:#e7e5ed;margin:0 5px}
+.progress{gap:12px;font-size:12px;line-height:1.2}
+.progress>div{flex:1;height:5px;border-radius:4px;background:#f0edf1;overflow:hidden}
+.progress i{display:block;height:100%;background:#fa8198}
+.courses.list{grid-template-columns:1fr;gap:12px}.list .course{display:flex}.list .scene{width:240px}.list .details{flex:1}
+.crumb,.chapter,.bar,.row,.controls{justify-content:space-between}
+.crumb{margin:0 0 19px;font-size:14px;color:var(--muted)}
+.thumb{width:140px;overflow:hidden;border-radius:12px}
+.chapter{gap:18px}.chapter small{color:#c35370;font-weight:bold}
+.chapter select{margin-left:auto}
+select,.light,.controls button:not(.primary),input{border:1px solid #ebe5e7;background:white;padding:9px 14px;border-radius:12px}
+.tabs{gap:36px;height:62px;border-bottom:1px solid var(--line);margin:14px 0 24px}
+.study{max-width:740px;margin:auto}
+.bar{gap:10px;font-size:14px}
+.bar>:first-child{margin-right:auto}
+.flash{margin:16px 0 20px;text-align:center;background:radial-gradient(ellipse at 95% 105%,#fff0f3,transparent 42%),white;padding:18px 24px;border-radius:24px}
+.icon,.sound{width:40px;height:40px;border-radius:50%;color:var(--muted);font-size:18px}
+.gold{color:#eba32b}.gold svg{fill:#ffdb78}
+.sound,.icon:hover,.controls .retry{background:var(--soft)!important;color:#d75372}
+.sound:hover{background:#ffdce3!important}
+.face{flex-direction:column;min-height:240px;width:100%;gap:12px;padding:8px 0}
+.face:hover{color:inherit}
+.face strong{font:600 clamp(38px,5vw,68px)/1.3 "Yu Mincho",SimSun,serif}
+.flipHint{margin-top:13px;color:var(--muted);display:flex;align-items:center;gap:8px;font-size:14px}
+.flipped .face{animation:reveal .24s ease}
+@keyframes reveal{from{transform:rotateX(45deg);opacity:.2}}
+.flipped strong{font-size:34px}
+.kana{font-size:21px}.kana b{color:#d95372}
+.meaning{font-size:20px}.meaning small{padding:4px 10px;border-radius:7px;background:#f5f4f8;margin-right:12px}
+.example{border-top:1px dashed #ebdbe0;padding-top:15px;width:92%;font-size:19px}
+.example span{color:var(--muted);font-size:15px}
+.listen{justify-content:center;gap:12px;margin:10px 0}
+.listen button{width:49px;height:49px}
+.controls{gap:14px}.controls button{height:50px}.controls button:nth-child(2),.controls button:nth-child(3){flex:1}
+.hint{text-align:center;margin:20px 0}
+.panel{padding:25px;margin:16px 0}.empty{text-align:center;padding:50px 15px}.empty h2{justify-content:center}.empty p{margin:12px 0;color:var(--muted)}.empty button,.empty a{display:inline-flex;margin:8px}
+#toast:not(:empty){position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:24px;padding:10px 25px;z-index:10}
+
+
+[hidden]{display:none!important}
+dialog{width:min(620px,92vw);color:inherit;padding:0;max-height:85vh;overflow:auto}dialog::backdrop{background:#21192f60;backdrop-filter:blur(5px)}
+.dlg{padding:25px}.dlg p{margin:15px 0;line-height:1.9}.dlg a{display:inline;color:#be4964}
+#query{width:100%;margin:15px 0}.jump{flex:1;display:grid;text-align:left;justify-content:start;gap:1px}
+.row{gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.row.panel{padding:16px}.row div:nth-child(2){flex:1}
+.metrics,.actions,.pieces,#built,.quiz form{display:flex;gap:12px;flex-wrap:wrap}.metrics>*{flex:1}
+.reader{display:grid;grid-template-columns:246px minmax(0,1fr);gap:24px;align-items:start}
+.reader .panel,.training .panel,.quiz.panel{margin:0}
+.side{position:sticky;top:15px;padding:22px 18px}
+.side button,.side a{font-size:14px;margin:10px 0;justify-content:start;text-align:left;line-height:1.7;padding:6px 3px}
+.side button b,.lesson small,.lesson label,.quiz .bar b{color:#bb4667}
+.side .primary,.start{justify-content:center;padding:11px 16px;margin:22px 0 0}
+.lesson{padding:32px 5%;line-height:1.95;font-size:16px;overflow-wrap:anywhere}
+.lesson h2{margin:7px 0;line-height:1.5}
+.lesson h3{display:flex;align-items:center;gap:12px;font-size:21px;margin:34px 0 12px;border-top:1px solid var(--line);padding-top:23px;line-height:1.6;scroll-margin-top:8px}
+.lesson h3 span{color:#d35373;font-size:17px;background:#ffe9ee;padding:3px 10px;border-radius:11px}
+.lesson h3.addon,.addon span{color:#237272}.addon span{background:#e0f6f2!important}
+.lesson p,.quiz p{margin:12px 0}
+.lesson label{font-size:14px;cursor:pointer;display:block;margin:14px 0}
+.lesson input{accent-color:var(--pink)}
+figure{margin:12px 0;padding:15px 22px;border-radius:0 13px 13px 0;border-left:4px solid #f9a2b5;background:#fff6f7}
+figure b{font-size:19px;font-weight:600}
+mark{background:transparent;color:#ba3c61}
+figure div,figcaption,.training p,.quiz p{font-size:15px;color:#606378}
+.hiddenKana figure :is(div,figcaption){display:none}
+.table{overflow:auto;border-radius:11px;border:1px solid var(--line);margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65}
+td{padding:11px 14px;border-top:1px solid var(--line)}tr:first-child td{background:#f6f3f9;border:0;font-weight:600}
+.lesson aside,details,.reading{margin:17px 0;padding:14px 18px;border-radius:11px;background:#fff6e7;font-size:15px}
+details{background:#eef7f5;color:#215d59}
+summary{cursor:pointer;font-weight:600}
+details.summary{background:#f7f6fa;color:inherit;margin:8px 0}
+.training,.quiz.panel{max-width:920px;margin:auto}
+.startBlock,.choices button,.quiz form{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.startBlock h2{margin:6px 0}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.choices button{text-align:left;font-size:17px;padding:22px}
+.quiz.panel{max-width:790px;padding:28px}.quiz h2{font-size:21px;margin:22px 0}
+.quiz .progress{margin-top:15px}.quiz .light{min-height:44px}
+.quiz .options button{width:100%;justify-content:start;padding:12px 17px;margin:10px 0;text-align:left}
+.quiz input{flex:1;min-width:0;width:100%;height:50px}.quiz .actions{margin-top:24px}
+.reading{line-height:2;font-size:18px;background:#f5f3f8}
+#built{min-height:75px;padding:13px;background:#fff4f6;border-radius:14px;margin:13px 0 20px}
+#feedback:not(:empty){margin-top:18px;padding-top:20px;border-top:1px dashed #decbd2}
+.quiz .correct:disabled{background:#e1f8ed;color:#196747;border-color:#8bd1b2;opacity:1}.quiz .wrong:disabled{background:#fff0f4;color:#b53251;border-color:#ed8aa0;opacity:1}
+.quiz .neutral:disabled,#built button:disabled,.quiz input:disabled{opacity:.85;color:inherit}
+@media(max-width:1080px){.wrap{width:94%}.courses{gap:13px}.details{padding:12px}.stats{font-size:12px}.details h3{font-size:16px}.intro{padding:32px 4%}.reader{grid-template-columns:206px minmax(0,1fr)}}
+@media(max-width:900px){.courses{grid-template-columns:repeat(2,minmax(0,1fr))}.details{padding:15px}.tools{gap:10px}nav{gap:20px}.hero h1{letter-spacing:1px}.intro{padding:26px 4%}.reader{display:block}.reader .side{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:14px;padding:12px}.side button,.side a{margin:0;font-size:12px}.side .primary{display:none}.side button{background:#fff3f6;border-radius:8px;padding:5px}.side>b{display:none}.choices{grid-template-columns:1fr 1fr}.cover{background-position:center 23%}}
+@media(max-width:700px){
+.wrap{width:92%}.top{height:103px;flex-wrap:wrap}.brand{font-size:22px}.brand img,.avatar{width:33px;height:33px}.tools{font-size:16px;gap:13px}nav{order:3;height:43px;width:100%;justify-content:space-around;font-size:14px}
+main{padding:18px 0 45px}.hero{border-radius:19px}.intro{padding:185px 20px 20px}.intro p{display:none}.hero h1{font-size:31px;margin:4px 0 12px}.eyebrow,.eyebrow b{font-size:12px}.intro a{margin:0;font-size:14px;padding:10px 15px}
+.cover{inset:0 0 auto;height:206px;background-position:50% 25%;mask-image:linear-gradient(black 59%,transparent 94%)}.petals{top:48%;left:50%}
+.sectionHead{gap:9px;margin:20px 0 12px}h2{font-size:19px;gap:6px}.sectionHead h2 img{width:19px}.sectionHead small{font-size:11px}.toggle button{width:28px;height:26px}
+.courses{gap:10px}.course{border-radius:14px}.num{top:7px;left:7px;font-size:11px;padding:2px 7px}.details{padding:10px}.details h3{font-size:14px}.stats{font-size:11px;gap:3px}.stats svg{display:none}.stats span{margin:0 3px}.list .scene{width:33%}.list .course .num{display:none}.list .details{padding:8px}
+.thumb{display:none}.chapter{gap:7px}.chapter h2{font-size:18px}.chapter select,.bar select,.bar button{padding:8px;font-size:13px}.bar{gap:6px}.tabs{height:52px;margin:8px 0 14px;gap:19px;justify-content:center;font-size:14px}.tabs a{gap:4px}
+.flash{padding:10px 14px;margin:12px 0}.controls{gap:7px}.controls button{height:46px;font-size:14px}.controls button,.controls button:not(.primary){padding:6px 10px}.hint{display:none}.example{width:100%;font-size:17px}.face{gap:10px;min-height:220px}.face strong{font-size:clamp(28px,10vw,40px)}.kana{font-size:18px}.meaning{font-size:16px}
+.lesson,.quiz.panel,.choices button,.metrics .panel,.panel{padding:15px}.lesson h3{font-size:18px}.lesson{font-size:15px}.lesson figure{padding:12px}.lesson figure b,.reading{font-size:17px}.lesson td{padding:7px;font-size:13px}.choices{gap:9px}.choices button,.row,.row h3{font-size:14px}.row{gap:6px}.row .icon,.row .sound{width:35px;height:35px}.quiz h2{font-size:18px}.actions{gap:8px}.actions button{padding:9px 12px}
+}
+@media(max-width:390px){.sectionHead small{font-size:10px}.sectionHead{gap:5px}.details{padding:8px}.details h3{font-size:13px}.stats{font-size:10px}.bar button svg:not(.icon svg){width:14px}.bar .light{gap:3px;padding:8px 5px}.tabs{gap:13px}.choices button{padding:11px}.chapter select{max-width:92px}}
+@media(max-height:800px) and (min-width:701px){.top{height:62px}main{padding-top:19px}.thumb{width:110px}.crumb{margin-bottom:10px}.tabs{height:50px;margin:6px 0 16px}.face{min-height:175px}.flash{padding:12px 18px;margin:12px 0}.listen{margin:5px}.face{gap:7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lesson .summary figure{background:white}.side{max-height:calc(100vh - 35px);overflow:auto}.side button{margin:5px 0}
+.quiz .options button span{display:inline-flex;justify-content:center;align-items:center;min-width:27px;height:27px;border:1px solid currentColor;border-radius:50%;font:15px system-ui}
+.quiz .options button{gap:14px;font-size:17px}.quiz .opt.picked{background:var(--soft);border-color:#ed7791;color:#b43c5a}.quiz u{text-decoration-thickness:2px;text-underline-offset:6px}
+.quiz h2{display:block;line-height:1.95;font-weight:550;white-space:pre-wrap}.quiz .direction{margin:22px 0}.quiz .audioOpts{display:flex;gap:16px}.quiz .audioOpts button{justify-content:center}
+.quiz .replay{margin:22px auto}.reading{font-weight:450}
+.choices{grid-template-columns:repeat(2,1fr)}
+@media(max-width:700px){.quiz h2{font-size:17px}.quiz .options button{font-size:16px}.side button{margin:0}.lesson .summary{padding:12px 8px}}
+.seashore{background:center/cover url(assets/coast.svg)}
+@media(min-width:901px){.courses:not(.list){grid-template-columns:repeat(3,minmax(0,1fr))}.side.panel{overflow-y:auto;scrollbar-width:thin}}
+.lessonbar,.formula{display:flex;gap:12px;align-items:center}
+.lessonbar{justify-content:space-between;flex-wrap:wrap}
+.lessonbar label{margin:0}
+.lesson section:first-of-type h3{margin-top:14px;padding-top:16px}
+.lesson h3 span,.side button b,.formula small{flex:none}
+.lesson h3 em{display:block;font-style:normal;color:#98506c;font-size:16px;font-weight:500}
+.lesson h3.addon span{background:#dff4f1}
+.lesson strong,.lesson h4{color:#ad4266}
+.lesson h4{margin:17px 0 6px;font-size:15px}
+.lesson .table{margin:8px 0 15px}
+.lesson td{word-break:keep-all;overflow-wrap:normal}
+.lesson tr:nth-child(odd):not(:first-child){background:#fcfafb}
+.lesson tr:hover td{background:#fff5f7}
+.formula{background:#eff8f7;color:#215857;border-radius:12px;padding:12px 16px;line-height:1.7}
+.formula small{color:#237272;border-right:1px solid #bbdcd6;padding-right:12px;font-weight:bold}
+.focusnote{border-top:1px solid #f2dce1;padding-top:7px;margin-top:8px;color:#85435a}
+.side button{width:100%;overflow-wrap:anywhere;line-height:1.5}
+.side button b{min-width:23px}
+.lesson figure b{line-height:1.65}
+@media(max-width:900px){.reader .side{max-height:none}.reader .side button{width:auto}.side button b{min-width:0}.reader .side button{gap:5px}.lessonbar{gap:4px}.lesson .formula{padding:11px;font-size:15px}.lesson h3 span{font-size:14px;padding:4px 7px}.lesson h3{gap:8px}.lesson td{white-space:normal;word-break:normal;min-width:4em}.lesson table{line-height:1.5}.lesson h3 em{font-size:14px}}
+@media(max-width:700px){.reader .side{flex-wrap:nowrap;overflow-x:auto;padding:9px}.side button{flex:none;padding:7px}.lessonbar label,.lessonbar small{font-size:12px}.lesson table:has(tr td:nth-child(5)){min-width:435px}}
+
+.jumpLesson{display:none}
+.side button b{font-size:12px}
+@media(max-width:700px){
+.reader .side{display:none}
+.reader .jumpLesson{display:block;width:100%;margin-bottom:10px;position:sticky;top:6px;z-index:4;background:#fff7f9;border:1px solid #f1d7de;color:#9a3655;border-radius:11px;padding:10px 14px;box-shadow:var(--shadow)}
+.lesson h3{scroll-margin-top:60px}
+}
+
+.audio-status{font-size:14px;color:#a63d58;min-width:6em;text-align:left;cursor:default}
+.sound.playing{background:#ffdbe5!important;color:#af3456;box-shadow:0 0 0 3px #ffedf3}
+@media(max-width:700px){.listen{flex-wrap:wrap;gap:8px}.audio-status{font-size:13px}}
+</style>
 </head>
 <body>
 <header><div class="wrap top"><a href="#home" class="brand"><img src="assets/sakura.svg" alt="">桜日和</a><nav></nav>
@@ -11,5 +205,4579 @@
 </div></header>
 <main class="wrap"></main>
 <dialog><div class="dlg"></div></dialog><div role="status" id="toast"></div>
-<script src="words.js"></script><script src="notes.js"></script><script src="course.js"></script><script src="core.js"></script><script src="examples.js"></script><script src="listening.js"></script><script src="exam.js"></script><script src="classroom.js"></script><script src="pronunciations.js"></script><script src="app.js?v=audio2"></script>
+
+<script>
+const words=[
+ {
+  "n": 9,
+  "after": 0,
+  "w": "野球",
+  "r": "やきゅう",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "棒球",
+  "j": "日曜日に野球をします。",
+  "c": "星期天打棒球。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "映画",
+  "r": "えいが",
+  "t": "⓪①",
+  "pos": "名词",
+  "m": "电影",
+  "j": "日本の映画を見ます。",
+  "c": "我看日本电影。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "お皿",
+  "r": "おさら",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "盘子",
+  "j": "お皿を三枚ください。",
+  "c": "请给我三个盘子。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "洗う",
+  "r": "あらう",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "洗",
+  "j": "ご飯の前に手を洗います。",
+  "c": "饭前洗手。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "見る",
+  "r": "みる",
+  "t": "①",
+  "pos": "二类动词",
+  "m": "看",
+  "j": "寝る前にテレビを見ます。",
+  "c": "睡前看电视。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "手",
+  "r": "て",
+  "t": "①",
+  "pos": "名词",
+  "m": "手",
+  "j": "手を見せてください。",
+  "c": "请让我看看你的手。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "趣味",
+  "r": "しゅみ",
+  "t": "①",
+  "pos": "名词",
+  "m": "爱好",
+  "j": "私の趣味は写真を撮ることです。",
+  "c": "我的爱好是拍照。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "食事",
+  "r": "しょくじ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "用餐；饭菜",
+  "j": "家族と食事をします。",
+  "c": "我和家人一起吃饭。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "寝る",
+  "r": "ねる",
+  "t": "⓪",
+  "pos": "二类动词",
+  "m": "睡觉",
+  "j": "毎晩十一時に寝ます。",
+  "c": "我每晚十一点睡觉。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "掃除する",
+  "r": "そうじする",
+  "t": "⓪",
+  "pos": "三类动词",
+  "m": "打扫",
+  "j": "土曜日に部屋を掃除します。",
+  "c": "星期六打扫房间。",
+  "src": "OJAD"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "結婚する",
+  "r": "けっこんする",
+  "t": "⓪",
+  "pos": "三类动词",
+  "m": "结婚",
+  "j": "姉は来月結婚します。",
+  "c": "姐姐下个月结婚。",
+  "src": "OJAD"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "女",
+  "r": "おんな",
+  "t": "③",
+  "pos": "名词",
+  "m": "女性；女人",
+  "j": "あの女の人は先生です。",
+  "c": "那位女士是老师。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "撮る",
+  "r": "とる",
+  "t": "①",
+  "pos": "一类动词",
+  "m": "拍摄",
+  "j": "ここで写真を撮ることができます。",
+  "c": "这里可以拍照。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "毎週",
+  "r": "まいしゅう",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "每周",
+  "j": "毎週、図書館に行きます。",
+  "c": "我每周都去图书馆。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "近く",
+  "r": "ちかく",
+  "t": "②①",
+  "pos": "名词",
+  "m": "附近",
+  "j": "駅の近くに住んでいます。",
+  "c": "我住在车站附近。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "公園",
+  "r": "こうえん",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "公园",
+  "j": "公園まで歩いて十分です。",
+  "c": "走到公园要十分钟。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "男",
+  "r": "おとこ",
+  "t": "③",
+  "pos": "名词",
+  "m": "男性；男人",
+  "j": "あの男の人は兄です。",
+  "c": "那位男士是我哥哥。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "美術館",
+  "r": "びじゅつかん",
+  "t": "③②",
+  "pos": "名词",
+  "m": "美术馆",
+  "j": "美術館で絵を見ます。",
+  "c": "在美术馆看画。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "すばらしい",
+  "r": "すばらしい",
+  "t": "④",
+  "pos": "い形容词",
+  "m": "出色；极好",
+  "j": "すばらしい景色ですね。",
+  "c": "风景真美啊。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "絵",
+  "r": "え",
+  "t": "①",
+  "pos": "名词",
+  "m": "画；图画",
+  "j": "妹は絵を描くことが好きです。",
+  "c": "妹妹喜欢画画。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "毎晩",
+  "r": "まいばん",
+  "t": "①⓪",
+  "pos": "名词",
+  "m": "每晚",
+  "j": "毎晩、本を読みます。",
+  "c": "我每晚看书。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 0,
+  "w": "見せる",
+  "r": "みせる",
+  "t": "②",
+  "pos": "二类动词",
+  "m": "给…看",
+  "j": "写真を見せてください。",
+  "c": "请给我看看照片。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 1,
+  "w": "テスト",
+  "r": "テスト",
+  "t": "①",
+  "pos": "名词",
+  "m": "测验",
+  "j": "明日は日本語のテストです。",
+  "c": "明天有日语测验。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 9,
+  "after": 1,
+  "w": "家族",
+  "r": "かぞく",
+  "t": "①",
+  "pos": "名词",
+  "m": "家人；家庭",
+  "j": "家族は四人です。",
+  "c": "我家有四口人。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 1,
+  "w": "忙しい",
+  "r": "いそがしい",
+  "t": "④",
+  "pos": "い形容词",
+  "m": "忙",
+  "j": "本当は今日も忙しいです。",
+  "c": "其实我今天也很忙。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 1,
+  "w": "大丈夫",
+  "r": "だいじょうぶ",
+  "t": "③",
+  "pos": "な形容词",
+  "m": "没事；没关系",
+  "j": "一人でも大丈夫です。",
+  "c": "一个人也没问题。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 1,
+  "w": "お金",
+  "r": "おかね",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "钱",
+  "j": "今、お金がありません。",
+  "c": "我现在没钱。",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 1,
+  "w": "お風呂",
+  "r": "おふろ",
+  "t": "②",
+  "pos": "名词",
+  "m": "浴缸；洗澡",
+  "j": "寝る前にお風呂に入ります。",
+  "c": "睡前泡澡。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 9,
+  "after": 1,
+  "w": "魚",
+  "r": "さかな",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "鱼",
+  "j": "魚を食べることができますか。",
+  "c": "你能吃鱼吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 9,
+  "after": 1,
+  "w": "すごい",
+  "r": "すごい",
+  "t": "②",
+  "pos": "い形容词",
+  "m": "厉害；惊人",
+  "j": "すごい雨ですね。",
+  "c": "雨下得好大啊。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 9,
+  "after": 1,
+  "w": "特に",
+  "r": "とくに",
+  "t": "①",
+  "pos": "副词",
+  "m": "尤其；特别",
+  "j": "果物の中で特に桃が好きです。",
+  "c": "水果里我尤其喜欢桃子。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "デパート",
+  "r": "デパート",
+  "t": "②",
+  "pos": "名词",
+  "m": "百货商店",
+  "j": "デパートへ買い物に行きます。",
+  "c": "去百货商店购物。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "仕事",
+  "r": "しごと",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "工作",
+  "j": "仕事は六時に終わります。",
+  "c": "工作六点结束。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "手伝う",
+  "r": "てつだう",
+  "t": "③",
+  "pos": "一类动词",
+  "m": "帮忙",
+  "j": "料理を手伝いましょうか。",
+  "c": "我来帮忙做饭好吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "運ぶ",
+  "r": "はこぶ",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "搬运",
+  "j": "一緒に机を運びましょう。",
+  "c": "一起搬桌子吧。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "持つ",
+  "r": "もつ",
+  "t": "①",
+  "pos": "一类动词",
+  "m": "拿；持有",
+  "j": "かばんを持ちましょうか。",
+  "c": "我帮你拿包吧？",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "ぜひ",
+  "r": "ぜひ",
+  "t": "①",
+  "pos": "副词",
+  "m": "务必；一定",
+  "j": "ぜひ来てください。",
+  "c": "请一定要来。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "いっしょに",
+  "r": "いっしょに",
+  "t": "⓪",
+  "pos": "副词",
+  "m": "一起",
+  "j": "いっしょに帰りませんか。",
+  "c": "一起回去好吗？",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "面接",
+  "r": "めんせつ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "面试",
+  "j": "明日、面接があります。",
+  "c": "明天有面试。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "スーツ",
+  "r": "スーツ",
+  "t": "①",
+  "pos": "名词",
+  "m": "西装套装",
+  "j": "新しいスーツを買いたいです。",
+  "c": "我想买套新西装。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "速い",
+  "r": "はやい",
+  "t": "②",
+  "pos": "い形容词",
+  "m": "快；速度快",
+  "j": "この電車は速いです。",
+  "c": "这趟电车很快。",
+  "src": "OJAD"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "残業する",
+  "r": "ざんぎょうする",
+  "t": "⓪",
+  "pos": "三类动词",
+  "m": "加班",
+  "j": "今日は残業したくないです。",
+  "c": "今天不想加班。",
+  "src": "OJAD"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "もっと",
+  "r": "もっと",
+  "t": "①",
+  "pos": "副词",
+  "m": "更；再多些",
+  "j": "もっとゆっくり話してください。",
+  "c": "请再说慢一点。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "死ぬ",
+  "r": "しぬ",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "死亡",
+  "j": "魚が死にました。",
+  "c": "鱼死了。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "待つ",
+  "r": "まつ",
+  "t": "①",
+  "pos": "一类动词",
+  "m": "等待",
+  "j": "ここで少し待ちましょう。",
+  "c": "在这里稍等一会吧。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "話す",
+  "r": "はなす",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "说；交谈",
+  "j": "日本語で話しましょう。",
+  "c": "用日语聊吧。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "泳ぐ",
+  "r": "およぐ",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "游泳",
+  "j": "海へ泳ぎに行きます。",
+  "c": "去海里游泳。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "忘れる",
+  "r": "わすれる",
+  "t": "⓪",
+  "pos": "二类动词",
+  "m": "忘记",
+  "j": "名前を忘れました。",
+  "c": "我忘了名字。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 0,
+  "w": "着る",
+  "r": "きる",
+  "t": "⓪",
+  "pos": "二类动词",
+  "m": "穿（上衣等）",
+  "j": "明日は何を着ますか。",
+  "c": "明天穿什么？",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "インターネット",
+  "r": "インターネット",
+  "t": "⑤",
+  "pos": "名词",
+  "m": "互联网",
+  "j": "インターネットで調べます。",
+  "c": "上网查一下。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "コンサート",
+  "r": "コンサート",
+  "t": "①",
+  "pos": "名词",
+  "m": "音乐会；演唱会",
+  "j": "コンサートに行きませんか。",
+  "c": "要不要去听音乐会？",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "犬",
+  "r": "いぬ",
+  "t": "②",
+  "pos": "名词",
+  "m": "狗",
+  "j": "犬と散歩します。",
+  "c": "我和狗一起散步。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "聞く",
+  "r": "きく",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "听；询问",
+  "j": "先生に聞きましょう。",
+  "c": "问问老师吧。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "あさって",
+  "r": "あさって",
+  "t": "②",
+  "pos": "名词",
+  "m": "后天",
+  "j": "あさって会いましょう。",
+  "c": "后天见吧。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "コンピューター",
+  "r": "コンピューター",
+  "t": "③",
+  "pos": "名词",
+  "m": "电脑",
+  "j": "コンピューターを使います。",
+  "c": "我用电脑。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "チケット",
+  "r": "チケット",
+  "t": "①②",
+  "pos": "名词",
+  "m": "票",
+  "j": "チケットを二枚買いました。",
+  "c": "买了两张票。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "客",
+  "r": "きゃく",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "客人",
+  "j": "店に客が三人います。",
+  "c": "店里有三位客人。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "約束",
+  "r": "やくそく",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "约定",
+  "j": "友達と約束があります。",
+  "c": "我和朋友有约。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "難しい",
+  "r": "むずかしい",
+  "t": "⓪④",
+  "pos": "い形容词",
+  "m": "难",
+  "j": "この漢字は難しいです。",
+  "c": "这个汉字很难。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "小さい",
+  "r": "ちいさい",
+  "t": "③",
+  "pos": "い形容词",
+  "m": "小",
+  "j": "小さいかばんがほしいです。",
+  "c": "我想要一个小包。",
+  "src": "Jisho"
+ },
+ {
+  "n": 10,
+  "after": 1,
+  "w": "音楽",
+  "r": "おんがく",
+  "t": "①",
+  "pos": "名词",
+  "m": "音乐",
+  "j": "音楽を聞きたいです。",
+  "c": "我想听音乐。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "果物",
+  "r": "くだもの",
+  "t": "②",
+  "pos": "名词",
+  "m": "水果",
+  "j": "朝、果物を食べます。",
+  "c": "早上吃水果。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "連絡",
+  "r": "れんらく",
+  "t": "⓪",
+  "pos": "名词・する动词",
+  "m": "联系",
+  "j": "後で連絡します。",
+  "c": "稍后联系。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "寿司",
+  "r": "すし",
+  "t": "②",
+  "pos": "名词",
+  "m": "寿司",
+  "j": "寿司を食べてから帰ります。",
+  "c": "吃完寿司再回去。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "船",
+  "r": "ふね",
+  "t": "①",
+  "pos": "名词",
+  "m": "船",
+  "j": "船で島へ行きます。",
+  "c": "坐船去岛上。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "親",
+  "r": "おや",
+  "t": "②",
+  "pos": "名词",
+  "m": "父母；家长",
+  "j": "親に電話をします。",
+  "c": "给父母打电话。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "釣り",
+  "r": "つり",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "钓鱼",
+  "j": "父は川で釣りをしています。",
+  "c": "爸爸正在河边钓鱼。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "出す",
+  "r": "だす",
+  "t": "①",
+  "pos": "一类动词",
+  "m": "拿出；提交",
+  "j": "明日、宿題を出します。",
+  "c": "明天交作业。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "遊ぶ",
+  "r": "あそぶ",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "玩耍",
+  "j": "子供が外で遊んでいます。",
+  "c": "孩子正在外面玩。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "洗濯する",
+  "r": "せんたくする",
+  "t": "⓪",
+  "pos": "三类动词",
+  "m": "洗衣服",
+  "j": "洗濯してから出かけます。",
+  "c": "洗完衣服再出门。",
+  "src": "OJAD"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "住む",
+  "r": "すむ",
+  "t": "①",
+  "pos": "一类动词",
+  "m": "居住",
+  "j": "京都に住んでいます。",
+  "c": "我住在京都。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "急ぐ",
+  "r": "いそぐ",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "赶紧；赶时间",
+  "j": "時間がありません。急ぎましょう。",
+  "c": "没时间了，快点吧。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "散歩する",
+  "r": "さんぽする",
+  "t": "⓪",
+  "pos": "三类动词",
+  "m": "散步",
+  "j": "毎朝、公園を散歩します。",
+  "c": "每天早上在公园散步。",
+  "src": "OJAD"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "浴びる",
+  "r": "あびる",
+  "t": "⓪",
+  "pos": "二类动词",
+  "m": "淋浴；沐浴",
+  "j": "シャワーを浴びています。",
+  "c": "正在冲澡。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "知る",
+  "r": "しる",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "知道；认识",
+  "j": "田中さんを知っていますか。",
+  "c": "你认识田中吗？",
+  "src": "OJAD"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "薬",
+  "r": "くすり",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "药",
+  "j": "食事の後で薬を飲みます。",
+  "c": "饭后吃药。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "飲む",
+  "r": "のむ",
+  "t": "①",
+  "pos": "一类动词",
+  "m": "喝；服用",
+  "j": "お茶を飲んでいます。",
+  "c": "正在喝茶。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "歩く",
+  "r": "あるく",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "步行",
+  "j": "駅まで歩いて行きます。",
+  "c": "步行去车站。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "乗る",
+  "r": "のる",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "乘坐",
+  "j": "バスに乗って学校へ行きます。",
+  "c": "坐公交车去学校。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "テニス",
+  "r": "テニス",
+  "t": "①",
+  "pos": "名词",
+  "m": "网球",
+  "j": "友達とテニスをしています。",
+  "c": "正和朋友打网球。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "少し",
+  "r": "すこし",
+  "t": "②",
+  "pos": "副词",
+  "m": "稍微；一点",
+  "j": "少し休みましょう。",
+  "c": "稍微休息一下吧。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 0,
+  "w": "ずっと",
+  "r": "ずっと",
+  "t": "⓪",
+  "pos": "副词",
+  "m": "一直；…得多",
+  "j": "朝からずっと雨です。",
+  "c": "从早上起一直在下雨。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 11,
+  "after": 1,
+  "w": "買い物",
+  "r": "かいもの",
+  "t": "⓪",
+  "pos": "名词・する动词",
+  "m": "购物",
+  "j": "買い物をしてから帰ります。",
+  "c": "买完东西再回去。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 1,
+  "w": "新しい",
+  "r": "あたらしい",
+  "t": "④",
+  "pos": "い形容词",
+  "m": "新的",
+  "j": "新しい靴を買いました。",
+  "c": "买了新鞋。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 1,
+  "w": "物",
+  "r": "もの",
+  "t": "②",
+  "pos": "名词",
+  "m": "东西；物品",
+  "j": "甘い物が好きです。",
+  "c": "我喜欢甜食。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 1,
+  "w": "遅れる",
+  "r": "おくれる",
+  "t": "⓪",
+  "pos": "二类动词",
+  "m": "迟到；延误",
+  "j": "電車が遅れています。",
+  "c": "电车晚点了。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 1,
+  "w": "違う",
+  "r": "ちがう",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "不同；不对",
+  "j": "二人の答えが違います。",
+  "c": "两人的答案不同。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 1,
+  "w": "選ぶ",
+  "r": "えらぶ",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "选择",
+  "j": "プレゼントを選んでいます。",
+  "c": "正在挑礼物。",
+  "src": "Jisho"
+ },
+ {
+  "n": 11,
+  "after": 1,
+  "w": "直す",
+  "r": "なおす",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "修改；修理",
+  "j": "自転車を直しています。",
+  "c": "正在修自行车。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "漢字",
+  "r": "かんじ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "汉字",
+  "j": "この漢字を読んでください。",
+  "c": "请读这个汉字。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "声",
+  "r": "こえ",
+  "t": "①",
+  "pos": "名词",
+  "m": "声音",
+  "j": "大きな声で話してください。",
+  "c": "请大声说话。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "説明",
+  "r": "せつめい",
+  "t": "⓪",
+  "pos": "名词・する动词",
+  "m": "说明；解释",
+  "j": "もう一度説明してください。",
+  "c": "请再解释一遍。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "触る",
+  "r": "さわる",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "触碰",
+  "j": "これに触ってもいいですか。",
+  "c": "可以碰这个吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "自転車",
+  "r": "じてんしゃ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "自行车",
+  "j": "自転車で学校に行きます。",
+  "c": "骑自行车去学校。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "番号",
+  "r": "ばんごう",
+  "t": "③",
+  "pos": "名词",
+  "m": "号码；序号",
+  "j": "電話番号を書いてください。",
+  "c": "请写下电话号码。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "住所",
+  "r": "じゅうしょ",
+  "t": "①",
+  "pos": "名词",
+  "m": "住址",
+  "j": "住所を教えてください。",
+  "c": "请告诉我住址。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "ベンチ",
+  "r": "ベンチ",
+  "t": "①",
+  "pos": "名词",
+  "m": "长椅",
+  "j": "ベンチで休みましょう。",
+  "c": "在长椅上休息吧。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "座る",
+  "r": "すわる",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "坐",
+  "j": "ここに座ってもいいですか。",
+  "c": "我可以坐这里吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "携帯",
+  "r": "けいたい",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "手机",
+  "j": "電車の中で携帯で話してはいけません。",
+  "c": "电车里不能打手机。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "使う",
+  "r": "つかう",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "使用",
+  "j": "このペンを使ってもいいですか。",
+  "c": "我可以用这支笔吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "ちょうど",
+  "r": "ちょうど",
+  "t": "⓪",
+  "pos": "副词",
+  "m": "正好；恰好",
+  "j": "今ちょうど三時です。",
+  "c": "现在正好三点。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "危ない",
+  "r": "あぶない",
+  "t": "③",
+  "pos": "い形容词",
+  "m": "危险",
+  "j": "危ないですから、入らないでください。",
+  "c": "有危险，请勿进入。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 0,
+  "w": "時間",
+  "r": "じかん",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "时间",
+  "j": "今、時間がありますか。",
+  "c": "现在有时间吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "弟",
+  "r": "おとうと",
+  "t": "④",
+  "pos": "名词",
+  "m": "（自己的）弟弟",
+  "j": "弟は高校生です。",
+  "c": "我弟弟是高中生。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "週末",
+  "r": "しゅうまつ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "周末",
+  "j": "週末は何をしますか。",
+  "c": "周末做什么？",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "止める",
+  "r": "とめる",
+  "t": "⓪",
+  "pos": "二类动词",
+  "m": "停止；停下",
+  "j": "ここで車を止めてください。",
+  "c": "请在这里停车。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "窓",
+  "r": "まど",
+  "t": "①",
+  "pos": "名词",
+  "m": "窗户",
+  "j": "窓を閉めてください。",
+  "c": "请关窗。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "開ける",
+  "r": "あける",
+  "t": "⓪",
+  "pos": "二类动词",
+  "m": "打开",
+  "j": "窓を開けてもいいですか。",
+  "c": "可以开窗吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "馬",
+  "r": "うま",
+  "t": "②",
+  "pos": "名词",
+  "m": "马",
+  "j": "馬に乗りたいです。",
+  "c": "我想骑马。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "会議室",
+  "r": "かいぎしつ",
+  "t": "③",
+  "pos": "名词",
+  "m": "会议室",
+  "j": "会議室を使ってもかまいません。",
+  "c": "可以使用会议室。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "空港",
+  "r": "くうこう",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "机场",
+  "j": "空港までお願いします。",
+  "c": "请送我到机场。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "運転手",
+  "r": "うんてんしゅ",
+  "t": "③",
+  "pos": "名词",
+  "m": "司机",
+  "j": "父はバスの運転手です。",
+  "c": "父亲是公交车司机。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "酒",
+  "r": "さけ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "酒",
+  "j": "この店では酒を売っています。",
+  "c": "这家店卖酒。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "甘い",
+  "r": "あまい",
+  "t": "⓪",
+  "pos": "い形容词",
+  "m": "甜",
+  "j": "このケーキは甘いですね。",
+  "c": "这块蛋糕很甜啊。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "走る",
+  "r": "はしる",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "跑",
+  "j": "廊下を走ってはいけません。",
+  "c": "不能在走廊上跑。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "京都",
+  "r": "きょうと",
+  "t": "①",
+  "pos": "名词",
+  "m": "京都",
+  "j": "京都に行ったことがあります。",
+  "c": "我去过京都。",
+  "src": "Jisho"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "神戸",
+  "r": "こうべ",
+  "t": "①",
+  "pos": "名词",
+  "m": "神户",
+  "j": "神戸で船に乗りました。",
+  "c": "我在神户坐了船。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "コピーする",
+  "r": "コピーする",
+  "t": "①",
+  "pos": "三类动词",
+  "m": "复印；复制",
+  "j": "これをコピーしてください。",
+  "c": "请复印这个。",
+  "src": "OJAD"
+ },
+ {
+  "n": 12,
+  "after": 1,
+  "w": "すぐ",
+  "r": "すぐ",
+  "t": "①",
+  "pos": "副词",
+  "m": "马上；立刻",
+  "j": "すぐ行きます。",
+  "c": "马上就去。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "後",
+  "r": "あと",
+  "t": "①",
+  "pos": "名词",
+  "m": "之后",
+  "j": "食事の後で散歩します。",
+  "c": "饭后散步。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "桜",
+  "r": "さくら",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "樱花",
+  "j": "桜の下で写真を撮りました。",
+  "c": "在樱花树下拍了照。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "有名",
+  "r": "ゆうめい",
+  "t": "⓪",
+  "pos": "な形容词",
+  "m": "有名",
+  "j": "この町はお茶で有名です。",
+  "c": "这个小镇以茶闻名。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "時",
+  "r": "とき",
+  "t": "②",
+  "pos": "名词",
+  "m": "时候",
+  "j": "子供の時、よく泳ぎました。",
+  "c": "小时候经常游泳。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "賑やか",
+  "r": "にぎやか",
+  "t": "②",
+  "pos": "な形容词",
+  "m": "热闹；繁华",
+  "j": "賑やかな町ですね。",
+  "c": "真是个热闹的小镇啊。",
+  "src": "OJAD（含な）"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "みんな",
+  "r": "みんな",
+  "t": "③",
+  "pos": "名词",
+  "m": "大家；全都",
+  "j": "みんなで歌いましょう。",
+  "c": "大家一起唱吧。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "上がる",
+  "r": "あがる",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "上升",
+  "j": "成績が上がりました。",
+  "c": "成绩提高了。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "下がる",
+  "r": "さがる",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "下降",
+  "j": "熱が下がりました。",
+  "c": "烧退了。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "出る",
+  "r": "でる",
+  "t": "①",
+  "pos": "二类动词",
+  "m": "出去；离开",
+  "j": "七時に家を出ました。",
+  "c": "七点出了家门。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "成績",
+  "r": "せいせき",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "成绩",
+  "j": "日本語の成績がいいです。",
+  "c": "日语成绩很好。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "忘れ物",
+  "r": "わすれもの",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "遗忘的物品",
+  "j": "忘れ物はありませんか。",
+  "c": "没有落下东西吧？",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "気が付く",
+  "r": "きがつく",
+  "t": "気⓪が ＋ 付く①",
+  "pos": "一类动词",
+  "m": "注意到；意识到",
+  "j": "間違いに気が付きました。",
+  "c": "我发现了错误。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "初めて",
+  "r": "はじめて",
+  "t": "②",
+  "pos": "副词",
+  "m": "第一次",
+  "j": "初めて寿司を食べました。",
+  "c": "第一次吃寿司。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "心配する",
+  "r": "しんぱいする",
+  "t": "⓪",
+  "pos": "三类动词",
+  "m": "担心",
+  "j": "心配しないでください。",
+  "c": "请别担心。",
+  "src": "OJAD"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "登る",
+  "r": "のぼる",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "攀登；爬",
+  "j": "富士山に登ったことがありますか。",
+  "c": "你爬过富士山吗？",
+  "src": "OJAD"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "降りる",
+  "r": "おりる",
+  "t": "②",
+  "pos": "二类动词",
+  "m": "下（车、楼梯）",
+  "j": "次の駅で降ります。",
+  "c": "我在下一站下车。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "予約する",
+  "r": "よやくする",
+  "t": "⓪",
+  "pos": "三类动词",
+  "m": "预约；预订",
+  "j": "ホテルを予約しました。",
+  "c": "订好了酒店。",
+  "src": "OJAD"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "調べる",
+  "r": "しらべる",
+  "t": "③",
+  "pos": "二类动词",
+  "m": "查阅；调查",
+  "j": "辞書で調べたほうがいいです。",
+  "c": "最好查一下词典。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "歌",
+  "r": "うた",
+  "t": "②",
+  "pos": "名词",
+  "m": "歌",
+  "j": "この歌が好きです。",
+  "c": "我喜欢这首歌。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 0,
+  "w": "歌う",
+  "r": "うたう",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "唱歌",
+  "j": "友達と歌を歌いました。",
+  "c": "和朋友一起唱了歌。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "痛い",
+  "r": "いたい",
+  "t": "②",
+  "pos": "い形容词",
+  "m": "疼痛",
+  "j": "足が痛いです。",
+  "c": "我脚疼。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "眠い",
+  "r": "ねむい",
+  "t": "⓪",
+  "pos": "い形容词",
+  "m": "困",
+  "j": "昨日はとても眠かったです。",
+  "c": "昨天很困。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "頭",
+  "r": "あたま",
+  "t": "③",
+  "pos": "名词",
+  "m": "头；头脑",
+  "j": "頭が痛いです。",
+  "c": "我头疼。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "口",
+  "r": "くち",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "嘴；口",
+  "j": "口を開けてください。",
+  "c": "请张嘴。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "遅い",
+  "r": "おそい",
+  "t": "⓪",
+  "pos": "い形容词",
+  "m": "迟；慢",
+  "j": "バスはいつも遅いです。",
+  "c": "公交车总是很慢。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "できるだけ",
+  "r": "できるだけ",
+  "t": "⓪",
+  "pos": "副词",
+  "m": "尽量",
+  "j": "できるだけ早く来てください。",
+  "c": "请尽早来。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "気持ち",
+  "r": "きもち",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "心情；感受",
+  "j": "風が気持ちいいです。",
+  "c": "风吹得很舒服。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "引っ越し",
+  "r": "ひっこし",
+  "t": "⓪",
+  "pos": "名词・する动词",
+  "m": "搬家",
+  "j": "引っ越しの後で掃除をしました。",
+  "c": "搬家后打扫了卫生。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "取る",
+  "r": "とる",
+  "t": "①",
+  "pos": "一类动词",
+  "m": "拿；取",
+  "j": "その本を取ってください。",
+  "c": "请拿一下那本书。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "段階",
+  "r": "だんかい",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "阶段；步骤",
+  "j": "今はまだ最初の段階です。",
+  "c": "目前还在第一阶段。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "ジョギング",
+  "r": "ジョギング",
+  "t": "⓪",
+  "pos": "名词・する动词",
+  "m": "慢跑",
+  "j": "朝、ジョギングをします。",
+  "c": "我早上慢跑。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "アドバイス",
+  "r": "アドバイス",
+  "t": "①",
+  "pos": "名词・する动词",
+  "m": "建议",
+  "j": "先生にアドバイスをもらいました。",
+  "c": "老师给了我建议。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "体",
+  "r": "からだ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "身体",
+  "j": "毎日、体を動かしましょう。",
+  "c": "每天都活动一下身体吧。",
+  "src": "Jisho"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "毎朝",
+  "r": "まいあさ",
+  "t": "①⓪",
+  "pos": "名词",
+  "m": "每天早上",
+  "j": "毎朝、六時に起きます。",
+  "c": "我每天早上六点起床。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 13,
+  "after": 1,
+  "w": "正しい",
+  "r": "ただしい",
+  "t": "③",
+  "pos": "い形容词",
+  "m": "正确",
+  "j": "どれが正しい答えですか。",
+  "c": "哪个是正确答案？",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 0,
+  "w": "返す",
+  "r": "かえす",
+  "t": "①",
+  "pos": "一类动词",
+  "m": "归还",
+  "j": "本を返さなければなりません。",
+  "c": "必须还书。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 0,
+  "w": "病院",
+  "r": "びょういん",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "医院",
+  "j": "駅の前に病院があります。",
+  "c": "车站前面有家医院。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 0,
+  "w": "ごみ",
+  "r": "ごみ",
+  "t": "②",
+  "pos": "名词",
+  "m": "垃圾",
+  "j": "ごみをここに捨てないでください。",
+  "c": "请不要在这里扔垃圾。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 14,
+  "after": 0,
+  "w": "捨てる",
+  "r": "すてる",
+  "t": "⓪",
+  "pos": "二类动词",
+  "m": "扔掉",
+  "j": "この箱は捨てないでください。",
+  "c": "这个箱子请别扔。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 0,
+  "w": "出張",
+  "r": "しゅっちょう",
+  "t": "⓪",
+  "pos": "名词・する动词",
+  "m": "出差",
+  "j": "来週、大阪へ出張します。",
+  "c": "下周去大阪出差。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 14,
+  "after": 0,
+  "w": "今週",
+  "r": "こんしゅう",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "本周",
+  "j": "今週は忙しくないです。",
+  "c": "这周不忙。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 0,
+  "w": "熱",
+  "r": "ねつ",
+  "t": "②",
+  "pos": "名词",
+  "m": "发烧；热",
+  "j": "昨日から熱があります。",
+  "c": "从昨天起一直发烧。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 0,
+  "w": "書類",
+  "r": "しょるい",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "文件；材料",
+  "j": "この書類に名前を書いてください。",
+  "c": "请在这份文件上写名字。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "同じ",
+  "r": "おなじ",
+  "t": "⓪",
+  "pos": "连体用法",
+  "m": "相同",
+  "j": "同じ学校に通っています。",
+  "c": "我们上同一所学校。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "服",
+  "r": "ふく",
+  "t": "②",
+  "pos": "名词",
+  "m": "衣服",
+  "j": "今日はどの服を着ますか。",
+  "c": "今天穿哪件衣服？",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "高校",
+  "r": "こうこう",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "高中",
+  "j": "高校まで歩いて行きます。",
+  "c": "步行去高中。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "全部",
+  "r": "ぜんぶ",
+  "t": "①",
+  "pos": "名词",
+  "m": "全部",
+  "j": "全部食べなくてもいいです。",
+  "c": "不用全部吃完。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "笑う",
+  "r": "わらう",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "笑",
+  "j": "笑わないでください。",
+  "c": "请别笑。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "レストラン",
+  "r": "レストラン",
+  "t": "①",
+  "pos": "名词",
+  "m": "餐厅",
+  "j": "レストランで昼ご飯を食べます。",
+  "c": "在餐厅吃午饭。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "経験",
+  "r": "けいけん",
+  "t": "⓪",
+  "pos": "名词・する动词",
+  "m": "经验；经历",
+  "j": "いい経験になりました。",
+  "c": "这是一次很好的经历。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "習慣",
+  "r": "しゅうかん",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "习惯",
+  "j": "毎朝歩くのが習慣です。",
+  "c": "每天早上走路是我的习惯。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "本当",
+  "r": "ほんとう",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "真的；事实",
+  "j": "それは本当ですか。",
+  "c": "那是真的吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "大切",
+  "r": "たいせつ",
+  "t": "⓪",
+  "pos": "な形容词",
+  "m": "重要；珍贵",
+  "j": "これは大切な写真です。",
+  "c": "这是张珍贵的照片。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "大きい",
+  "r": "おおきい",
+  "t": "③",
+  "pos": "い形容词",
+  "m": "大",
+  "j": "大きい声を出さないでください。",
+  "c": "请不要大声喧哗。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "びっくりする",
+  "r": "びっくりする",
+  "t": "③",
+  "pos": "三类动词",
+  "m": "吃惊；吓一跳",
+  "j": "大きな音にびっくりしました。",
+  "c": "巨响吓了我一跳。",
+  "src": "OJAD"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "トイレ",
+  "r": "トイレ",
+  "t": "①",
+  "pos": "名词",
+  "m": "卫生间",
+  "j": "トイレはどこですか。",
+  "c": "洗手间在哪里？",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "外国",
+  "r": "がいこく",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "外国",
+  "j": "外国に行ったことがありません。",
+  "c": "我没去过国外。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "決める",
+  "r": "きめる",
+  "t": "⓪",
+  "pos": "二类动词",
+  "m": "决定",
+  "j": "今日決めなくてもいいです。",
+  "c": "不用今天决定。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "祝う",
+  "r": "いわう",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "庆祝",
+  "j": "家族で誕生日を祝いました。",
+  "c": "全家一起庆祝了生日。",
+  "src": "Jisho"
+ },
+ {
+  "n": 14,
+  "after": 1,
+  "w": "立つ",
+  "r": "たつ",
+  "t": "①",
+  "pos": "一类动词",
+  "m": "站立",
+  "j": "ここに立たないでください。",
+  "c": "请不要站在这里。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "出かける",
+  "r": "でかける",
+  "t": "③",
+  "pos": "二类动词",
+  "m": "出门",
+  "j": "そろそろ出かけましょう。",
+  "c": "差不多该出门了。",
+  "src": "OJAD"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "頑張る",
+  "r": "がんばる",
+  "t": "③",
+  "pos": "一类动词",
+  "m": "努力；加油",
+  "j": "明日も頑張ります。",
+  "c": "明天也会加油。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "外出する",
+  "r": "がいしゅつする",
+  "t": "⓪",
+  "pos": "三类动词",
+  "m": "外出",
+  "j": "午後は外出しません。",
+  "c": "下午不外出。",
+  "src": "OJAD"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "過ごす",
+  "r": "すごす",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "度过",
+  "j": "週末は家で過ごします。",
+  "c": "周末在家过。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "努力",
+  "r": "どりょく",
+  "t": "①",
+  "pos": "名词・する动词",
+  "m": "努力",
+  "j": "毎日努力しています。",
+  "c": "每天都在努力。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "少しも",
+  "r": "すこしも",
+  "t": "②⓪",
+  "pos": "副词",
+  "m": "一点也（不）",
+  "j": "少しも寒くありません。",
+  "c": "一点也不冷。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "なかなか",
+  "r": "なかなか",
+  "t": "⓪",
+  "pos": "副词",
+  "m": "相当；怎么也（不）",
+  "j": "バスがなかなか来ません。",
+  "c": "公交车迟迟不来。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "さっき",
+  "r": "さっき",
+  "t": "①",
+  "pos": "副词",
+  "m": "刚才",
+  "j": "さっき友達に会いました。",
+  "c": "刚才见到了朋友。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "最近",
+  "r": "さいきん",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "最近",
+  "j": "最近、よく映画を見ます。",
+  "c": "最近常看电影。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "もうすぐ",
+  "r": "もうすぐ",
+  "t": "③",
+  "pos": "副词",
+  "m": "马上就要",
+  "j": "もうすぐ春です。",
+  "c": "春天就要到了。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "更に",
+  "r": "さらに",
+  "t": "①",
+  "pos": "副词",
+  "m": "更加；进一步",
+  "j": "明日は更に寒くなります。",
+  "c": "明天会更冷。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "これから",
+  "r": "これから",
+  "t": "⓪",
+  "pos": "副词",
+  "m": "接下来",
+  "j": "これから買い物に行きます。",
+  "c": "接下来去购物。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "今から",
+  "r": "いまから",
+  "t": "①",
+  "pos": "副词",
+  "m": "从现在起",
+  "j": "今から勉強します。",
+  "c": "从现在开始学习。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "そろそろ",
+  "r": "そろそろ",
+  "t": "①",
+  "pos": "副词",
+  "m": "差不多该…",
+  "j": "そろそろ帰りませんか。",
+  "c": "差不多该回去了吧？",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "しばらく",
+  "r": "しばらく",
+  "t": "②",
+  "pos": "副词",
+  "m": "暂时；一会儿",
+  "j": "ここでしばらく待ってください。",
+  "c": "请在这里等一会儿。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 0,
+  "w": "まず",
+  "r": "まず",
+  "t": "①",
+  "pos": "副词",
+  "m": "首先",
+  "j": "まず手を洗いましょう。",
+  "c": "先洗手吧。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "授業",
+  "r": "じゅぎょう",
+  "t": "①",
+  "pos": "名词",
+  "m": "课；上课",
+  "j": "九時に授業が始まります。",
+  "c": "九点开始上课。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "寮",
+  "r": "りょう",
+  "t": "①",
+  "pos": "名词",
+  "m": "宿舍",
+  "j": "学校の寮に住んでいます。",
+  "c": "我住在学校宿舍。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "小説",
+  "r": "しょうせつ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "小说",
+  "j": "寝る前に小説を読みます。",
+  "c": "睡前读小说。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "水",
+  "r": "みず",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "水",
+  "j": "水を一杯ください。",
+  "c": "请给我一杯水。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "鉛筆",
+  "r": "えんぴつ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "铅笔",
+  "j": "鉛筆で書いてください。",
+  "c": "请用铅笔写。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "スポーツ",
+  "r": "スポーツ",
+  "t": "②",
+  "pos": "名词",
+  "m": "体育运动",
+  "j": "どんなスポーツが好きですか。",
+  "c": "你喜欢什么运动？",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "医者",
+  "r": "いしゃ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "医生",
+  "j": "医者になりたいです。",
+  "c": "我想成为医生。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "僕",
+  "r": "ぼく",
+  "t": "①",
+  "pos": "名词",
+  "m": "我（多为男性自称）",
+  "j": "僕も行きたいです。",
+  "c": "我也想去。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "昼",
+  "r": "ひる",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "中午；白天",
+  "j": "昼は暖かいです。",
+  "c": "白天很暖和。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "カード",
+  "r": "カード",
+  "t": "①",
+  "pos": "名词",
+  "m": "卡片；卡",
+  "j": "カードで払えますか。",
+  "c": "可以刷卡吗？",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "暇",
+  "r": "ひま",
+  "t": "⓪",
+  "pos": "な形容词",
+  "m": "空闲",
+  "j": "暇な時、何をしますか。",
+  "c": "空闲时做什么？",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "払う",
+  "r": "はらう",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "支付",
+  "j": "お金を払ってから出ます。",
+  "c": "付完钱再出去。",
+  "src": "Jisho"
+ },
+ {
+  "n": 15,
+  "after": 1,
+  "w": "空く",
+  "r": "あく",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "有空；空出来",
+  "j": "午後は時間が空いています。",
+  "c": "下午有空。",
+  "src": "OJAD"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "エアコン",
+  "r": "エアコン",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "空调",
+  "j": "エアコンをつけてもいい？",
+  "c": "可以开空调吗？",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "砂糖",
+  "r": "さとう",
+  "t": "②",
+  "pos": "名词",
+  "m": "糖；砂糖",
+  "j": "コーヒーに砂糖を入れる？",
+  "c": "咖啡里加糖吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "洗濯物",
+  "r": "せんたくもの",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "要洗或洗好的衣物",
+  "j": "洗濯物を中に入れた。",
+  "c": "把晾晒的衣服收进来了。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "怪我",
+  "r": "けが",
+  "t": "②",
+  "pos": "名词・する动词",
+  "m": "受伤；伤",
+  "j": "足に怪我をした。",
+  "c": "脚受伤了。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "試合",
+  "r": "しあい",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "比赛",
+  "j": "明日は試合だ。",
+  "c": "明天有比赛。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "つける",
+  "r": "つける",
+  "t": "②",
+  "pos": "二类动词",
+  "m": "打开（电器）",
+  "j": "電気をつけて。",
+  "c": "把灯打开吧。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "入れる",
+  "r": "いれる",
+  "t": "⓪",
+  "pos": "二类动词",
+  "m": "放入；装进",
+  "j": "本をかばんに入れた。",
+  "c": "把书放进包里了。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "降る",
+  "r": "ふる",
+  "t": "①",
+  "pos": "一类动词",
+  "m": "下（雨、雪）",
+  "j": "雨が降っている。",
+  "c": "正在下雨。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "白い",
+  "r": "しろい",
+  "t": "②",
+  "pos": "い形容词",
+  "m": "白色的",
+  "j": "山は雪で白くなった。",
+  "c": "山因为下雪变白了。",
+  "src": "OJAD"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "安全",
+  "r": "あんぜん",
+  "t": "⓪",
+  "pos": "な形容词",
+  "m": "安全",
+  "j": "ここは安全だよ。",
+  "c": "这里很安全哦。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "道",
+  "r": "みち",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "道路；方法",
+  "j": "この道は駅まで続いている。",
+  "c": "这条路一直通到车站。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 0,
+  "w": "雪",
+  "r": "ゆき",
+  "t": "②",
+  "pos": "名词",
+  "m": "雪",
+  "j": "昨日は雪だった。",
+  "c": "昨天下雪了。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "言う",
+  "r": "いう",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "说",
+  "j": "先生は何と言った？",
+  "c": "老师说了什么？",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "思う",
+  "r": "おもう",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "想；认为",
+  "j": "明日は晴れると思う。",
+  "c": "我觉得明天会放晴。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "疲れる",
+  "r": "つかれる",
+  "t": "③",
+  "pos": "二类动词",
+  "m": "疲倦；累",
+  "j": "今日は少し疲れた。",
+  "c": "今天有点累了。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "探す",
+  "r": "さがす",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "寻找",
+  "j": "鍵を探している。",
+  "c": "在找钥匙。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "修理",
+  "r": "しゅうり",
+  "t": "①",
+  "pos": "名词・する动词",
+  "m": "修理",
+  "j": "自転車を修理した。",
+  "c": "修了自行车。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "アルバイト",
+  "r": "アルバイト",
+  "t": "③",
+  "pos": "名词・する动词",
+  "m": "兼职；打工",
+  "j": "今日はアルバイトがある。",
+  "c": "今天要打工。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "所",
+  "r": "ところ",
+  "t": "③",
+  "pos": "名词",
+  "m": "地方",
+  "j": "ここは静かな所だ。",
+  "c": "这里是个安静的地方。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "曲",
+  "r": "きょく",
+  "t": "⓪①",
+  "pos": "名词",
+  "m": "曲子",
+  "j": "この曲を知っている？",
+  "c": "你知道这首曲子吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "操作",
+  "r": "そうさ",
+  "t": "①",
+  "pos": "名词・する动词",
+  "m": "操作",
+  "j": "この機械の操作は簡単だ。",
+  "c": "这台机器操作简单。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "ビデオ",
+  "r": "ビデオ",
+  "t": "①",
+  "pos": "名词",
+  "m": "录像；录像机",
+  "j": "昨日、試合のビデオを見た。",
+  "c": "昨天看了比赛录像。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "専門",
+  "r": "せんもん",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "专业；专长",
+  "j": "専門は日本語だ。",
+  "c": "我的专业是日语。",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "両親",
+  "r": "りょうしん",
+  "t": "①",
+  "pos": "名词",
+  "m": "父母",
+  "j": "両親は大阪に住んでいる。",
+  "c": "父母住在大阪。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "相撲",
+  "r": "すもう",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "相扑",
+  "j": "相撲を見たことがある？",
+  "c": "你看过相扑吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "初め",
+  "r": "はじめ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "开始；开头",
+  "j": "月の初めに会った。",
+  "c": "月初见过面。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "火事",
+  "r": "かじ",
+  "t": "①",
+  "pos": "名词",
+  "m": "火灾",
+  "j": "昨日の夜、火事があった。",
+  "c": "昨晚发生了火灾。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 16,
+  "after": 1,
+  "w": "だめ",
+  "r": "だめ",
+  "t": "②",
+  "pos": "な形容词",
+  "m": "不行；不可以",
+  "j": "ここで泳いではだめだよ。",
+  "c": "这里不能游泳哦。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "入院",
+  "r": "にゅういん",
+  "t": "⓪",
+  "pos": "名词・する动词",
+  "m": "住院",
+  "j": "父は一週間入院しました。",
+  "c": "爸爸住了一个星期的院。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "英語",
+  "r": "えいご",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "英语",
+  "j": "英語で手紙を書きます。",
+  "c": "用英语写信。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "簡単",
+  "r": "かんたん",
+  "t": "⓪",
+  "pos": "な形容词",
+  "m": "简单，容易",
+  "j": "これは簡単な問題です。",
+  "c": "这是一道简单的题。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "今晩",
+  "r": "こんばん",
+  "t": "①",
+  "pos": "名词・时间",
+  "m": "今晚",
+  "j": "今晩、何を食べますか。",
+  "c": "今晚吃什么？",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "自然",
+  "r": "しぜん",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "大自然，自然环境",
+  "j": "この町は自然が豊かです。",
+  "c": "这座小城自然资源丰富。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "ドライブ",
+  "r": "ドライブ",
+  "t": "②",
+  "pos": "名词・する动词",
+  "m": "开车兜风",
+  "j": "海までドライブに行きませんか。",
+  "c": "一起开车去海边兜风好吗？",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "夏休み",
+  "r": "なつやすみ",
+  "t": "③",
+  "pos": "名词",
+  "m": "暑假",
+  "j": "夏休みに国へ帰ります。",
+  "c": "暑假回国。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "間違い",
+  "r": "まちがい",
+  "t": "③",
+  "pos": "名词",
+  "m": "错误，差错",
+  "j": "ここに間違いが一つあります。",
+  "c": "这里有一处错误。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "豊か",
+  "r": "ゆたか",
+  "t": "①",
+  "pos": "な形容词",
+  "m": "丰富，富足",
+  "j": "自然の豊かな所に住みたいです。",
+  "c": "想住在自然环境优美的地方。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "給料",
+  "r": "きゅうりょう",
+  "t": "①",
+  "pos": "名词",
+  "m": "工资，薪水",
+  "j": "毎月二十五日に給料をもらいます。",
+  "c": "每月二十五号领工资。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "作る",
+  "r": "つくる",
+  "t": "②",
+  "pos": "一类动词",
+  "m": "做，制作",
+  "j": "これは母が作ったケーキです。",
+  "c": "这是妈妈做的蛋糕。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "ところで",
+  "r": "ところで",
+  "t": "③",
+  "pos": "接续词",
+  "m": "对了，话说回来（转换话题）",
+  "j": "ところで、明日は暇ですか。",
+  "c": "对了，你明天有空吗？",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "～代",
+  "r": "だい",
+  "t": "随搭配变化",
+  "pos": "接尾词",
+  "m": "……费，……钱",
+  "j": "電気代はいくらですか。",
+  "c": "电费是多少？",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "～屋",
+  "r": "や",
+  "t": "随搭配变化",
+  "pos": "接尾词",
+  "m": "……店",
+  "j": "駅の前にパン屋があります。",
+  "c": "车站前有家面包店。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 0,
+  "w": "台風",
+  "r": "たいふう",
+  "t": "③",
+  "pos": "名词",
+  "m": "台风",
+  "j": "明日、台風が来ると聞きました。",
+  "c": "听说明天台风要来。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "夢",
+  "r": "ゆめ",
+  "t": "②",
+  "pos": "名词",
+  "m": "梦，梦想",
+  "j": "昨日、変な夢を見ました。",
+  "c": "昨天做了个奇怪的梦。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "経営",
+  "r": "けいえい",
+  "t": "⓪",
+  "pos": "名词・する动词",
+  "m": "经营，管理",
+  "j": "両親は小さな店を経営しています。",
+  "c": "父母经营着一家小店。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "問題",
+  "r": "もんだい",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "问题，题目",
+  "j": "この問題は難しいです。",
+  "c": "这道题很难。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "意見",
+  "r": "いけん",
+  "t": "①",
+  "pos": "名词",
+  "m": "意见，看法",
+  "j": "あなたの意見を聞きたいです。",
+  "c": "我想听听你的意见。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "人気",
+  "r": "にんき",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "人气，受欢迎",
+  "j": "この歌は学生に人気があります。",
+  "c": "这首歌很受学生欢迎。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "市役所",
+  "r": "しやくしょ",
+  "t": "②",
+  "pos": "名词",
+  "m": "市政府办公处",
+  "j": "市役所は駅の近くにあります。",
+  "c": "市政府在车站附近。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "用事",
+  "r": "ようじ",
+  "t": "⓪",
+  "pos": "名词",
+  "m": "要办的事",
+  "j": "今日は用事があるので、先に帰ります。",
+  "c": "今天有事，我先回去。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "ニュース",
+  "r": "ニュース",
+  "t": "①",
+  "pos": "名词",
+  "m": "新闻，消息",
+  "j": "毎朝、テレビでニュースを見ます。",
+  "c": "每天早上在电视上看新闻。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "ラーメン",
+  "r": "ラーメン",
+  "t": "①",
+  "pos": "名词",
+  "m": "拉面",
+  "j": "駅の近くでラーメンを食べました。",
+  "c": "在车站附近吃了拉面。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "CD",
+  "r": "シーディー",
+  "t": "③",
+  "pos": "名词",
+  "m": "光盘，唱片",
+  "j": "このCDを貸してください。",
+  "c": "请把这张唱片借给我。",
+  "src": "Google 日语合成"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "安心",
+  "r": "あんしん",
+  "t": "⓪",
+  "pos": "名词・する动词",
+  "m": "放心，安心",
+  "j": "母の声を聞いて安心しました。",
+  "c": "听到妈妈的声音就放心了。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "いろいろ",
+  "r": "いろいろ",
+  "t": "⓪",
+  "pos": "副词・な形容词",
+  "m": "各种各样，种种",
+  "j": "図書館にはいろいろな本があります。",
+  "c": "图书馆里有各种各样的书。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "泣く",
+  "r": "なく",
+  "t": "⓪",
+  "pos": "一类动词",
+  "m": "哭，哭泣",
+  "j": "赤ちゃんが泣いています。",
+  "c": "宝宝在哭。",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "足りる",
+  "r": "たりる",
+  "t": "⓪",
+  "pos": "二类动词",
+  "m": "够，足够",
+  "j": "千円で足りますか。",
+  "c": "一千日元够吗？",
+  "src": "Jisho"
+ },
+ {
+  "n": 17,
+  "after": 1,
+  "w": "～について",
+  "r": "について",
+  "t": "随搭配变化",
+  "pos": "惯用表达",
+  "m": "关于……，就……而言",
+  "j": "日本の食べ物について話しました。",
+  "c": "聊了有关日本食物的话题。",
+  "src": "Google 日语合成"
+ }
+]
+;
+const lectures={}
+function unit(id,text){
+ let section
+ const list=lectures[id]=[]
+ for(const line of text.trim().split(/\r?\n/)){
+  const [key,...items]=line.slice(1).split('|')
+  if('#+%'.includes(line[0])){
+   const [formula,refs='']=items
+   section={type:line[0],title:key,formula,refs,points:[],samples:[],table:[]}
+   list.push(section)
+  }else if(line[0]==='=')section.table.push([key,...items])
+  else if(line[0]==='>')section.samples.push([key,...items])
+  else section.points.push(line.split('|'))
+ }
+}
+function examplesFor(i,s){
+ const list=s.refs.split(' ').filter(Boolean).flatMap(ref=>{
+  const [group,range]=ref.split('.'),rows=sentenceBook[i][group-1].lines
+  if(!range)return rows
+  const [first,last=first]=range.split('-').map(Number)
+  return rows.slice(first-1,last)
+ })
+ return [...list,...s.samples]
+}
+
+;
+unit(9,`%动词原形与五种常用形式
+原形|动词在词典里的形式叫原形，也叫基本形、辞书形。比如「見る」是“看”，「洗う」是“洗”。基本形可以表示日常习惯或将来的动作。
+类别和形式|动词按变化规律分为一类、二类、三类。每一类都能变成下表中的形式。例如「見る」和「見ない」是同一个二类动词的两种形式。
+=形式|以「見る」为例|含义或作用
+=基本形|見る|看
+=ます形|見ます|看（礼貌）
+=て形|見て|连接下一个动作或句型
+=た形|見た|看了
+=ない形|見ない|不看
+%一类、二类、三类动词
+一类动词（五段）|词尾会在不同的假名段之间变化。洗う的う会变成い或わ，如洗います、洗わない。以う、く、ぐ、す、つ、ぬ、ぶ、む结尾的普通动词通常属于一类，部分以る结尾的也属于一类。
+二类动词（一段）|以る结尾，る前一拍在い段或え段。变形时去る，前面的部分不变。見る（みる）变成見ます、見ない，寝る（ねる）变成寝ます、寝ない。
+三类动词（不规则）|する、来る（くる）和「名词＋する」等。する变成します、しない，来る变成来ます（きます）、来ない（こない）。
+容易混淆|る前是い段或え段也有一类动词，如帰る、入る、走る、知る、切る。同样读きる，着る是二类，切る是一类。
+=原形|类别|ます形|ない形
+=撮る（とる）|一类|撮ります|撮らない
+=切る（きる）|一类|切ります|切らない
+=着る（きる）|二类|着ます|着ない
+=掃除する|三类|掃除します|掃除しない
+%本课动词分类
+=类别|原形|ます形
+=一类|洗う|洗います
+=一类|撮る|撮ります
+=一类|書く|書きます
+=一类|読む|読みます
+=一类|行く|行きます
+=二类|見る|見ます
+=二类|寝る|寝ます
+=二类|見せる|見せます
+=二类|食べる|食べます
+=三类|掃除する|掃除します
+=三类|結婚する|結婚します
+=三类|する|します
+=三类|来る|来ます（きます）
+#～ことができます　能做……|动词辞书形＋ことができます|1 2.3
+用法|说明会做某事，或某个地方、条件允许做某事。否定把できます换成できません，提问在句末加か。
+>ここで写真を撮ることができますか。|这里能拍照吗？|ここで しゃしんを とることが できますか。
+#～は…ことです　……是做某事|名词＋は＋动词辞书形＋ことです|2.1-2
+用法|「本を読む」是“读书”，加こと就能表示“读书这件事”。说爱好用「趣味は～ことです」，说喜欢做什么用「～ことが好きです」。动词前原有的を、で等助词保留。
+#～前に　在……之前|动词辞书形＋前に ／ 名词＋の前に|3
+用法|「A前にB」表示先做B，再做A。即使整件事发生在昨天，前に前的动词也用辞书形。时间长度直接加前に，如「三年前に」是三年前。
+>昨日、寝る前に本を読みました。|昨天睡前看了书。|きのう、ねる まえに ほんを よみました。
++补充 · 路程与用时|起点＋から＋终点＋まで＋交通工具＋で＋时长＋かかります
+用法|から表示起点，まで表示终点。时间后加ぐらい表示大约。问需要多久用「どのぐらいかかりますか」。
+>家から公園までバスで三十分ぐらいかかります。|从家到公园坐公交大约需要三十分钟。|いえから こうえんまで バスで さんじゅっぷんぐらい かかります。`)
+unit(10,`%ます形的含义
+含义|ます形是动词的礼貌说法。「行く」和「行きます」都表示“去”。对老师、长辈或不太熟悉的人说话时常用行きます。
+词干|把ます形末尾的ます去掉，留下的部分就可以接本课的句型。例如「持ちます」去掉ます，得到「持ち」，接ましょうか就成了「持ちましょうか」。
+%一类动词（五段）|词尾う段 → 同行い段＋ます
+特点|一类动词的最后一个假名随变形改变。普通动词中，不以る结尾的通常是一类，帰る、入る等也属于一类。以「運ぶ」为例，ぶ在ば、び、ぶ、べ、ぼ这一行，对应的い段是び，所以運ぶ → 運び → 運びます。
+=词尾|换成|原形|ます形
+=う|い|手伝う|手伝います
+=く|き|聞く|聞きます
+=ぐ|ぎ|泳ぐ|泳ぎます
+=す|し|話す|話します
+=つ|ち|持つ|持ちます
+=ぬ|に|死ぬ|死にます
+=ぶ|び|運ぶ|運びます
+=む|み|読む|読みます
+=る|り|帰る|帰ります
+%二类动词（一段）|去る＋ます
+特点|原形以る结尾，る前一拍在い段或え段。变形时前面的读音保持不变。着る（きる）去掉る就是着（き），所以是着ます（きます）。
+注意|帰る（かえる）虽然也以え段音加る结尾，却是一类，要变成帰ります。
+=原形|去る|ます形
+=着る|着（き）|着ます
+=忘れる|忘れ|忘れます
+=食べる|食べ|食べます
+%三类动词（不规则）|する → します ／ 来る → 来ます
+特点|する和来る有各自的变法。「名词＋する」保留名词，只将する改为します。来る的读音从くる变成きます。
+=原形|ます形|读音
+=する|します|します
+=残業する|残業します|ざんぎょうします
+=来る|来ます|きます
+%本课动词的ます形
+=类别|原形|ます形|去ます
+=一类|手伝う|手伝います|手伝い
+=一类|運ぶ|運びます|運び
+=一类|持つ|持ちます|持ち
+=一类|死ぬ|死にます|死に
+=一类|待つ|待ちます|待ち
+=一类|話す|話します|話し
+=一类|泳ぐ|泳ぎます|泳ぎ
+=一类|聞く|聞きます|聞き
+=二类|忘れる|忘れます|忘れ
+=二类|着る|着ます|着
+=二类|借りる|借ります|借り
+=三类|残業する|残業します|残業し
+=三类|来る|来ます|来（き）
+=三类|する|します|し
+%ます形的时态和否定|词干＋ます／ません／ました／ませんでした
+变化|词干保持不变。习惯和将来的动作都可以用ます。已经做过用ました，过去没做用ませんでした。
+=时间|肯定|否定
+=现在或将来|働きます|働きません
+=过去|働きました|働きませんでした
+#～ませんか　邀请对方|ます形词干＋ませんか|1
+用法|邀请对方一起做事，语气委婉。休みます → 休みませんか。接受可说「ええ、そうしましょう」，不方便时可说「すみません、今日はちょっと…」。
+#～ましょう　一起……吧|ます形词干＋ましょう|2.1-2
+用法|主动提出一起行动，也可以用来接受邀请。行きます → 行きましょう。
+#～ましょうか　商量或主动帮忙|ます形词干＋ましょうか|2.3-4
+用法|大家一起做时表示商量。加上「私が」时，通常是说话人提出由自己来做。
+#～たいです　想做……|ます形词干＋たいです|3.2-4
+用法|表达自己的愿望，或询问对方的愿望。買います → 買いたいです。动作对象可用を或が。たい按い形容词变化。
+=时间|肯定|否定
+=现在|行きたいです|行きたくないです
+=过去|行きたかったです|行きたくなかったです
+#～がほしいです　想要……|名词＋がほしいです|3.1
+用法|想得到某物，用「水がほしいです」。想做一个动作，用「水を飲みたいです」。不想要用「ほしくないです」。
+#～に行きます　去做……|地点＋へ／に＋ます形词干或活动名词＋に＋行く／来る／帰る|4
+用法|移动的目的用に表示。借ります → 借りに来ます。勉強、買い物等活动名词直接接に。行く是去，来る是来，帰る是回去。
+#だけ・しか　只……|数量或名词＋だけ ／ 数量或名词＋しか＋否定|5
+用法|だけ表示限定范围。しか强调数量少、选择有限，后面搭配否定。五分だけ待ちます和五分しか待ちません都可以译成“只等五分钟”。
++补充 · で与でも|场所＋で＋活动＋があります ／ 疑问词＋でも|6
+用法|活动举办地用で，物品存在的地点用に。何でも表示什么都，いつでも表示随时，どこでも表示哪里都。`)
+unit(11,`%て形的含义
+含义|て形是动词的连接形式。它能连接前后动作，也能接います说明正在做什么。
+%て形的变法|辞书形 → て形
+一类|按词尾变化。う、つ、る换成って，む、ぶ、ぬ换成んで。く换成いて，ぐ换成いで，す换成して。行く是例外，变成行って。
+二类|去る加て。例如起きる → 起きて，食べる → 食べて。
+三类|する → して，来る（くる）→ 来て（きて）。散歩する → 散歩して。
+=词尾或类别|辞书形|て形
+=う・つ・る|買う・待つ・取る|買って・待って・取って
+=む・ぶ・ぬ|飲む・遊ぶ・死ぬ|飲んで・遊んで・死んで
+=く・ぐ|書く・泳ぐ|書いて・泳いで
+=す|話す|話して
+=例外|行く|行って
+=二类|見る・寝る|見て・寝て
+=三类|する・来る|して・来て
+%本课动词的て形
+=类别|原形|て形
+=一类|出す|出して
+=一类|遊ぶ|遊んで
+=一类|住む|住んで
+=一类|急ぐ|急いで
+=一类|知る|知って
+=一类|飲む|飲んで
+=一类|歩く|歩いて
+=一类|乗る|乗って
+=一类|違う|違って
+=一类|選ぶ|選んで
+=一类|直す|直して
+=二类|浴びる|浴びて
+=二类|遅れる|遅れて
+=三类|連絡する|連絡して
+=三类|洗濯する|洗濯して
+=三类|散歩する|散歩して
+=三类|買い物する|買い物して
+#～て、～　连接动作|动词て形、动词て形、最后一个动作|1
+用法|按发生顺序叙述几件事。前面的动词用て形，最后一个动词表示整串动作的时态。「持って行く」表示把东西带去。
+#～ています　进行、状态和习惯|动词て形＋います|2
+正在进行|待っています表示正在等。动作正在发生时，常和今一起用。
+持续状态|着ています表示已经穿上、现在穿着。持っています还可以表示拥有。问是否认识某人用「知っていますか」，否定回答常说「知りません」。
+习惯|和毎日、毎朝等一起用，表示反复做某事。
+>毎朝、公園を歩いています。|每天早上都在公园散步。|まいあさ、こうえんを あるいています。
+#もう・まだ　已经和还没|もう＋动词ましたか ／ まだ＋动词て形＋いません|3
+用法|询问动作是否完成，用「もう食べましたか」。没完成用「まだ食べていません」，也可简答「まだです」。问目前是否已处于某种状态，用「もう～ていますか」。
+#～てから　做完以后再……|动词て形＋から、后一个动作|4
+用法|强调前一个动作完成后才做后一个。読んでから書きます表示读完再写。单纯叙述做了哪些事时用て连接即可。
++补充 · 并列描述|い形容词去い＋くて ／ な形容词词干或名词＋で
+用法|连续描述同一个人或事物的特点时，前一项用连接形式。いい变成よくて。
+>この店は安くて、おいしいです。|这家店又便宜又好吃。|この みせは やすくて、おいしいです。
+=词类|原形|连接形式
+=い形容词|安い|安くて
+=な形容词|静かだ|静かで
+=名词|学生だ|学生で`)
+unit(12,`%て形的含义
+含义|本课用て形表达请求、许可和禁止。て形末尾是で的动词，直接接后面的部分，例如「読んで＋ください」。
+一类|う、つ、る变って，む、ぶ、ぬ变んで，く变いて，ぐ变いで，す变して。行く特殊，变行って。
+二类|去る加て。例如開ける → 開けて。
+三类|する变して，来る变来て（きて）。
+%本课动词的て形
+=类别|原形|て形
+=一类|触る|触って
+=一类|座る|座って
+=一类|使う|使って
+=一类|走る|走って
+=二类|止める|止めて
+=二类|開ける|開けて
+=三类|説明する|説明して
+=三类|コピーする|コピーして
+#～てください　请做……|动词て形＋ください|1
+用法|请对方做一件事。待つ → 待って → 待ってください。て形以で结尾时，直接加ください，如「読んでください」。熟人之间可只说「待って」。
+#～てくださいませんか　能请您……吗|动词て形＋くださいませんか|2
+用法|用问句委婉请求对方帮忙。向不熟悉的人请教、请人稍等时都可以用。虽然有ません，意思仍是希望对方做这件事。
+#～てもいいです　可以……|动词て形＋もいいです（か）|3
+用法|陈述句表示允许。加か表示征求许可，通常是问自己能否做某事。答应可说「はい、どうぞ」，婉拒可说「すみません、ここではちょっと…」。
+#～てもかまいません　……也没关系|动词て形＋もかまいません|4
+用法|表示某种做法不会造成不便，自己不介意。加か也可以礼貌地征求同意。
+#～てはいけません　禁止……|动词て形＋はいけません|5
+用法|说明规定或禁止的行为。这里的は读わ。読む变成読んで，所以是「読んではいけません」。
+=表达目的|同一个动作|意思
+=请求|窓を開けてください。|请你开窗。
+=询问许可|窓を開けてもいいですか。|我能开窗吗？
+=允许|窓を開けてもかまいません。|开窗也没关系。
+=禁止|窓を開けてはいけません。|不允许开窗。
++补充 · 地点助词|活动场所＋で ／ 进入或放置的目标＋に
+用法|在某处进行动作，用で。进入某处、把物品放到某处，用に。
+>教室で本を読んでください。|请在教室里读书。|きょうしつで ほんを よんで ください。
+>机の上に本を置いてください。|请把书放在桌上。|つくえの うえに ほんを おいて ください。`)
+unit(13,`%た形的含义
+含义|た形是动词的过去肯定简体。食べた表示吃了。接在不同句型里，还可以表示经历、先后或建议。
+%た形的变法|て形末尾的て → た，で → だ
+一类|う、つ、る换成った，む、ぶ、ぬ换成んだ。く换成いた，ぐ换成いだ，す换成した。行く的た形是行った。
+二类|去掉る加た。例如見る → 見た，降りる → 降りた。
+三类|する → した，来る（くる）→ 来た（きた）。た形可以单独表示过去发生的动作，也可接在句型里。
+=辞书形|て形|た形
+=買う・待つ・取る|買って・待って・取って|買った・待った・取った
+=飲む・遊ぶ・死ぬ|飲んで・遊んで・死んで|飲んだ・遊んだ・死んだ
+=書く・泳ぐ|書いて・泳いで|書いた・泳いだ
+=話す・行く|話して・行って|話した・行った
+=食べる・見る|食べて・見て|食べた・見た
+=する・来る|して・来て|した・来た
+%本课动词的た形
+=类别|原形|た形
+=一类|上がる|上がった
+=一类|下がる|下がった
+=一类|気が付く|気が付いた
+=一类|登る|登った
+=一类|歌う|歌った
+=一类|取る|取った
+=二类|出る|出た
+=二类|降りる|降りた
+=二类|調べる|調べた
+=三类|心配する|心配した
+=三类|予約する|予約した
+=三类|引っ越しする|引っ越しした
+=三类|ジョギングする|ジョギングした
+=三类|アドバイスする|アドバイスした
+#～たほうがいいです　最好……|动词た形＋ほうがいいです ／ 名词＋のほうがいいです|1
+用法|给对方建议。这里用た形也能建议将来的做法。比较两种选择时，可以用「名词＋のほうがいいです」说明哪一种更好。
+#～た後で　在……之后|动词た形＋後で ／ 名词＋の後で|2
+用法|「Aた後でB」表示A完成以后做B。即使说的是明天的计划，後で前面也用た形。「食べる前に」是吃之前，「食べた後で」是吃完以后。
+#～たことがあります　曾经……|动词た形＋ことがあります|3
+用法|表示有过某种经历。询问用「～たことがありますか」，从未做过用「一度も～たことがありません」。叙述某次具体的事直接用ました。
+>去年、京都へ行きました。／京都へ行ったことがあります。|去年去了京都。／我去过京都。|きょねん、きょうとへ いきました。／きょうとへ いったことが あります。
+#～たり～たりします　列举动作|动词た形＋り、动词た形＋りします|4
+用法|从多项活动中举出几项，表示做做这个、做做那个。动词以だ结尾就加り变成だり，如読んだり。过去做了这些事，句末用しました。
+#～たり～たりしています　反复变化|相反的动作各用た形加り＋しています|5.1-3
+用法|搭配方向相反的动作，表示两种情况交替出现，如行ったり来たり表示来来回回。
++补充 · それで|それで＋后续情况或问题|5.4
+用法|承接前面发生的事，可以说出结果，也可以追问“那后来呢”。`)
+unit(14,`%ない形的含义
+含义|ない形是动词的非过去否定简体，表示不做某事。行きません和行かない都表示“不去”，前者是敬体，后者是简体。
+作用|ない形还能接不同的句型。行かないでください是“请不要去”，行かなくてもいいです是“可以不去”，行かなければなりません是“必须去”。
+=原形|ない形|中文
+=食べる|食べない|不吃
+=飲む|飲まない|不喝
+=行く|行かない|不去
+=見る|見ない|不看
+=する|しない|不做
+%一类动词的ない形|词尾う段 → 同行あ段＋ない
+规则|飲む的む在ま、み、む、め、も这一行，换成あ段的ま，再加ない，得到飲まない。
+注意|以う结尾时要变成わ，如買わない、使わない、笑わない。表示“有”的ある直接变成ない。
+=词尾|变化|原形|ない形
+=う|わない|買う|買わない
+=く|かない|書く|書かない
+=ぐ|がない|泳ぐ|泳がない
+=す|さない|話す|話さない
+=つ|たない|待つ|待たない
+=ぬ|なない|死ぬ|死なない
+=ぶ|ばない|遊ぶ|遊ばない
+=む|まない|飲む|飲まない
+=る|らない|送る|送らない
+%二类动词的ない形|去る＋ない
+规则|二类动词的词干保持不变。如止める去掉る得到止め，加ない就是止めない。
+=原形|去る|ない形
+=食べる|食べ|食べない
+=起きる|起き|起きない
+=見る|見|見ない
+=止める|止め|止めない
+=捨てる|捨て|捨てない
+=決める|決め|決めない
+=いる|い|いない
+%三类动词的ない形|する → しない ／ 来る → 来ない
+规则|来る读くる，来ない读こない。复合动词只变最后的する，前面保持不变。
+=原形|ない形
+=する|しない
+=来る（くる）|来ない（こない）
+=勉強する|勉強しない
+=予約する|予約しない
+=出張する|出張しない
+=経験する|経験しない
+%本课动词的ない形
+=类别|原形|ない形
+=一类|返す|返さない
+=一类|笑う|笑わない
+=一类|祝う|祝わない
+=一类|立つ|立たない
+=一类|書く|書かない
+=一类|使う|使わない
+=一类|送る|送らない
+=一类|ある|ない
+=一类|飲む|飲まない
+=一类|入る|入らない
+=一类|行く|行かない
+=一类|待つ|待たない
+=二类|捨てる|捨てない
+=二类|決める|決めない
+=二类|いる|いない
+=二类|食べる|食べない
+=二类|起きる|起きない
+=二类|止める|止めない
+=二类|開ける|開けない
+=三类|出張する|出張しない
+=三类|経験する|経験しない
+=三类|びっくりする|びっくりしない
+=三类|する|しない
+=三类|来る|来ない（こない）
+=三类|運動する|運動しない
+=三类|残業する|残業しない
+#～ないでください　请不要做某事|动词ない形＋でください|1.1
+用法|请求或要求对方不要做某事。保留ない，在后面加でください，注意中间的で。
+变化|開ける → 開けない → 開けないでください
+>窓を開けないでください。|请不要开窗。
+>ここに車を止めないでください。|请不要在这里停车。
+>お酒を飲まないでください。|请不要喝酒。
+#～ないでくださいませんか　能请您不要……吗|动词ない形＋でくださいませんか|1.2
+用法|用问句礼貌地请求对方别做某事。比直接说「～ないでください」更委婉。句末虽然有ませんか，整句是在提出请求。
+变化|捨てる → 捨てない → 捨てないでくださいませんか
+>ここに車を止めないでくださいませんか。|能请您别在这里停车吗？
+>そこにごみを捨てないでくださいませんか。|能请您别往那里扔垃圾吗？
+#～なくてもいいです　可以不做、不必做|ない → なくて＋もいいです|2
+用法|允许对方不做某事，做不做都可以。句末加か表示询问是否可以不做。
+变化|買う → 買わない → 買わなくて → 買わなくてもいいです
+=表达|中文|含义
+=来ないでください|请不要来|希望对方别来
+=来なくてもいいです|不来也行|对方可以自己决定
+#～ないほうがいいです　最好不要做|动词ない形＋ほうがいいです|3
+用法|给出建议，认为不做这件事比较好。「ほうがいい」表示其中一种选择更好，前面用た形建议做，用ない形建议别做。
+变化|買う → 買わない → 買わないほうがいいです
+>それは買わないほうがいいですよ。|那个东西最好别买。
+=接续|例句|意思
+=た形＋ほうがいい|買ったほうがいいです。|最好买
+=ない形＋ほうがいい|買わないほうがいいです。|最好别买
+#～なければなりません　必须做|ない → なければ＋なりません|4
+用法|なければ表示“如果不做”，なりません表示“不行”。连起来就是“不做不行”，表示必须履行的义务。
+变化|飲む → 飲まない → 飲まなければ → 飲まなければなりません
+=ない形|把ない换成なければ
+=飲まない|飲まなければ
+=帰らない|帰らなければ
+=行かない|行かなければ
+=しない|しなければ
+=食べない|食べなければ
+#～ないといけません　必须做|动词ない形＋と＋いけません|5
+用法|表示不做就不行，和上一句型都表示“必须”。这一句型保留完整的ない形，再加といけません。口语里「もう帰らないと」也能表示“我得回去了”。
+变化|帰る → 帰らない → 帰らないと → 帰らないといけません
+=句型|接法|结果
+=～なければなりません|替换ない|帰らなければなりません
+=～ないといけません|保留ない|帰らないといけません
+%六个句型对比
+以下都从「行く → 行かない」变化而来。前两句请求对方别去，第三句让对方自己决定，第四句给建议，最后两句表示必须去。
+=用途|日语|中文
+=要求|行かないでください|请不要去
+=礼貌请求|行かないでくださいませんか|能请您不要去吗
+=允许|行かなくてもいいです|可以不去
+=建议|行かないほうがいいです|最好不要去
+=义务|行かなければなりません|必须去
+=义务|行かないといけません|必须去
++补充 · それから|第一句话。それから、第二句话。|6
+用法|それから表示“然后”，也可以补充另一条要求，译成“还有、另外”。下面先请对方别工作，又补充了不要喝酒。
++补充 · 过去否定|ない去い＋かった → なかった
+用法|过去没有做某事，把ない换成なかった。表示人或动物不在用いない，表示物品没有用ない。
+>昨日、教室に誰もいませんでした。|昨天教室里一个人也没有。|きのう、きょうしつに だれも いませんでした。
+=原形|现在否定|过去否定
+=飲む|飲まない|飲まなかった
+=いる|いない|いなかった
+=ある|ない|なかった`)
+unit(15,`%动词活用总表|辞书形 → ます形・て形・た形・ない形
+一类|ます形换成い段加ます。ない形换成あ段加ない，う换成わ。て形按词尾分组变化，把末尾て或で改成た或だ就是た形。
+二类|去る后分别加ます、て、た、ない。如起きる去る，留下起き。
+三类|する和来る分别记。来る的读音依次为くる、きます、きて、きた、こない。
+=辞书形|ます形|て形|た形|ない形
+=買う|買います|買って|買った|買わない
+=待つ|待ちます|待って|待った|待たない
+=帰る|帰ります|帰って|帰った|帰らない
+=読む|読みます|読んで|読んだ|読まない
+=遊ぶ|遊びます|遊んで|遊んだ|遊ばない
+=死ぬ|死にます|死んで|死んだ|死なない
+=書く|書きます|書いて|書いた|書かない
+=泳ぐ|泳ぎます|泳いで|泳いだ|泳がない
+=話す|話します|話して|話した|話さない
+=行く|行きます|行って|行った|行かない
+=見る|見ます|見て|見た|見ない
+=食べる|食べます|食べて|食べた|食べない
+=する|します|して|した|しない
+=来る|来ます|来て|来た|来ない
+#五种形式的常用句型|読む → 読みます → 読んで → 読んだ → 読まない
+用法|同一个动词接不同的句型时，形式也会改变。表示能力用辞书形，表示经历用た形。
+>日本語の新聞を読むことができます。|能读日文报纸。
+>日本語の新聞を読んだことがあります。|曾经读过日文报纸。
+=形式|句型|例子
+=辞书形|～前に|読む前に
+=ます形去ます|～たい|読みたい
+=て形|～てから|読んでから
+=た形|～た後で|読んだ後で
+=ない形|～ないでください|読まないでください
+#副词与否定|あまり・全然・少しも・一度も・なかなか・まだ＋否定|1
+用法|あまり表示“不太”，全然、少しも表示“一点也不”，一度も表示“一次也没”。なかなか表示事情迟迟没发生，まだ表示目前还没发生。
+#过去与将来的时间表达|时间副词＋动作|2
+过去|さっき指刚才，最近指最近一段时间，可搭配过去发生的事或持续至今的情况。
+将来|すぐ表示马上行动，もうすぐ表示某件事快要发生，これから表示从现在开始，そろそろ表示差不多到时候了。
+#ずっと・しばらく　持续时间|ずっと／しばらく＋持续的动作或状态|3.1-2
+用法|ずっと表示一直持续，しばらく表示一段时间。待っていてください是请对方继续等着。
+#ぜひ　强烈的愿望和邀请|ぜひ＋～たいです／～てください|3.3-4
+用法|用于自己的愿望时表示“很想”，用于邀请和请求时表示“请务必”。
+#程度与频率|程度副词＋形容词或动词 ／ 频率副词＋动词|4
+程度|とても表示非常，ちょっと、少し表示有一点。もっと表示更加，更に（さらに）表示进一步。
+频率|从高到低依次是いつも（总是）、よく（经常）、時々（有时）、たまに（偶尔）。
++补充 · 副词的不同含义||5
+用法|比较句中的ずっと表示“……得多”。なかなか后接肯定评价时表示“相当”。もう表示“已经”，放在数量前表示“再……”。だいたい表示大致、通常，まず表示首先。`)
+unit(16,`%动词的敬体与简体|ます → 辞书形，ません → ない形，ました → た形，ませんでした → なかった形|1.1-2
+用法|对老师、陌生人通常用敬体。家人和熟悉的朋友之间常用简体。简体口语提问时常省略か，句末语调上扬。
+变化|食べます变成食べる。过去否定从食べない变起，把末尾い换成かった，得到食べなかった。
+=时间与肯否|敬体|简体
+=非过去肯定|食べます|食べる
+=非过去否定|食べません|食べない
+=过去肯定|食べました|食べた
+=过去否定|食べませんでした|食べなかった
+%い形容词的简体|去掉句末です，保留形容词的时态和肯否|1.3-4
+变化|寒い直接结句。否定去い加くない，过去去い加かった，过去否定去い加くなかった。いい的后三种形式从よい变化。
+=形式|寒い|いい
+=非过去肯定|寒い|いい
+=非过去否定|寒くない|よくない
+=过去肯定|寒かった|よかった
+=过去否定|寒くなかった|よくなかった
+%名词与な形容词的简体|名词或な形容词词干＋だ／ではない／だった／ではなかった|2
+变化|现在肯定用だ，过去肯定用だった。口语中では常说成じゃ。きれい属于な形容词，简体是きれいだ。
+提问|朋友之间问“有空吗”常说「暇？」。回答可说「うん、暇だよ」。ね表示向对方确认，よ表示告知。
+=形式|名词|な形容词
+=非过去肯定|学生だ|暇だ
+=非过去否定|学生じゃない|暇じゃない
+=过去肯定|学生だった|暇だった
+=过去否定|学生じゃなかった|暇じゃなかった
+#整句的敬体与简体||3
+用法|保留原句的时间、肯定或否定。每个句子分别按动词、形容词或名词的规则变形。下列箭头左边是敬体，右边是简体。
+#愿望、许可、能力和原因||4
+用法|たいです、てもいいです去掉です。できません变为できない。名词接から表示原因时，「雨ですから」变成「雨だから」。
+#经历、禁止、义务和进行||5
+用法|あります变成ある，いけません变成いけない，なりません变成ならない。ています变成ている，在对话中还可以缩成てる。
+#免除义务、建议、邀请和列举||6
+用法|なくてもいいです和たほうがいいです去掉です。邀请的「～ませんか」常说成「～ない？」。列举动作的「～たりします」改成「～たりする」。
++补充 · が与けど|敬体句＋が ／ 简体句＋けど|7
+用法|两者都可以表示转折，けど更口语。名词和な形容词现在肯定接だけど，如「日曜日だけど」。前半句用简体加けど，后半句依然可以用敬体。`)
+unit(17,`%简体小句的基本形式|简体小句＋と／か／名词
+含义|小句是放在大句子里的一个短句。例如「雨が降る」是“下雨”，放进「雨が降ると思います」就表示“我觉得会下雨”。整句以ます结尾，里面的小句仍用简体。
+变化|动词和い形容词直接用简体。な形容词、名词的非过去肯定形式，接と时保留だ，接か时去掉だ。过去的だった和否定的ではない保留。
+=类别|敬体|简体|接と思います
+=动词|来ます|来る|来ると思います
+=い形容词|高いです|高い|高いと思います
+=な形容词|簡単です|簡単だ|簡単だと思います
+=名词|学生です|学生だ|学生だと思います
+#～と言います　引用和转述|「原话」＋と＋言う ／ 简体小句＋と＋言う、書く、聞く|1
+直接引用|把原话放在「　」里，保留原来的ます、です。と表示前面是说话的内容。
+间接转述|把原话改成简体，再加と。来年結婚します → 来年結婚する → 来年結婚すると言いました。用書きました表示写道，用聞きました表示听说。
+#～と思います　我认为……|简体小句＋と思います|2
+用法|表达自己的看法。いい本です变成いい本だ，再接と思います。描述别人持续持有的看法常用「～と思っています」。询问对方意见用「どう思いますか」。
+#疑问词＋～か　不知道何时、何地、谁……|含疑问词的简体小句＋か＋分かりません／教えてください|3
+用法|把什么时候、哪里、谁等问题放进一句话里，保留疑问词，末尾加か。小句里的主语通常用が。「いつ終わりますか」变成「いつ終わるか」。
+#～かどうか　是否……|不含疑问词的简体小句＋かどうか＋分かりません|4
+用法|当问题可以用是或否回答时，用かどうか。終わりましたか → 終わったかどうか。名词、な形容词现在肯定去掉だ，用「中国人かどうか」「簡単かどうか」。
+=原来的问题|放进句子里|意思
+=いつ来ますか。|いつ来るか分かりません。|不知什么时候来
+=来ますか。|来るかどうか分かりません。|不知会不会来
+#动词修饰名词　……的人或物|动词简体＋名词|5
+用法|把动作放在名词前。「私が作りました」变成「私が作った」，直接接パン，就是“我做的面包”。正在进行的动作保留ている，如「立っている人」。
+助词|修饰名词的小句中，表示动作发出者的が有时可以改成の，所以「私が作ったパン」也可说成「私の作ったパン」。
+#形容词和名词修饰名词|い形容词＋名词 ／ な形容词词干＋な＋名词 ／ 名词＋の＋名词|6
+用法|い形容词直接接名词，如高い会社。な形容词简体结尾的だ换成な，如簡単な問題。名词连接名词用の，如英語の先生。过去、否定形式直接接，如「昔、静かだった町」。
+=用法|な形容词|名词
+=引用|簡単だと思う|先生だと思う
+=是否|簡単かどうか|先生かどうか
+=修饰名词|簡単な問題|先生の本
+#～たり～たり　列举不同情况|い形容词去い＋かったり ／ な形容词词干或名词＋だったり|7
+用法|列出两种或更多可能，表示“有的……有的……”或“有时……有时……”。高い变成高かったり，静か变成静かだったり。名词＋によって違います表示因某种条件不同而有差异。
++补充 · ～について、ところで|名词＋について ／ ところで＋新话题
+用法|について表示“关于……”，用于说明谈论的主题。ところで用来换话题，常译作“对了”。
+>日本の夏休みについて話しました。|聊了关于日本暑假的事。|にほんの なつやすみに ついて はなしました。
+>ところで、夏休みは日本へ帰りますか。|对了，你暑假回日本吗？|ところで、なつやすみは にほんへ かえりますか。
++补充 · ～代、～屋|名词＋代（だい）／ 名词＋屋（や）
+用法|代表示费用或报酬，如部屋代、アルバイト代。屋表示经营某种商品的店，如本屋、花屋。店名后加さん可以表示亲切或客气。
+>駅の近くにおいしいパン屋さんがあると聞きました。|听说车站附近有家很好吃的面包店。`)
+;
+const core={"9": [["私の趣味は映画を見ることです。", "我的兴趣是看电影。"], ["日本では女の人は16歳から、男の人は18歳から結婚することができます。", "旧例句原意为女性16岁、男性18岁起可结婚。日本自2022年4月起，男女的最低婚龄均为18岁。"], ["家から公園までバスで30分ぐらいかかります。", "从我家到公园乘公交要花30分钟左右。"], ["ご飯を食べる前に、手を洗います。／食事の前に、手を洗います。", "吃饭前洗手。"]], "10": [["５分だけ休みませんか。／ええ、そうしましょう。", "就休息5分钟怎么样？／好，就这么办。"], ["その荷物、私が持ちましょうか。／はい、お願いします。", "那个行李，我来拿吧。／好的，拜托了。"], ["毎日休みたいです。ぜんぜん働きたくないです。でも、お金がほしいです。", "每天都想休息。完全不想工作。但是，想要钱。"], ["来週面接がありますから、デパートへスーツを買いに行きたいです。", "因为下周有面试，所以想去商场买西服。"]], "11": [["お客さんが会議室で待っています。", "客人在会议室等待。"], ["習って、忘れて、忘れて、習って、勉強は楽しいですね。", "学了忘、忘了学，学习可真是快乐呢。"], ["田中さんはもう結婚していますか。／いいえ、まだです。", "田中さん已经结婚了吗？／还没有。"], ["鈴木さんを知っていますか。／いいえ、知りません。", "你认识鈴木さん吗？／不认识。"], ["犬と散歩してから、シャワーを浴びます。", "遛狗之后冲澡。"]], "12": [["ちょっと待ってください。", "稍等一下。"], ["この漢字はどう読みますか。教えてくださいませんか。", "这个汉字怎么读？您能教我吗？"], ["家で仕事をしてもかまいません。", "可以在家工作。"], ["今日は会社を休んでもいいですか。", "今天可以请假（不上班）吗？"], ["試験中、携帯電話を使ってはいけません。", "考试中不允许使用手机。"]], "13": [["もっと野菜を食べたほうがいいですよ。", "多吃些蔬菜比较好哦。"], ["会議が終わった後で、お客さんと食事をしましょうか。", "会议结束后，和客户一起吃饭吧。"], ["一人で旅行したことがありますか。／はい、あります／いいえ、一度もありません。", "你一个人旅行过吗？／是的/一次也没有过。"], ["日本人は桜の下で、歌を歌ったり、お酒を飲んだりします。", "日本人在樱花树下唱歌、喝酒。"], ["成績が上がったり下がったりしています。", "成绩忽上忽下的。"]], "14": [["食事の後、すぐ運動しないほうがいいです。", "饭后最好不要马上运动。"], ["仕事がまだ終わっていませんから、残業しないといけません。", "工作还没做完，所以必须得加班。"], ["これは図書館の本ですから、返さなければなりません。", "这是图书馆的书，所以必须得还。"], ["寒いですから、窓を開けないでください。", "冷，别开窗。"], ["もう時間になりました。待たなくてもいいですか。", "已经到时间了，可以不等了吗？"]], "15": [["バスはなかなか来ません。", "公交车怎么都不来。"], ["そろそろ出かけましょうか。", "我们差不多出门去吧？"], ["ぜひうちへ遊びに来てください。", "请一定来我家玩。"], ["もう一度お願いします。", "拜托再……一次。（用于要求对方重复做某个动作）"], ["ここでしばらく待っていてください。", "请在这里等一会儿。"]], "16": [["雪が降ってるから、道も庭も白くなった。", "因为下雪，路和院子都白了。"], ["日曜日で暇だったから、一日家にいて、本を読んだ。", "星期日很闲，所以一天待在家里看书了。"], ["試験中に辞書を使ってはいけないけど、ノートは大丈夫だよ。", "考试的时候，不可以使用词典，但笔记是可以的哦。"], ["いっしょにサッカーの試合を見に行かない？", "不一起去看足球比赛吗？（邀请）"]]}
+core[17]=[
+ ["日本語は英語よりずっと簡単だと思います。","我觉得日语比英语简单得多。"],
+ ["この書類に間違いがあるかどうか分かりません。","我不知道这份文件里有没有错误。"],
+ ["10年前私が言ったことを覚えていますか。","你还记得我十年前说过的话吗？"],
+ ["アルバイト代は高かったり、安かったり、仕事によって違います。","兼职报酬有高有低，因工作而异。"]
+]
+const focusNotes={
+9:['見る＋こと把动作变成一件事，用来说明趣味。','結婚する＋ことができます表示条件允许。此处保留旧课件原句。','家から公園まで表示起止地点，バスで表示交通方式，30分ぐらい是大致用时。','动词食べる直接接前に，名词食事先加の再接前に。'],
+10:['だけ限定时间。ませんか发出邀请，そうしましょう表示接受。','持つ → 持ちます → 持ちましょうか。私が表明说话人主动帮忙。','休みたい表示想做，働きたくない表示不想做，お金がほしい表示想要某物。','買いに行く表示去买。把行く变为行きたい，表示想去买。'],
+11:['待つ → 待って → 待っています，表示正在等待。','習う → 習って，忘れる → 忘れて。て形连接反复发生的动作。','結婚しています表示已婚状态。まだです省略了結婚していません。','询问认不认识用知っていますか，回答不认识常用知りません。','散歩する → 散歩してから。先遛狗，之后再冲澡。'],
+12:['待つ → 待って，再加ください表示请求。','教える → 教えて。加くださいませんか，语气更委婉。','仕事をする → 仕事をして，加もかまいません表示这样也无妨。','休む → 休んで。てもいいですか用来征求许可。','使う → 使って。接はいけません表示规则禁止。'],
+13:['食べる → 食べた。た形接ほうがいい表示建议。','終わる → 終わった。後で强调开完会以后再去吃饭。','旅行した＋ことがあります询问经历。一度も与否定搭配表示一次也没有。','歌う → 歌ったり，飲む → 飲んだり，列举赏樱时的活动。','上がる和下がる方向相反，用たり交替表示反复变化。'],
+14:['食事の後表示饭后。運動する → 運動しない，接ほうがいいです表示建议。','まだ～ていません表示还没完成。残業しない＋といけません表示必须加班。','返す是一类动词。返す → 返さない → 返さなければ，再加なりません。','開ける是二类动词。去る加ない，再接でください，请对方别开窗。','待つ → 待たない → 待たなくて。接もいいですか，询问可不可以不等。'],
+15:['なかなか和来ません呼应，表示等了很久仍没来。','そろそろ表示时间差不多了，ましょうか表示提议。','ぜひ加强邀请的语气。遊ぶ → 遊びに来る，表示过来玩。','もう放在一度前面表示“再一次”。','しばらく是一会儿，待っていてください是请继续等着。'],
+16:['降ってる是降っている的口语缩略。白い去い加くなる，表示变白。','暇だった是暇です的过去简体。家にいて连接后面的动作，読んだ表示过去。','使ってはいけない表示禁止。けど引出允许使用的东西。','見に行く表示去看。行かない加上升语调，向朋友发出邀请。'],
+17:['英語より表示比较对象。簡単是な形容词，引用肯定判断时保留だ。','間違いがある表示有错误。かどうか把“有没有”放在分かりません前面。','私が言った修饰こと，表示我说过的话。整个短语用を接覚えていますか。','高い和安い分别变成高かったり、安かったり。仕事によって表示因工作而异。']
+}
+
+
+
+;
+const sentenceBook={}
+function book(n,text){
+ let group
+ sentenceBook[n]=[]
+ for(const row of text.trim().split(/\r?\n/)){
+ if(row.startsWith('#')){group={title:row.slice(1),lines:[]};sentenceBook[n].push(group)}
+ else group.lines.push(row.split('|'))
+ }
+}
+book(9,`#～ことができます
+李さんは日本語でメールを書くことができます。|小李能用日语写邮件。
+私は日本語でメールを書くことができません。|我不会用日语写邮件。
+日本では何歳から結婚することができますか。／女の人は16歳から、男の人は18歳からできます。|旧例句问日本几岁能结婚，原答女性16岁、男性18岁。此规定已变更，现行男女均为18岁。
+#～こと
+私の趣味は本を読むことです。|我的爱好是看书。
+私も本を読むことが好きです。|我也喜欢看书。
+私は日本語の本を読むことができます。|我能读日语书。
+#～前に
+ご飯を食べる前に、手を洗います。|吃饭前洗手。动词用辞书形。
+食事の前に、手を洗います。|用餐前洗手。名词接の。`)
+book(10,`#～ませんか
+5分だけ休みませんか。|要不要休息五分钟？
+野菜もちょっと買いませんか。|也买点蔬菜吧？
+田中さんも行きませんか。|田中也一起去吗？还可以理解为“田中也不去吗？”
+#～ましょう・～ましょうか
+みなさん、3回読みましょう。|大家一起读三遍吧。
+週末、サッカーをしましょう。|周末踢足球吧。
+おいしいですね。明日もこの店で食べましょうか。／ええ、そうしましょう。|真好吃。明天也来这家吃吧？好，就这么办。
+その荷物、私が持ちましょうか。／はい、お願いします。|那件行李我来拿好吗？好的，拜托了。
+#～たい・～がほしい
+毎日休みたいです。ぜんぜん働きたくないです。でも、お金がほしいです。|每天都想休息，完全不想工作。但是想要钱。
+起きたかったですが、できませんでした。|本来想起床，但没能起来。
+梨のジュースを買いたいです。|我想买梨汁。を标记动作对象。
+梨のジュースが買いたいです。|我想买梨汁。が标记愿望的对象。
+#～に行きます・来ます・帰ります
+本を借りに来ました。|我来借书。
+図書館へ勉強に行きます。|去图书馆学习。
+スーパーへ卵とパンを買いに行きます。|去超市买鸡蛋和面包。
+お金をもらいに帰りました。|回去拿钱了。
+#だけ和しか
+あの机しか運びません。／あの机しか運びませんでした。|只搬那张桌子。／只搬了那张桌子。
+一つだけ忘れました。|只忘了一样。
+一時間だけ残業します。／一時間だけ残業しました。|只加班一小时。／只加了一小时班。
+五分間しか待ちません。／五分間しか待ちませんでした。|只等五分钟。／只等了五分钟。しか和否定呼应。
+#活动地点与疑问词＋でも
+今日は近くのデパートでバーゲンがあります。|今天附近的百货店有大减价活动。
+何でも安いです。|什么都便宜。`)
+book(11,`#て形连接动作
+傘を持って行きます。|带伞去。
+スーパーへ行って、果物を買って、帰ります。|去超市，买水果，然后回家。
+帰って電話します。|回去后打电话。
+#～ています
+田中さん、お客さんが会議室で待っていますよ。|田中，客人正在会议室等你呢。
+朝5時から起きています。|早上五点就起来了，一直醒着。
+面接がありますから、山田さんは今日、スーツを着ています。|因为有面试，山田今天穿着西装。
+佐藤さんは車を持っていません。|佐藤没有车。
+#もう・まだ～ていません
+田中さんはもう結婚していますか。／いいえ、まだ結婚していません。／まだです。|田中已经结婚了吗？没有，还没结婚。也可以简答“还没有”。
+朝ご飯はもう食べましたか。／いいえ、まだ食べていません。／まだです。|早饭吃过了吗？不，还没吃。
+#～てから
+手を洗ってから食べます。|洗完手再吃。
+3回読んでから書きます。|读三遍再写。
+帰ってから連絡します。|回去后联系。
+ちょっと休んでから、働きます。|稍微休息后再工作。`)
+book(12,`#～てください
+ぜひ電話番号を教えてください。|请一定告诉我电话号码。
+ちょっと待って。|稍等一下。熟人间省略了ください。
+メールで送ってください。|请用邮件发送。
+#～てくださいませんか
+この漢字はどう読みますか。教えてくださいませんか。|这个汉字怎么读？您能教教我吗？
+ちょっと待ってくださいませんか。|能请您稍等一下吗？
+メールで送ってくださいませんか。|您能用邮件发送吗？
+#～てもいいです
+家で仕事をしてもいいです。|可以在家工作。
+住所を教えてもいいですか。|我可以把地址告诉别人吗？
+今日は会社を休んでもいいですか。|我今天可以请假吗？
+#～てもかまいません
+家で仕事をしてもかまいません。|在家工作也可以。
+明日行ってもかまいません。|明天去也没关系。
+#～てはいけません
+図書館で食事してはいけません。|不能在图书馆吃饭。
+その部屋に入ってはいけません。|不能进入那个房间。
+静かにしてください。声を出して読んではいけません。|请保持安静，不可以出声朗读。`)
+book(13,`#～たほうがいいです
+もっと野菜を食べたほうがいいですよ。|最好多吃点蔬菜。
+速いですから、飛行機のほうがいいです。|因为速度快，坐飞机比较好。
+電話番号も書いたほうがいいですか。／はい、そうしてください。|电话号码也写上比较好吗？是的，请写上。
+#～た後で・名词＋の後で
+朝ご飯を食べた後で、薬を飲みます。|吃过早饭后吃药。
+毎朝、新聞を読んだ後で、コーヒーを飲みます。|每天早上看完报纸后喝咖啡。
+会議が終わった後で、お客さんと食事をしましょうか。|会议结束后，和客户一起吃饭吧？
+会議の後で、お客さんと食事をしましょうか。|会后和客户一起吃饭吧？
+#～たことがあります
+花をたくさんもらったことがあります。|我曾经收到过很多花。
+一人で旅行したことがありますか。／はい、あります。／いいえ、ありません。|独自旅行过吗？有过。／没有。
+一度も日本へ行ったことがありません。|一次都没去过日本。
+#～たり～たりします
+子どもは毎日食べたり遊んだりしています。いいですね。|孩子每天吃吃玩玩，真好啊。
+先週、会議したり残業したりして、大変でした。|上周又是开会又是加班，很辛苦。
+鈴木さん、日曜日に何をしますか。／掃除したり洗濯したりします。|铃木，星期天做什么？打扫卫生、洗衣服之类的。
+#反复变化与对话衔接
+行ったり来たりしています。|来来往往。
+上がったり下がったりしています。|忽上忽下。
+出たり入ったりしています。|进进出出。
+鞄をバスに忘れました。バスを降りたあとで、すぐ気がつきましたが、バスはもう…。／それで、大丈夫でしたか。|我把包落在公交车上了。下车后马上就发现了，可车已经……。那后来没事吧？`)
+book(14,`#～ないでください・～ないでくださいませんか
+私のことを忘れないでください。|请不要忘了我。
+私のことを忘れないでくださいませんか。|能请您别忘了我吗？
+#～なくてもいいです
+そんなこと、知らなくてもいいですよ。|那种事不知道也没关系。
+来なくてもいいです。電話してください。|不用过来了。请打电话。
+家にありますから、買わなくてもいいです。|家里有，不用买了。
+もう時間になりました。待たなくてもいいですか。|时间已经到了，可以不等了吗？
+#～ないほうがいいです
+部屋を出ないほうがいいです。|最好别出房间。
+食事の後、すぐ運動しないほうがいいです。|饭后最好别马上运动。
+暑いですから、外で遊ばないほうがいいです。|天热，最好别在外面玩。天气热写作暑い。
+#～なければなりません
+この薬は、毎日飲まなければなりません。|这种药每天都得吃。
+もう遅いですから、帰らなければなりません。|已经很晚了，必须回去。
+仕事がまだ終わっていませんから、残業しなければなりません。|工作还没结束，必须加班。
+#～ないといけません
+この薬は、毎日飲まないといけません。|这种药每天都得吃。
+もう遅いですから、帰らないといけません。|已经很晚了，必须回去。
+仕事がまだ終わっていませんから、残業しないといけません。|工作还没做完，必须加班。
+#それから
+今日仕事をしないでください。それから、お酒は飲まないでください。|今天请别工作。还有，请不要喝酒。`)
+book(15,`#副词与否定
+今日はあまり寒くないですね。|今天不太冷啊。
+日本語が全然分かりません。|完全不懂日语。
+この本は難しくて少しも分かりません。|这本书很难，一点也看不懂。
+一度も日本料理を食べたことがありません。|一次也没吃过日本料理。
+バスはなかなか来ません。|公交车迟迟不来。
+山本さんはまだ結婚していません。|山本还没结婚。
+#过去和将来
+山川さんはさっき帰りました。|山川刚才回去了。
+最近車を買いました。|最近买了车。
+最近日本に行っていません。|最近没去日本。
+すぐ来てください。|请马上过来。
+バスはもうすぐ来ますよ。|公交车马上就来。
+私はこれから美術館へ行きます。|我现在要去美术馆。
+そろそろ出かけましょうか。|差不多该出门了吧？
+#持续和意愿
+ずっとあなたを待っています。|我一直在等你。
+ここでしばらく待っていてください。|请在这里等一会儿。
+ぜひうちへ遊びに来てください。|请一定来我家玩。
+ぜひ鈴木さんの料理を食べたいです。|我很想尝尝铃木做的菜。
+#程度与频率
+とても辛いです。|非常辣。
+ちょっと辛いです。／少し辛いです。|有点辣。
+もっとがんばります。|我会更加努力。
+更に努力します。|我会进一步努力。
+いつも友達にお金を借ります。|总是向朋友借钱。
+よく友達にお金を借ります。|经常向朋友借钱。
+時々友達にお金を借ります。|有时向朋友借钱。
+たまに友達にお金を借ります。|偶尔向朋友借钱。
+#同一个副词的不同用法
+中国は日本よりずっと広いです。|中国比日本大得多。
+この本はなかなか難しいです。|这本书相当难。
+もう遅いです。|已经很晚了。
+もう一度聞いてください。|请再听一遍。
+日曜日はだいたい外出します。|星期天一般都外出。
+まず、李さんからどうぞ。|首先请小李开始。`)
+book(16,`#日常问答
+梨、食べる？／ううん、食べない。|吃梨吗？不了。
+朝ご飯、食べた？／うん、食べた。|吃早饭了吗？嗯，吃了。
+寒い？／ううん、寒くない。|冷吗？不冷。
+昨日は寒かった。|昨天很冷。
+#名词与な形容词的简体
+昨日、暇だった。|昨天有空。
+明日は水曜日だね。／水曜日じゃないよ。木曜日だよ。|明天星期三吧？不是星期三，是星期四。
+鈴木さん、大丈夫？／うん、大丈夫だよ。|铃木，没事吧？嗯，没事。
+#整句转换
+今日は晴れです。雨ではありません。 → 今日は晴れだ。雨ではない。|今天是晴天，不是雨天。
+昨日は寒かったです。でも、今日はあまり寒くないです。 → 昨日は寒かった。でも、今日はあまり寒くない。|昨天很冷，但今天不太冷。
+わあ、賑やかですね。以前は全然賑やかではありませんでしたよ。 → わあ、賑やかだね。以前は全然賑やかではなかったよ。|哇，真热闹。以前一点也不热闹。
+いつもは8時に起きます。でも、今朝は6時半に起きました。 → いつもは8時に起きる。でも、今朝は6時半に起きた。|平时八点起床，但今天早上六点半就起了。
+#敬体 → 简体 · 愿望、许可、能力和原因
+一番安全な道を選びたいです。 → 一番安全な道を選びたい。|想选最安全的路。
+エアコンをつけてもいいですか。 → エアコンをつけてもいい？|能开空调吗？
+怪我で試合に出ることができません。 → 怪我で試合に出ることができない。|因为受伤不能参加比赛。
+洗濯物を早く中に入れてください。もうすぐ雨ですから。 → 洗濯物を早く中に入れてください。もうすぐ雨だから。|请快把衣服收进去。因为马上要下雨了。此处只变原因句。
+#敬体 → 简体 · 经历、禁止、义务和进行
+日本へ行ったことがありますか。 → 日本へ行ったことがある？|去过日本吗？
+砂糖をたくさん使ってはいけません。 → 砂糖をたくさん使ってはいけない。|不能用太多糖。
+明日試験がありますから、今日は勉強しなければなりません。 → 明日試験があるから、今日は勉強しなければならない。|明天有考试，今天必须学习。
+雪が降っています。 → 雪が降っている。／雪が降ってる。|正在下雪。后一种省略了い。
+#敬体 → 简体 · 允许不做、建议、邀请和列举
+コーヒーに砂糖を入れなくてもいいですよ。 → コーヒーに砂糖を入れなくてもいいよ。|咖啡里不放糖也可以。
+白いスーツを着たほうがいいです。 → 白いスーツを着たほうがいい。|最好穿白色西装。
+いっしょに映画を見に行きませんか。 → いっしょに映画を見に行かない？|一起去看电影吗？
+休みの日に本を読んだり、洗濯をしたりします。 → 休みの日に、本を読んだり、洗濯をしたりする。|休息日看看书、洗洗衣服。
+#が与けど
+いつもは自転車で行きますが、今日は歩きました。／いつもは自転車で行くけど、今日は歩きました。|平常骑自行车去，不过今天走路去了。`)
+book(17,`#直接引用・间接引用
+中村さんは「来年結婚します。」と言いました。|中村说：“我明年结婚。”
+中村さんは来年結婚すると言いました。|中村说明年结婚。
+田中さんは手紙にあなたのことが好きだと書きました。|田中在信里写道，他喜欢你。
+明日台風が来ると聞きました。|听说明天台风要来。
+医者さんは入院しなくてもいいと言いました。|医生说不用住院。日常更常说「お医者さん」。
+#表达想法
+これはいい本だと思います。|我觉得这是本好书。
+中村さんもいい本だと思っています。|中村也认为这是本好书。
+英語は本当に簡単ではないと思います。|我觉得英语真的不简单。
+#疑问词＋か
+この仕事がいつ終わるか分かりません。|不知道这项工作什么时候结束。
+いつドライブに行くか分かりません。|不知道什么时候去兜风。
+この歌が誰の歌か分かりません。|不知道这是谁的歌。
+今晩何を食べるか分かりません。|不知道今晚吃什么。
+#～かどうか
+この仕事が終わったかどうか分かりません。|不知道这项工作是否已经结束。
+あの人が中国人かどうか分かりません。|不知道那个人是不是中国人。
+夏休みに行くことができるかどうか分かりません。|不知道暑假能不能去。
+この書類に間違いがあるかどうか分かりません。|不知道这份文件里有没有错误。
+#动词修饰名词
+松田さんが書いたレポートを読みました。／松田さんの書いたレポートを読みました。|我读了松田写的报告。两种说法都可以。
+これは私が作ったパンです。／これは私の作ったパンです。|这是我做的面包。
+あそこに立っている人は松田さんです。|站在那边的人是松田。
+#形容词与名词修饰名词
+操作が簡単なパソコンが欲しいです。|我想要一台操作简单的电脑。
+英語が専門の先生が休みました。|教英语的老师请假了。
+給料が高い会社に入りたいです。／給料の高い会社に入りたいです。|我想进工资高的公司。
+自然が豊かな国が少なくなりました。／自然の豊かな国が少なくなりました。|自然资源丰富的国家变少了。
+#列举情况
+日本語の先生は中国人だったり、日本人だったりです。|日语老师有的是中国人，有的是日本人。
+アルバイト代は高かったり、安かったり、仕事によって違います。|兼职报酬有高有低，因工作而异。`)
+
+;
+const listening={"9": [["L9-0", "ギターを弾くことができますか。", ["はい、少しできます。", "いいえ、金曜日です。", "駅の近くです。"], 1, "问的是能不能弹吉他。少しできます表示会一点。"], ["L9-1", "毎朝、何をする前に、ニュースを聞きますか。", ["きのう聞きました。", "朝ご飯を食べる前です。", "ラジオで聞きます。"], 2, "何をする前に问时间顺序，ラジオで回答的是工具。"]], "10": [["L10-0", "今度の日曜日、動物園に行きませんか。", ["あそこです。", "もう帰りました。", "いいですね。行きましょう。"], 3, "ませんか在这里是邀请，接受时用ましょう。"], ["L10-1", "その箱、私が運びましょうか。", ["ええ、お願いします。", "三つあります。", "はい、箱です。"], 1, "对方主动帮忙搬箱子。お願いします表示接受。"]], "11": [["L11-0", "もうお昼を食べましたか。", ["パンを二つください。", "いいえ、まだです。", "十二時までです。"], 2, "もう问完成情况，まだです表示还没有。"], ["L11-1", "妹さんは今、何をしていますか。", ["あした行きます。", "はい、妹です。", "音楽を聞いています。"], 3, "今和何をしていますか询问正在进行的动作。"]], "12": [["L12-0", "このえんぴつ、借りてもいいですか。", ["はい、どうぞ。", "三本買いました。", "赤いです。"], 1, "借りてもいいですか是在请求许可，どうぞ表示可以。"], ["L12-1", "すみません、駅までの道を教えてくださいませんか。", ["毎日行きます。", "はい、まっすぐ行ってください。", "切符を買いました。"], 2, "向你问路，まっすぐ行ってください给出方向。"]], "13": [["L13-0", "北海道へ行ったことがありますか。", ["はい、二回あります。", "毎日行きたいです。", "九時に行きます。"], 1, "たことがありますか问有无经历，可以用次数回答。"], ["L13-1", "いつ、コーヒーを飲みますか。", ["黒いです。", "はい、好きです。", "お昼を食べた後です。"], 3, "いつ询问时间，た後です表示在某动作之后。"]], "14": [["L14-0", "ここで靴をぬがないといけませんか。", ["きのう買いました。", "いいえ、そのままでいいです。", "駅の前です。"], 2, "询问是否必须脱鞋。そのままでいい表示保持原样即可。"], ["L14-1", "あしたもお弁当を持って来なければなりませんか。", ["いいえ、持って来なくてもいいです。", "パンがおいしかったです。", "ここで食べました。"], 1, "なければなりませんか确认义务，なくてもいい解除义务。"]], "15": [["L15-0", "すみません、もう一度言ってください。", ["いいえ、一度もありません。", "きのう来ました。", "はい。会議は三時からです。"], 3, "もう一度要求重复。最后一个回答重复了会议时间。"], ["L15-1", "今からどこへ行きますか。", ["さっき帰りました。", "郵便局へ行きます。", "二時からです。"], 2, "どこへ问目的地，今から表示从现在开始。"]], "16": [["L16-0", "きのうの映画、どうだった。", ["おもしろかったよ。", "映画館だよ。", "あした見るよ。"], 1, "どうだった问过去的感受，回答用过去式。"], ["L16-1", "今、ちょっと時間ある。", ["先週だよ。", "時計だよ。", "うん、あるよ。"], 3, "简体问现在有没有空，うん、あるよ是肯定回答。"]], "17": [["L17-0", "あの赤いかばんは、だれが作ったんですか。", ["赤いほうです。", "姉が作りました。", "去年買いました。"], 2, "だれが询问制作者。第二项说是姐姐做的，其他两项分别说颜色和时间。"], ["L17-1", "日曜日の店の営業時間について、田中さんは何と言っていましたか。", ["朝から開いていると言っていました。", "日曜日に聞いてみますか。", "田中さんの店はあそこですよ。"], 1, "何と言っていましたか问田中说过什么。第一项转述了早上就营业的消息。"]]}
+;
+const papers={}
+const task={
+ 読:'せんを ひいた ことばは どう 読みますか。',字:'せんを ひいた ことばを 漢字で どう 書きますか。',語:'（　）に 何を 入れますか。いちばん いい ものを 一つ えらんで ください。',同:'つぎの 文と だいたい 同じ いみの 文を 一つ えらんで ください。',
+ 文:'（　）に 何を 入れますか。いちばん いい ものを 一つ えらんで ください。',星:'★ に 入る ものは どれですか。',穴:'文を 読んで、（　）に 入る ものを 一つ えらんで ください。',問:'つぎの 文を 読んで、しつもんに こたえて ください。',表:'お知らせを 見て、しつもんに こたえて ください。'
+}
+function paper(n,raw){
+ const bank=papers[n]=[]
+ let read=''
+ for(const line of raw.trim().split(/\r?\n/)){
+ const [k,t,options,ex]=line.split('|')
+ if(k==='話'){read=t.replaceAll('~','<br>');continue}
+ const kind='読字語同'.includes(k)?'V':'問表'.includes(k)?'R':'G'
+ let q=t.replace(/\*([^*]+)\*/g,'<u>$1</u>'),why=ex
+ const ans=options.split('/');let right=ans[0]
+ if(k==='星'){
+ const pos=Number(q.match(/@(\d)/)[1])-1
+ right=ans[pos];why='完整句　'+q.replace(/@\d/,ans.join(''))+'　'+why
+ q=q.replace(/@\d/,[0,1,2,3].map(i=>i===pos?' ★ ':' ＿＿ ').join(''))
+ }
+ bank.push({id:'p'+bank.length,kind,q,passage:kind==='R'?read:'',ans,right,why,request:task[k]})
+ }
+ for(const [word,q,spoken,r,why] of listening[n])bank.push({word,q,spoken,id:word,kind:'H',ans:[1,2,3],right:r,why,request:'話を 聞いて、いちばん いい へんじを 一つ えらんで ください。'})
+}
+paper(9,`読|あの *女* の 人は だれですか。|おんな/おとこ/おとな/おねえ|女读おんな。おとこ是男，おとな是大人。
+読|母は *毎晩* ラジオを 聞きます。|まいばん/まいはん/まいあさ/まいしゅう|晩读ばん，注意浊音。
+字|ねこが *て* を 出しました。|手/毛/足/目|手读て，毛读け，目读め。
+字|あそこに *おとこ* の 子が います。|男/兄/弟/父|男の子是男孩，兄、弟指兄弟。
+語|この カメラで 山の 写真を（　）。|とります/かきます/よみます/ききます|相机拍照用写真を撮る。画图才用絵を描く。
+語|おさらが よごれています。水で（　）。|あらいます/あいます/わたります/あります|よごれています表示脏了。用水清洗是洗う。
+同|学校は うちの 近くに あります。|うちから 学校まで とおくないです。/学校は うちの 中に あります。/学校は うちから とおいです。/うちと 学校は 同じです。|近く说明距离短，等于遠くない。
+文|ここで ピアノを（　）ことが できます。|ひく/ひき/ひいて/ひいた|ことができます前接辞书形。弹乐器用弾く。
+文|あした 学校へ（　）まえに、パンを 買います。|行く/行き/行った/行って|买面包先发生，前に前仍用行く。
+文|わたしは えを かく（　）が 好きです。|こと/ものを/ほうを/のに|动词短语加こと后可以作好き的对象。
+文|パーティー（　）まえに、いすを ならべます。|の/に/で/を|名词修饰前用の。
+文|この へや（　）おんがくを 聞く ことが できます。|で/を/が/へ|活动发生的场所用で。へ只标方向。
+星|兄の しゅみは @3 です。|古い/車の/写真を/とること|老车的照片是古い車の写真，を连接撮る。
+星|この 店で @2 できます。|外国の/本を/買う/ことが|本を買う作为整体加ことが。
+穴|あしたは 早く 出ます。ですから、今晩、（　）まえに かばんに 本を 入れます。|ねる/ねた/ねて/ねます|今晚睡觉前准备书包，前に前用辞书形。
+話|月曜日と 木曜日に、わたしは だいがくで うたを ならいます。月曜日は 一人で 行きます。木曜日は 友だちと 行きます。いつも うたを うたう まえに 二人で おちゃを 飲みます。一人の 日は 飲みません。
+問|二人で おちゃを 飲むのは いつですか。|木曜日/毎日/月曜日/日曜日|只有星期四和朋友一起去，独自去的日子不喝茶。
+問|木曜日に まず 何を しますか。|おちゃを 飲みます/うたを うたいます/一人で 帰ります/おちゃを 買います|うたうまえに确定先喝茶。文中没有说买茶。
+話|市の プール　~月・水・金　午前九時から 午後五時まで~土・日　午前十時から 午後七時まで~火・木　休み
+表|午後六時に およぐ ことが できるのは どの 日ですか。|土曜日/火曜日/水曜日/金曜日|周六日开到晚七点，其他开放日五点已关门。`)
+paper(10,`読|ここで *待ちます*。|まちます/もちます/たちます/かちます|待つ读まつ，ます形变まちます。
+読|この 川で *泳ぎます*。|およぎます/およきます/いそぎます/おきます|泳ぐ的ぐ变ぎ，急ぎます才是いそぎます。
+字|父の *しごと* は おもしろいです。|仕事/仕方/用事/工事|仕事读しごと，工事读こうじ。
+字|あの *いぬ* は 小さいです。|犬/太/大/人|犬右上有一点，太的点在下方。
+語|日本の うたを たくさん（　）たいです。|聞き/会い/着/入り|歌を聞く指听歌，去ます接たい。
+語|この いすは 一人で（　）ことが できません。いっしょに もって ください。|はこぶ/たべる/あびる/あるく|后文请一起搬，运送物品用運ぶ。
+同|この 問題は むずかしく ありません。|この 問題は やさしいです。/この 問題は ながいです。/この 問題は みじかいです。/この 問題は むずかしいです。|難しくない指简单，与长短无关。
+文|うみへ（　）に 行きます。|およぎ/およぐ/およいで/およごう|目的助词に前放ます形词干。
+文|きのうは どこへも（　）。|行きたくなかったです/行きたくないでした/行きたいでした/行きたくてでした|过去否定是たくなかった，です放末尾。
+文|のどが かわきました。つめたい 水（　）ほしいです。|が/を/で/に|物品＋がほしい表示想要某物。
+文|Ａ「いっしょに おちゃを 飲みませんか。」Ｂ「ええ、（　）。」|飲みましょう/飲みませんでした/飲まないで/飲んだから|ええ肯定邀请，ましょう承接提议。
+文|Ａ「にもつが おもいです。」Ｂ「じゃ、わたしが（　）ましょうか。」|もち/もって/もつ/もった|持つ的词干是持ち，ましょうか主动提供帮助。
+星|この 店へ @2 来ました。|大きい/かばんを/買い/に|買いに是目的，この店へ为移动方向。
+星|あした いっしょに @3 か。|おいしい/パンを/作り/ません|作る变作ります。ませんか表示邀请。
+穴|きのう 友だちの うちへ あそびに（　）。とても たのしかったです。|行きました/行きたいです/行きませんか/行きましょう|きのう和楽しかった都说明事情已发生。
+話|あした、わたしは おばあさんの たんじょうびの プレゼントを 買いに 行きます。母は 花が いいと 言いました。でも、おばあさんは 本が 好きですから、わたしは 本を 買います。花は 母が 買います。
+問|「わたし」は 何を 買いますか。|本/花/ケーキ/かばん|でも后是本人决定。花是妈妈买。
+問|プレゼントは だれに あげますか。|おばあさん/お母さん/友だち/妹|第一句点明是给奶奶或外婆的生日礼物。
+話|料理教室　~Ａ　火曜日の朝　パン~Ｂ　火曜日の夜　カレー~Ｃ　土曜日の朝　ケーキ~Ｄ　土曜日の夜　パン
+表|夜に パンを 作りたいです。どの クラスが いいですか。|Ｄ/Ａ/Ｂ/Ｃ|同时符合晚上和面包的是D班。`)
+paper(11,`読|子どもが 外で *遊んで* います。|あそんで/まなんで/よんで/のんで|遊ぶ读あそぶ，ぶ变んで。
+読|あそこに *船* が あります。|ふね/ほね/ふな/はね|船单独通常读ふね，ほね是骨头。
+字|毎日 こうえんを *あるきます*。|歩きます/書きます/聞きます/行きます|步行用歩く，读あるく。
+字|東京に *すんで* います。|住んで/読んで/休んで/飲んで|居住用住む，読む是阅读。
+語|バスに（　）、駅まで 行きます。|のって/おりて/でて/あるいて|乗る搭配に。下车用バスを降りる。
+語|父から 電話が ありました。あとで 父に（　）します。|れんらく/そうじ/さんぽ/せんたく|电话语境中再与父亲联系用連絡する。
+同|兄は もう けっこんして います。|兄には おくさんが います。/兄は まだ 一人です。/兄は 来年 けっこんします。/兄は けっこんして いません。|もう結婚しています是已经结婚的状态。
+文|毎朝、牛乳を（　）から 出かけます。|飲んで/飲って/飲み/飲む|む变んで，再加から。
+文|きのう、駅へ（　）、友だちに 会いました。|行って/行いて/行くて/行きて|行く是特例，促音化为行って。
+文|Ａ「もう 手紙を 書きましたか。」Ｂ「いいえ、（　）。」|まだ 書いて いません/もう 書きました/まだ 書きました/もう 書いて います|未完成用まだ～ていません。
+文|何年も 前から この 町（　）住んで います。|に/を/で/へ|居住地点固定用に。
+文|Ａ「あの 方を 知って いますか。」Ｂ「いいえ、（　）。」|知りません/知りました/知って います/知りましょう|不知道通常说知りません。
+星|兄は 今 @3 います。|友だちの/書いた/本を/読んで|友だちの書いた修饰本，整句是哥哥正在读朋友写的书。
+星|手を @2 食べました。|あらって/から/おかしを/少し|洗ってから为固定连接，先洗手。
+穴|わたしは カナダから 来ました。今は 日本で 日本語を（　）。来年も 日本に います。|勉強して います/勉強しましたか/勉強して ください/勉強してから|今は描述目前持续学习的状态。
+話|父は 毎日 六時に うちに 帰ります。いつもは ばんごはんを 食べてから テレビを 見ます。きょうは サッカーの しあいが 六時から あります。父は 帰って、すぐ テレビを つけました。まだ ごはんを 食べて いません。
+問|いつもは テレビを 見る 前に 何を しますか。|ばんごはんを 食べます/サッカーを します/外に 出ます/おふろに 入ります|いつもは指平常，先吃晚饭再看电视。
+問|父は きょう もう 何を しましたか。|テレビを つけました/ばんごはんを 食べました/サッカーを しました/買い物に 行きました|回家马上打开电视，还没吃饭。
+話|市の バス　~駅から 病院まで　10分~病院から 学校まで　5分~学校から 海まで　20分~バスは この じゅんに とまります。
+表|駅で バスに 乗って、学校で おります。何分 かかりますか。|15分/5分/20分/35分|从车站到医院10分钟，再到学校5分钟，共15分钟。`)
+paper(12,`読|あの 人の *声* が 聞こえます。|こえ/こい/おと/くち|人的声音读こえ。音读おと。
+読|あそこに *山* が あります。|やま/かわ/そら/うみ|山读やま，川是かわ。
+字|この *みち* は せまいです。|道/週/通/近|道读みち，指道路。
+字|まどを *あけて* ください。|開けて/閉めて/上げて/出して|開ける指打开，閉める是关闭。
+語|ノートに 名前と 電話の（　）を 書きます。|ばんごう/べんきょう/てんき/じかん|電話番号是电话号码。
+語|あぶないですから、その ナイフに（　）ください。|さわらないで/すわらないで/わすれないで/のらないで|触る搭配に，此处要求不要碰刀。
+同|ここで 食べても かまいません。|ここで 食べても いいです。/ここで 食べては いけません。/ここで 食べて ください。/ここで 食べませんでした。|かまいません表示允许。
+文|ゆっくり（　）ください。|話して/話って/話す/話し|す结尾变して，再接ください。
+文|えんぴつで 名前を（　）も いいですか。|書いて/書く/書いた/書き|書く变書いて，てもいいですか询问许可。
+文|ここで たばこを すって（　）いけません。|は/も/が/を|禁止用てはいけません。
+文|この いす（　）すわっても いいですか。|に/を/が/と|坐下的位置用に。
+文|Ａ「すみません。少し 手伝って（　）。」Ｂ「ええ、いいですよ。」|くださいませんか/ほしくないです/いました/はいけません|对方答应帮忙，前面是委婉请求。
+星|この 紙に @3 ください。|あなたの/学校の/名前を/書いて|あなたの学校の名前是完整名词短语，を后接書いて。
+星|この 部屋に @2 いけません。|くつを/はいて/入って/は|穿鞋进去用はいて入る，禁止句尾てはいけません。
+穴|ここは 赤ちゃんが ねて いる へやです。大きい 声で（　）。|話さないで ください/話して ください/話しましょう/話しますか|婴儿在睡觉，要求不要大声说话。
+話|あしたの テストでは、えんぴつと けしゴムを つかって ください。じしょは かばんに 入れて ください。つくえの 上に おいては いけません。わからない ことが ある 人は 手を あげて ください。
+問|テストの とき、じしょを どこに おきますか。|かばんの 中/つくえの 上/いすの 下/先生の つくえ|入れてください指定了收放地点。
+問|しつもんが あります。どう しますか。|手を あげます/うちに 帰ります/じしょを 見ます/となりの 人に 聞きます|わからないことがある人要举手。
+話|こうえんの おねがい~Ａ　ボールで あそぶ ところ~Ｂ　犬と さんぽする ところ~Ｃ　おべんとうを 食べる ところ~Ｄ　じてんしゃを とめる ところ
+表|自転車で 来ました。どこに 自転車を おきますか。|Ｄ/Ｃ/Ａ/Ｂ|停车区是じてんしゃをとめるところ。`)
+paper(13,`読|木の 下で *歌* を 歌います。|うた/うえ/おと/ゆめ|名词歌读うた。
+読|きょうは *頭* が いたいです。|あたま/あたら/からだ/こころ|頭读あたま，体是からだ。
+字|*くち* を あけて ください。|口/目/日/耳|口是嘴，注意与日和目的字形区别。
+字|えきで バスを *おります*。|降ります/乗ります/入ります/走ります|降りる指下车，乗る是上车。
+語|かぜで のどが（　）です。|いたい/あまい/ほそい/まるい|感冒时喉咙疼用のどが痛い。
+語|ねる 時間です。とても（　）です。|ねむい/あおい/ひろい/たかい|眠い表示困倦。
+同|きょう はじめて スキーを しました。|きのうまで スキーを した ことが ありませんでした。/毎日 スキーを します。/きのうも スキーを しました。/きょうは スキーを しませんでした。|今天第一次，所以截至昨天从没有滑过雪。
+文|早く（　）ほうが いいですよ。|ねた/ねて/ねます/ねるの|积极建议用たほうがいい。
+文|そうじを（　）あとで、うちを 出ます。|した/して/する/し|後で前接た形，与前に区分。
+文|うまに（　）ことが ありますか。|のった/のって/のり/のるの|问是否骑过马，乗る变乗った。
+文|休みの日に 川で（　）だり、魚を とったり します。|およい/およぎ/およん/およっ|泳ぐ的た形是泳いだ，加り为泳いだり。
+文|食事（　）あとで さんぽします。|の/に/は/を|名词接の後で。
+星|妹は 一人で @3 あります。|外国/へ/行った/ことが|外国へ行ったことがあります表示去过国外。
+星|土曜日は テニスを @3 します。|したり/山の/えを/かいたり|テニスをする和山のえをかく分别变たり后接します。
+穴|わたしは 先月、日本に 来ました。日本の 冬は まだ 一度も（　）。|見た ことが ありません/見て ください/見ました/見た ほうが いいです|一度も与否定呼应，强调从未体验。
+話|きのう 山に のぼりました。山の 上で おにぎりを 食べたり、しゃしんを とったり しました。山を おりた あとで、友だちと おふろに 入りました。つぎは 秋に 行きたいです。
+問|山の 上で 何を しましたか。|しゃしんを とりました/おふろに 入りました/魚を つりました/友だちを 待ちました|たり列举的活动中有拍照。
+問|いつ おふろに 入りましたか。|山を おりてから/山に のぼる 前/山の 上に いる とき/秋に 行く 前の日|おりたあとで可换成おりてから。
+話|旅行の よてい~九時　ホテルを 出る~十時　おてらを 見る~十二時　昼ごはん~二時　船に のる~四時　ホテルへ 帰る
+表|昼ごはんの あとで、ホテルに 帰る まえに 何を しますか。|船に のります/おてらを 見ます/ホテルを 出ます/昼ごはんを 食べます|十二点之后四点之前只有两点坐船。`)
+paper(14,`読|きょうは *病院* に 行きます。|びょういん/びよういん/びょうにん/びょいん|びょういん是医院。びよういん是美容院，注意拗音。
+読|これは *大切* な 手紙です。|たいせつ/だいせつ/たいきり/おおきり|大切读たいせつ，大在这里不浊化。
+字|本を *かえします*。|返します/帰ります/借ります/売ります|归还物品用返す，回家用帰る。
+字|ここに *たって* ください。|立って/待って/持って/買って|立つ变立って，待って读まって。
+語|いらない 紙を ごみばこに（　）。|すてます/ならいます/かります/およぎます|不需要的纸丢进垃圾箱，用捨てる。
+語|この 二つの かばんは 色も 大きさも（　）です。|おなじ/すぐ/いつも/たくさん|色も大きさも表示颜色和大小两者，后接相同。
+同|あしたは ここに 来なくても いいです。|あしたは 来る ひつようが ありません。/あしたは 来ては いけません。/あしたは 来て ください。/あしたは 来なければ なりません。|不用来表示没必要，保留选择权。
+文|大きい 声を（　）で ください。|出さない/出しない/出なく/出した|出す变出さない，加でください。
+文|きょうは お金を（　）ても いいです。|はらわなく/はらない/はらいなく/はらわない|払う的ない形为払わない，い换成く。
+文|あぶないですから、その 川に（　）ほうが いいです。|入らない/入れないで/入って/入らなく|告诫最好不进入，用入らないほうがいい。
+文|毎日 犬に ごはんを（　）なければ なりません。|あげ/あげる/あげて/あげた|あげる去る接なければなりません。
+文|もう 九時です。店を 閉めない（　）いけません。|と/も/に/で|ないといけません表示必须关店。
+星|あしたは ここに @2 ください。|大きい/車を/とめない/で|止める变止めない，再接でください。
+星|きょうは @3 いいです。|おべんとうを/持って/来なくて/も|持って来る变持って来ない，接なくてもいい。
+穴|学校に じしょが たくさん あります。うちから じしょを（　）。|持って 来なくても いいです/持って 来ましたか/持って 来たいですか/持って 来よう|前句说明学校有足够词典，因此不用自带。
+話|林さんへ。あしたの あさ 九時までに 店に 来て ください。白い シャツを 着て ください。ぼうしは 店に ありますから、買わなくても いいです。くろい くつは 自分で もって 来て ください。
+問|林さんが 買わなくても いい ものは 何ですか。|ぼうし/白い シャツ/くろい くつ/白い くつ|帽子店里有，因此不用买。
+問|林さんは 何を しなければ なりませんか。|黒い くつを 持って 行く/九時の あとで 店に 行く/白い くつを 買う/黒い シャツを 着る|くろいくつは自分で表明要自备黑鞋。
+話|ごみの 日~月曜日　紙~火曜日　びん~木曜日　かん~金曜日　古い ふく~あさ 八時までに 出して ください。
+表|古い 服は いつ 出しますか。|金曜日の 朝 七時/金曜日の 夜 七時/木曜日の 朝 七時/月曜日の 朝 七時|旧衣服是周五，且必须在早晨八点前。`)
+paper(15,`読|のどが かわきました。*水* を ください。|みず/みせ/みち/みみ|水读みず，注意浊音。
+読|父は *医者* です。|いしゃ/いしや/いじゃ/いっしゃ|医者的しゃ是拗音，只有一拍。
+字|*ひる* ごはんを 食べます。|昼/朝/夜/夕|昼指中午、白天。
+字|これは *えんぴつ* です。|鉛筆/電話/電車/教室|鉛筆是铅笔，ぴ是半浊音。
+語|もう 九時です。（　）帰りましょう。|そろそろ/さっき/ぜんぜん/一度も|根据时间建议行动，用そろそろ。
+語|長い 時間 待って いますが、電車が（　）来ません。|なかなか/もっと/すぐにでも/ぜひ|期待很久没来的语境，なかなか与否定呼应。
+同|さっき 兄から 電話が ありました。|少し 前に 兄から 電話が ありました。/これから 兄に 電話します。/兄は 毎朝 電話します。/兄は 一度も 電話しません。|さっき表示不久以前，から说明来电人。
+文|この スープは 少しも（　）。|あつくないです/あついです/あついでした/あつくてです|少しも后接否定，熱い变熱くない。
+文|ごはんを（　）前に、テーブルを ふきます。|食べる/食べた/食べて/食べます|前に前接辞书形。
+文|今日の じゅぎょうが（　）あとで、先生に 会います。|終わった/終わる/終わり/終わって|後で前接た形，終わる是一类。
+文|夏休みに ぜひ 海へ（　）たいです。|行き/行く/行って/行った|たい接ます形词干行き。
+文|Ａ「もう 宿題を しましたか。」Ｂ「いいえ、（　）です。」|まだ/もっと/だいたい/とても|否定回答还没有用まだです。
+星|図書館へ @2 行きます。|日本語の/本を/借り/に|借りに是目的，日本語の本是所借物品。
+星|わたしは 一度も @3 ありません。|日本の/うたを/歌った/ことが|日本のうたを歌ったことがありません。经历用たことがある。
+穴|わたしは 毎朝 六時に 起きます。でも きのうは 日曜日でしたから、八時に（　）。|起きました/起きます/起きたいです/起きませんか|でも引出昨天这个例外，时态改为过去。
+話|図書館は うちから 歩いて 三十分です。いつもは 自転車で 行きます。自転車では 十分です。今朝は 雨でしたから、バスで 行きました。バスは 十五分 かかりました。
+問|今朝、何で 行きましたか。|バス/自転車/歩いて/電車|今朝问今天早上，不能选いつも的自行车。
+問|いつもの 行き方は 今朝より 何分 はやいですか。|五分/十分/十五分/二十分|平时10分钟，今天15分钟，相差5分钟。
+話|店の 時間~パンの 店　七時から 十六時~本の 店　十時から 二十時~花の 店　九時から 十八時~くつの 店　十一時から 十九時
+表|夜 七時半に まだ あいて いる 店は どれですか。|本の 店/パンの 店/花の 店/くつの 店|晚上七点半即19点30分，只有书店开到20点。`)
+paper(16,`読|きのうは *雪* でした。|ゆき/あめ/くも/かぜ|雪读ゆき，雨是あめ。
+読|この シャツは *白い* です。|しろい/くろい/あおい/あかい|白い读しろい，黒い是くろい。
+字|朝から 雨が *ふって* います。|降って/買って/入って/待って|雨雪降落写降る，一类变降って。
+字|右の *みち* を 行きましょう。|道/週/車/門|道读みち，右の道是右边的路。
+語|へやが あついね。エアコンを（　）よ。|つける/あける/はく/しめる|开启电器用つける。开门窗才用開ける。
+語|コーヒーが にがいから、（　）を 入れた。|さとう/さら/はし/おちゃわん|苦味可加糖，砂糖读さとう。
+同|ゆうべは あまり ねなかった。|きのうの 夜は あまり ねませんでした。/きょうは よく ねました。/きのうの 朝は よく ねました。/あしたの 夜は ねません。|ゆうべ是昨晚，なかった对应ませんでした。
+文|Ａ「きのう、学校に 行った？」Ｂ「ううん、（　）。」|行かなかった/行かないだった/行くなかった/行かないでした|昨天没去用过去否定简体。
+文|この 町は 十年前は とても（　）。|しずかだった/しずかかった/しずかい/しずかだでした|静か是な形容词，过去肯定加だった。
+文|Ａ「きのうの テスト、どうだった？」Ｂ「（　）よ。」|むずかしくなかった/むずかしいだった/むずかしくないだった/むずかくなかった|難しい→難しくない→難しくなかった。
+文|きょうは 日曜日（　）から、学校は 休みだ。|だ/な/の/で|名词简体肯定接から时保留だ。
+文|Ａ「もう ごはん 食べた？」Ｂ「ううん、まだ（　）。」|食べて いない/食べて いなかったですか/食べるだった/食べたよ|まだ食べていない是还没吃的简体。
+星|きのうは @3 よ。|雨/だった/から/出かけなかった|名词过去加だった，から引出原因。
+星|いっしょに @2 行かない？|日本の/映画を/見/に|日本の映画是看的对象，見に表示出门的目的。
+穴|子どもの とき、魚は 好きじゃ なかった。でも、今は とても（　）。|好きだ/好きかった/好きくない/好きなかった|でも引出今昔变化，好き是な形容词。
+話|ゆきへ。あしたは しあいだね。あさ、学校の 前で 会おう。きのうは 八時と 言ったけど、七時半に 来てね。お昼の パンは わたしが 買うよ。飲みものは 自分で 持って 来てね。　みき
+問|あした 何時に 会いますか。|七時半/八時/八時半/七時|けど后面给出更新的约定时间。
+問|ゆきは 何を 持って 行きますか。|飲みもの/パン/おにぎり/お金だけ|面包由みき买，饮料要自己带。
+話|あしたの 天気~北の 町　朝は 雪、昼は 雨~南の 町　朝は 雨、昼は 晴れ~東の 町　一日中 雪~西の 町　朝は 晴れ、昼は 雪
+表|朝は 雪だけど、昼は 雪じゃ ない ところは どこですか。|北の 町/東の 町/南の 町/西の 町|早上下雪且中午不下雪的是北边的镇子。`)
+paper(17,`読|この 町は *自然* が ゆたかです。|しぜん/じぜん/しねん/じねん|自然读しぜん，第二个音是浊音ぜ。
+読|*今晩* は どこで ごはんを 食べますか。|こんばん/こんぱん/いまばん/こんや|今晩读こんばん。こんや写作今夜。
+字|わたしの *ゆめ* は 先生に なる ことです。|夢/雪/傘/雲|ゆめ写作夢，指梦想。雪读ゆき，雲读くも。
+字|駅の 前に 新しい *みせ* が できました。|店/屋/家/町|みせ写作店。屋作为后缀读や，如本屋。
+語|いま ９００円 あります。１０００円の 本を 買いたいですが、１００円（　）。|足りません/かかりません/あります/あまります|书价比手里的钱多100日元，差100日元用１００円足りません。あまります是有剩余。
+語|母の びょうきが よく なったと 聞いて、（　）しました。|安心/入院/しつもん/そうじ|听到妈妈好转便放心了。安心する表示放心，入院する表示住院。
+同|あしたは 用事が あります。|あしたは する ことが あります。/あしたは 一日中 ひまです。/あしたの ことは もう 忘れました。/あしたは 何も しません。|用事がある表示有事要办。ひま、何もしない都不符合原意。
+文|この へやは しずか（　）と 思います。|だ/な/の/に|静か是な形容词。引用肯定判断时保留だ，修饰部屋时才用静かな。
+文|バスが 何時に 来る（　）、教えて ください。|か/を/と/に|何時是疑问词，把“几点来”放进句中用来るか。
+文|あの 人が 学生（　）どうか 分かりません。|か/が/と/で|名词的非过去肯定形式接かどうか时去掉だ，得到学生かどうか。
+文|きのう 駅で（　）人は 兄の 友だちです。|会った/会って/会います/会いました|昨天见过的那个人，用会う的过去简体会った直接修饰人。
+文|わたしは 使い方が（　）カメラを 買いました。|かんたんな/かんたんだ/かんたんに/かんたんでの|簡単修饰名词カメラ时接な。簡単に可以修饰动作。
+星|これは @3 です。|わたしの/姉が/作った/ケーキ|わたしの姉が说明制作者，作った直接修饰ケーキ，所以第三格是作った。
+星|先生は @2 言いました。|あしたの/テストは/かんたんだ/と|あしたの修饰テスト，かんたんだ是引用的判断，と后接言いました。
+穴|あしたは 山へ 行きます。でも、雨が 降ったら 行きません。今、あしたの 天気を テレビで（　）います。|見て/見る/見た/見ない|表示此刻正在看电视上的天气预报，用見て＋います。
+話|山田さんへ~　土曜日に いっしょに 行く 本屋は、駅の 東口から 歩いて ５分です。西口にも 本屋が ありますが、そこでは ありません。１０時に 東口で 会いましょう。わたしは １０時半から うちで する ことが あるので、１０時２０分には 本屋を 出ます。~田中
+問|二人は どこで 会いますか。|駅の 東口/駅の 西口/東口の 本屋の 中/田中さんの うち|「１０時に 東口で」明确了见面的地方。书店是之后一起去的目的地。
+問|田中さんは どうして １０時２０分に 本屋を 出ますか。|うちで 用事が あるから/山田さんが 来ないから/本屋が しまるから/電車に 乗るから|「うちで する ことが あるので」说明家里有事。文中没有提到赶车或关店。
+話|【町の 日本語教室】~月曜日　１０時～１２時　会話~水曜日　１８時～２０時　漢字~土曜日　１０時～１２時　漢字~土曜日　１４時～１６時　会話~はじめての 人は １０分 前に 来て ください。
+表|リンさんは 土曜日に はじめて 会話の 勉強に 行きます。何時に 行きますか。|１３時５０分/９時５０分/１４時/１５時５０分|周六会话课14点开始，第一次去要提前10分钟，所以13点50分到。`)
+
+;
+function lines(arr){return arr.map(([j,c,kana])=>`<figure><b lang="ja">${j}</b>${kana?'<div lang="ja">'+kana+'</div>':''}<figcaption>${c}</figcaption></figure>`).join('')}
+function teach(){
+ const chapters=lectures[n]
+ let pattern=0,options='',nav='',body=''
+ chapters.forEach((s,i)=>{
+  const ix=i+1,examples=examplesFor(n,s)
+  const isPattern=s.type==='#'&&![15,16].includes(n)
+  const badge=isPattern?'句型'+('一二三四五六七八九十'[pattern++]):s.type==='+'?'补充':s.title==='六个句型对比'?'总结':num(ix)
+  const title=s.title.replace(/^补充 · /,'')
+  options+=`<option value="part${ix}">${badge}　${title}</option>`
+  nav+=`<button data-scroll="part${ix}"><b>${badge}</b>${title.split('　')[0]}</button>`
+  body+=`<section><h3 id="part${ix}" class="${s.type==='+'?'addon':''}"><span>${badge}</span><div>${title.split('　')[0]}${title.includes('　')?'<em>'+title.split('　')[1]+'</em>':''}</div></h3>
+  ${s.formula?`<div class="formula"><small>${s.type==='%'&&n!==17?'变形':'接续'}</small><b lang="ja">${s.formula}</b></div>`:''}
+  ${s.points.map(([a,b])=>`<p>${b?'<strong>'+a+'</strong>　'+b:a}</p>`).join('')}
+  ${examples.length?'<h4>例句</h4>'+lines(examples):''}
+  ${s.table.length?(s.points.length?'<h4>对照表</h4>':'')+'<div class="table"><table><tbody>'+s.table.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':''}</section>`
+ })
+ $('#content').innerHTML=`<div class="reader"><select class="jumpLesson" aria-label="本课目录"><option value="">本课目录　·　跳转到知识点</option>${options}<option value="core">课末核心例句</option></select><div class="side panel"><b>本课目录</b>${nav}<button data-scroll="core"><b>★</b>课末核心例句</button>
+ <a class="primary" href="#quiz/${n}">去练习 ${ic('arrow')}</a></div>
+ <article class="lesson panel"><div class="lessonbar"><small>第 ${num(n)} 课　/　语法课堂</small><label><input type="checkbox" id="hideKana"> 隐藏译文和解析</label></div>
+ ${body}
+ <h3 id="core">课末核心例句</h3>${lines(core[n].map(([j,c],i)=>[j,c+'<div class="focusnote">语法　'+focusNotes[n][i]+'</div>']))}
+ <a class="primary start" href="#quiz/${n}">开始随堂练习 ${ic('arrow')}</a></article></div>`
+ document.querySelectorAll('[data-scroll]').forEach(b=>b.onclick=()=>$('#'+b.dataset.scroll).scrollIntoView({behavior:'smooth'}))
+ $('.jumpLesson').onchange=e=>{if(e.target.value)$('#'+e.target.value).scrollIntoView();e.target.selectedIndex=0}
+ $('#hideKana').onchange=e=>$('.lesson').classList.toggle('hiddenKana',e.target.checked)
+}
+
+const groups={V:'文字・語彙',G:'文法',R:'読解',H:'聴解'}
+function mix(a){
+ const copy=a.slice()
+ for(let i=copy.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
+ return copy
+}
+function exercises(){return papers[n]}
+function training(){
+ const all=exercises(),box=$('#content')
+ const err=db.errors[n]??=[]
+ const saved=db.runs[n]
+ const total=all.length
+ box.innerHTML=`<div class="training"><div class="panel startBlock"><div><small>JLPT N5　/　第 ${num(n)} 课</small><h2>${total} 题随堂练习</h2><p>全日文出题，提交后查看中文解析。听力为日语合成示范。</p></div><div class="actions">
+ ${saved?`<button class="primary" data-mode="continue">${saved.i===saved.ids.length?'查看成绩':'继续第 '+(saved.i+1)+' 题'}</button>`:''}
+ <button class="${saved?'light':'primary'}" data-mode="full">${saved?'重新开始':'开始练习'} ${ic('arrow')}</button>
+ <button class="light" data-mode="wrong" ${err.length?'':'disabled'}>错题重练 · ${err.length}</button></div></div>
+ <div class="sectionHead"><h2>专项练习</h2><small>按题型练习，可随时重做</small></div>
+ <div class="choices">${Object.entries(groups).map(([k,v])=>`<button data-mode="${k}" class="panel"><div><b>${v}</b><br><small>${all.filter(x=>x.kind===k).length} 题　${db.modes[n+k]?'上次 '+db.modes[n+k]:''}</small></div>${ic('next')}</button>`).join('')}</div></div>`
+ box.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+ const mode=b.dataset.mode
+ if(mode==='continue')quiz=saved
+ else{
+ let set=mode==='full'?all:mode==='wrong'?all.filter(x=>err.includes(x.id)):all.filter(x=>x.kind===mode)
+ if(!['full','R'].includes(mode))set=mix(set)
+ quiz={mode,ids:set.map(x=>x.id),i:0,pass:[],errors:[]}
+ }
+ question()
+ })
+}
+function storeRun(){if(quiz.mode==='full')db.runs[n]=structuredClone(quiz);save()}
+
+function question(){
+ stopAudio()
+ const {mode,ids,i,pass,errors}=quiz,box=$('#content'),all=exercises()
+ const total=ids.length,x=all.find(y=>y.id===ids[i])
+ const leave='<button class="light" id="leave">もどる</button>'
+ if(!x){
+ if(mode==='full'){db.tests[n]=pass.length+'/'+total;delete db.runs[n]}
+ else if(groups[mode])db.modes[n+mode]=pass.length+'/'+total
+ save()
+ box.innerHTML=`<div class="panel quiz"><h2>答对 ${pass.length} / ${total} 题</h2><p>${errors.length?'错题已经收好，可以集中再练一次。':'这一组全部答对了！'}</p>
+ ${Object.keys(groups).map(k=>{
+ const items=all.filter(y=>y.kind===k&&ids.includes(y.id))
+ return items.length?`<div class="row">${groups[k]}<b>${items.filter(y=>pass.includes(y.id)).length} / ${items.length}</b></div>`:''
+ }).join('')}<div class="actions">${errors.length?'<button class="primary" id="repeat">只练本轮错题</button>':''}${leave}</div></div>`
+ if(errors.length)$('#repeat').onclick=()=>{quiz={mode:'wrong',ids:errors,i:0,pass:[],errors:[]};question()}
+ $('#leave').onclick=training
+ return
+ }
+ const {kind,q,ans,why,passage,word,id,request,right}=x
+ const order=word?ans:mix(ans)
+ const index=order.indexOf(right)
+ storeRun()
+ box.innerHTML=`<section lang="ja" class="panel quiz"><div class="bar"><b>N5　${groups[kind]}　 ${i+1} / ${total}</b>${leave}</div>
+ <div class="progress"><div><i style="width:${100*(i+1)/total}%"></i></div></div><p class="direction">${request}</p>
+ ${passage?`<div class="reading">${passage}</div>`:''}
+ ${word?`<button class="light replay" data-sound="${word}">${ic('sound')} もういちど 聞く</button>`:`<h2>${q}</h2>`}
+ <div class="options ${word?'audioOpts':''}">${order.map((v,j)=>`<button class="light opt"><span>${j+1}</span>${word?'':v}</button>`).join('')}</div>
+ <div class="actions"><button class="primary" id="submit" disabled>答えを 確認する</button><button class="light" id="skip">わかりません</button></div>
+ <div id="feedback" lang="zh-CN" aria-live="polite"></div></section>`
+ const buttons=[...box.querySelectorAll('.opt')]
+ let choice=-1
+ function answer(j){
+ const ok=j===index
+ ;(ok?pass:errors).push(id)
+ db.errors[n]=db.errors[n].filter(k=>k!==id)
+ if(!ok)db.errors[n].push(id)
+ if(mode==='full'){db.runs[n]=structuredClone({...quiz,i:i+1})}
+ save()
+ buttons.forEach((b,k)=>{b.disabled=true;b.classList.remove('picked');b.classList.add(k===index?'correct':k===j?'wrong':'neutral')})
+ $('.quiz .actions').hidden=true
+ $('#feedback').innerHTML=`<b>${ok?'回答正确':'已加入错题'}　·　正确答案 ${index+1}　${word?x.spoken[index]:right}</b>${word?`<p lang="ja">「${q}」<br>${x.spoken.map((a,k)=>(k+1)+'　'+a).join('<br>')}</p>`:''}<p>${why}</p><button class="primary" id="forward">${i+1===total?'查看成绩':'下一题'} ${ic('next')}</button>`
+ $('#forward').onclick=()=>{quiz.i++;question()}
+ $('#forward').scrollIntoView({block:'nearest'})
+ }
+ buttons.forEach((b,k)=>b.onclick=()=>{choice=k;buttons.forEach(el=>el.classList.toggle('picked',el===b));$('#submit').disabled=false})
+ $('#submit').onclick=()=>answer(choice)
+ $('#skip').onclick=()=>answer(-1)
+ $('#leave').onclick=()=>{stopAudio();training()}
+ if(word)play(word)
+ if(box.getBoundingClientRect().top<0)box.scrollIntoView()
+}
+
+
+;
+// Each course's recordings load independently, after the interface is usable.
+const audioClips=Object.create(null)
+const pendingAudioPacks=new Map()
+function registerPronunciationPack(clips){
+ Object.assign(audioClips,clips)
+}
+function packForWord(word){
+ const listeningMatch=/^L(\d+)-/.exec(word)
+ if(listeningMatch)return 'listen-'+listeningMatch[1].padStart(2,'0')
+ const entry=words.find(item=>item.w===word)
+ return entry?'words-'+String(entry.n).padStart(2,'0'):null
+}
+function loadAudioPack(word){
+ if(audioClips[word])return Promise.resolve(true)
+ const key=packForWord(word)
+ if(!key)return Promise.resolve(false)
+ if(pendingAudioPacks.has(key))return pendingAudioPacks.get(key)
+ const task=new Promise(resolve=>{
+  const script=document.createElement('script')
+  script.async=true
+  script.src='sounds/'+key+'.js?v=fast3'
+  script.onload=()=>resolve(true)
+  script.onerror=()=>{
+   pendingAudioPacks.delete(key)
+   script.remove()
+   resolve(false)
+  }
+  document.head.appendChild(script)
+ })
+ pendingAudioPacks.set(key,task)
+ return task
+}
+
+
+;
+const $=s=>document.querySelector(s),main=$('main'),dialog=$('dialog')
+const paths={
+ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+ star:'m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z',
+ chart:'M4 20V10m7 10V4m7 16v-7',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3h.01',
+ arrow:'M4 12h16m-6-6 6 6-6 6',next:'m9 6 6 6-6 6',prev:'m15 6-6 6 6 6',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ list:'M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2',
+ sound:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14',
+ shuffle:'M3 6h2q3 0 7 6t6 6h3m-3-3 3 3-3 3M3 18h2q2 0 4-3m5-6q2-3 4-3h3m-3-3 3 3-3 3',
+ check:'m4 12 5 5 11-11',close:'m6 6 12 12M6 18 18 6',
+ flip:'M4 10a8 8 0 0 1 14-4l2 3m0-5v5h-5M20 14a8 8 0 0 1-14 4l-2-3m0 5v-5h5',
+ file:'M14 2H5v20h14V7Zm0 0v6h5M9 12h6m-6 4h4',
+ cards:'M6 6h15v14H6zM3 16V3h14',pen:'M4 16 17 3l4 4-13 13-5 1ZM14 6l4 4'
+}
+const ic=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`
+const titles=['动词分类与基本形','ます形及相关句型','て形及相关句型 ①','て形相关句型 ②','た形及相关句型','ない形及相关句型','动词活用总结','敬体与简体','简体小句']
+const nums=titles.map((_,i)=>9+i),num=n=>String(n).padStart(2,'0'),lesson=n=>words.filter(x=>x.n===n)
+const read=()=>{try{return JSON.parse(localStorage.hanabiyori)||{}}catch{return {}}}
+const db={errors:{},runs:{},modes:{},marks:{},stars:{},sessions:{},tests:{},...read()}
+if(db.examVersion!==2){Object.assign(db,{runs:{},tests:{},modes:{},errors:{},examVersion:2})}
+let timer,player,page,n,session,back=false,quiz
+function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2200)}
+function save(){try{localStorage.hanabiyori=JSON.stringify(db)}catch{toast('浏览器未能保存进度')}}
+const active=x=>db.marks[x.w]===1,done=n=>lesson(n).filter(active).length
+function scene(n){if(n===17)return '<div class="scene seashore"></div>';const i=n-9;return `<div class="scene"><img alt="" src="assets/scenes.webp" style="left:-${(i%2)*100}%;top:${50-(Math.floor(i/2)*100+50)*1.8}%" ></div>`}
+const star=x=>`<button class="icon ${db.stars[x.w]?'gold':''}" data-star="${x.w}" aria-label="${db.stars[x.w]?'取消收藏':'收藏'}">${ic('star')}</button>`
+const sound=x=>`<button class="sound" data-sound="${x.w}" aria-label="播放${x.w}" title="${x.src}">${ic('sound')}</button>`
+const link=n=>'#cards/'+n
+function home(){
+ const last=db.last||9
+ main.innerHTML=`<section class="hero"><div class="cover"></div><div class="pattern"></div>
+ <div class="petals">${[[2,16,24],[34,15,42],[45,34,20],[38,78,65],[29,68,145],[4,88,53],[43,8,77],[48,66,140],[25,5,110]].map(([l,t,r],i)=>`<i style="left:${l}%;top:${t}%;transform:rotate(${r}deg) scale(${.45+i%3*.3})"></i>`).join('')}</div>
+ <div class="intro"><div class="eyebrow"><b>JLPT N5</b><span></span>第 09 – 17 课</div>
+ <h1>日语复习手帖</h1>
+ <p lang="ja">今日も、少しずつ。</p>
+ <a class="primary" href="${link(last)}">${db.last?'继续复习':'开始复习'} <em>·</em> 第 ${num(last)} 课 ${ic('arrow')}</a></div></section>
+ <section class="sectionHead"><h2><img src="assets/sakura.svg" alt="">课程目录</h2><small>全 ${nums.length} 课　·　${words.length} 个单词</small><div class="toggle">${['grid','list'].map((k,i)=>`<button aria-label="${i?'列表':'卡片'}视图" data-view="${i}" class="${+!!db.list===i?'selected':''}">${ic(k)}</button>`).join('')}</div></section>
+ <section class="courses ${db.list?'list':''}">${nums.map(n=>{
+ let d=done(n),len=lesson(n).length
+ return `<a class="course" href="${link(n)}">${scene(n)}<b class="num">第 ${num(n)} 课</b><div class="details"><h3>${titles[n-9]}</h3>
+ <div class="stats">${ic('cards')}${len} 个单词 <span></span>${ic('book')}${lectures[n].length} 个知识点</div>
+ <div class="progress"><div><i style="width:${d/len*100}%"></i></div>${Math.round(100*d/len)}%</div></div></a>`
+ }).join('')}</section>`
+}
+$('#search').innerHTML=ic('search')
+$('#info').innerHTML=ic('help')
+function render(){
+ stopAudio();if(dialog.open)dialog.close()
+ const parts=location.hash.slice(1).split('/')
+ page=parts[0]||'home'; n=Number(parts[1])
+ if(!['stars','history'].includes(page)&&!nums.includes(n))page='home'
+ if(!['stars','history','home','notes','quiz','cards'].includes(page))page='cards'
+ $('nav').innerHTML=[['home','book','复习首页'],['stars','star','单词收藏'],['history','chart','学习记录']].map(([id,k,t])=>`<a class="${page===id?'on':''}" href="#${id}">${ic(k)}${t}</a>`).join('')
+ if(page==='home')home()
+ else if(page==='stars')favorites()
+ else if(page==='history')historyPage()
+ else{
+ db.last=n;save()
+ main.innerHTML=`<div class="crumb"><a href="#home">${ic('prev')}课程目录</a></div>
+ <div class="chapter"><div class="thumb">${scene(n)}</div><div><small>第 ${num(n)} 课</small><h2>${titles[n-9]}</h2></div><select id="chapter" aria-label="切换课程">${nums.map(i=>`<option value="${i}" ${i===n?'selected':''}>第 ${num(i)} 课</option>`).join('')}</select></div>
+ <div class="tabs">${[['cards','cards','单词卡'],['notes','book','语法课堂'],['quiz','pen','随堂练习']].map(([id,k,t])=>`<a href="#${id}/${n}" class="${page===id?'on':''}">${ic(k)}${t}</a>`).join('')}</div><section id="content"></section>`
+ $('#chapter').onchange=e=>location.hash=page+'/'+e.target.value
+ if(page==='notes')teach()
+ else if(page==='quiz')training()
+ else{session=db.sessions[n];if(!session)newDeck('all');else card()}
+ }
+ window.scrollTo(0,0)
+}
+window.onhashchange=render
+
+const filters={all:'全部单词',class:'课堂词',extra:'课后词',again:'待复习',star:'已收藏'}
+function pool(f){return (n==='stars'?words.filter(x=>db.stars[x.w]):lesson(n)).filter(x=>({all:true,class:!x.after,extra:x.after,again:db.marks[x.w]===-1,star:db.stars[x.w]})[f]).map(x=>x.w)}
+function newDeck(f,random=false){
+ let a=pool(f)
+ if(random){const first=session?.a[session.i]??a[0];a=mix(a);if(a.length>1&&a[0]===first){const j=1+Math.floor(Math.random()*(a.length-1));[a[0],a[j]]=[a[j],a[0]]}}
+ db.sessions[n]=session={f,random,a,i:0};save();card()
+}
+function card(show=false){
+ back=show
+ const {a,i,f,random}=session,len=a.length,x=words.find(x=>x.w===a[i])
+ if(player && player.dataset.word!==x?.w)stopAudio()
+ const btn=(act,k,t)=>`<button class="light" data-do="${act}">${ic(k)}${t}</button>`
+ $('#content').innerHTML=`<div class="study"><div class="bar"><select aria-label="选择词组" id="scope">${Object.keys(filters).filter(k=>n!=='stars'||['all','again'].includes(k)).map(key=>`<option value="${key}" ${f===key?'selected':''}>${filters[key]} · ${pool(key).length}</option>`).join('')}</select>
+ ${random?btn('order','list','恢复顺序'):''}${btn('shuffle','shuffle',random?'重新打乱':'打乱顺序')}</div>
+ ${x?`<div class="flash ${back?'flipped':''}"><div class="bar"><small>${n==='stars'?'第 '+num(x.n)+' 课':x.after?'课后练习':'课堂单词'}　${i+1} / ${len}</small>${db.marks[x.w]?`<small>${active(x)?'已掌握':'待复习'}</small>`:''}${star(x)}</div>
+ <button class="face" data-do="flip" aria-label="翻转卡片"><strong lang="ja">${x.w}</strong>
+ ${back?`<div class="kana" lang="ja">${x.r}　<b>${x.t}</b></div><div class="meaning"><small>${x.pos}</small>${x.m}</div>
+ <div class="example"><div lang="ja">${x.j}</div><span>${x.c}</span></div>${x.w==='段階'?'<small>易混词　階段（かいだん）才是楼梯。</small>':''}`:'<span class="flipHint">'+ic('flip')+' 点击翻面查看释义</span>'}</button>
+ <div class="listen">${sound(x)}<span class="audio-status" data-audio-status="${x.w}" role="status">${player?.dataset.word===x.w&&!player.paused&&!player.ended?'播放中…':'播放发音'}</span>${back?`<small>${x.src}</small>`:''}</div></div>
+ <div class="controls"><button data-do="prev" aria-label="上一个" ${i===0?'disabled':''}>${ic('prev')}</button>
+ <button class="retry" data-do="again">${ic('flip')}再复习</button><button class="primary" data-do="yes">${ic('check')}已掌握</button><button data-do="next" aria-label="下一个">${ic('next')}</button></div>
+ <p class="hint">← → 切换单词　 ·　 空格翻面　 ·　 R 播放读音</p>`:
+ `<div class="panel empty"><h2>${len?'本轮结束':'这组还没有单词'}</h2><p>已掌握 ${pool('all').filter(w=>db.marks[w]===1).length} / ${pool('all').length}　 ·　 待复习 ${pool('again').length}</p>
+ ${btn('restart','cards','复习全部')}${pool('again').length?btn('weak','flip','复习薄弱词'):''}${len?btn('prev','prev','返回上一张'):''}</div>`}</div>`
+ $('#scope').onchange=e=>newDeck(e.target.value,random)
+ if(x)loadAudioPack(x.w)
+}
+function action(k){
+ const {a,i,f,random}=session
+ if(k==='shuffle')return newDeck(f,true)
+ if(k==='order')return newDeck(f)
+ if(k==='restart'||k==='weak')return newDeck(k==='restart'?'all':'again',random)
+ if(k==='flip')return a[i]&&card(!back)
+ if(k==='yes'||k==='again')db.marks[a[i]]=k==='yes'?1:-1
+ session.i=Math.max(0,Math.min(a.length,i+(k==='prev'?-1:1)));save();card()
+}
+function audioStatus(word,message,playing=false){
+ document.querySelectorAll('[data-audio-status]').forEach(label=>{
+  if(label.dataset.audioStatus===word)label.textContent=message
+ })
+ document.querySelectorAll('[data-sound]').forEach(button=>{
+  if(button.dataset.sound===word)button.classList.toggle('playing',playing)
+ })
+}
+function stopAudio(){
+ const previous=player
+ player=null
+ if(previous){
+  previous.pause()
+  audioStatus(previous.dataset.word,'播放发音')
+ }
+}
+function play(w){
+ if(!w)return
+ stopAudio()
+ const audio=new Audio()
+ audio.dataset.word=w
+ audio.preload='auto'
+ player=audio
+ let version=0,began=false,usingPack=false,networkFailed=false,packFailed=false
+ const status=(message,playing=false)=>{if(player===audio)audioStatus(w,message,playing)}
+ function reportFailure(){
+  status('加载失败，请重试')
+  toast('音频加载失败，请再点一次')
+ }
+ function start(source,embedded){
+  if(player!==audio||began)return
+  const attempt=++version
+  usingPack=embedded
+  audio.src=source
+  status('正在准备…')
+  audio.play().catch(error=>{
+   if(player!==audio||attempt!==version||error.name==='AbortError')return
+   if(error.name==='NotAllowedError'){
+    status('请再点一次喇叭')
+    return
+   }
+   if(!embedded&&!packFailed){
+    networkFailed=true
+    status('正在加载本课音频…')
+    return
+   }
+   reportFailure()
+  })
+ }
+ audio.addEventListener('playing',()=>{began=true;status('播放中…',true)})
+ audio.addEventListener('waiting',()=>status('正在加载…'))
+ audio.addEventListener('ended',()=>status('再听一次'))
+ if(audioClips[w]){
+  start(audioClips[w],true)
+ }else{
+  // Start the tiny individual file in the user's tap, and also prepare
+  // the course pack for this and later cards.
+  start('audio/'+encodeURIComponent(w)+'.mp3?v=fast3',false)
+  loadAudioPack(w).then(ready=>{
+   if(player!==audio||began||usingPack)return
+   if(ready&&audioClips[w])start(audioClips[w],true)
+   else{
+    packFailed=true
+    if(networkFailed)reportFailure()
+   }
+  })
+ }
+ setTimeout(()=>{
+  if(player===audio&&!began)status('加载较慢，请稍等或重试')
+ },6500)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ const d=b.dataset
+ if(d.view!=null){db.list=d.view==='1';save();home()}
+ if(d.do)action(d.do)
+ if(d.sound)play(d.sound)
+ if(d.star){
+ db.stars[d.star]=!db.stars[d.star];save()
+ document.querySelectorAll('[data-star]').forEach(el=>{if(el.dataset.star===d.star)el.outerHTML=star({w:d.star})})
+ syncStars(d.star)
+ if(page==='stars')favorites()
+ else if(page==='cards'&&session.f==='star')card()
+ else if(page==='cards')$('#scope option[value=star]').textContent='已收藏 · '+pool('star').length
+ }
+})
+document.onkeydown=e=>{
+ if(!['cards','stars'].includes(page)||!session||dialog.open||e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return
+ const op={ArrowLeft:'prev',ArrowRight:'next',' ':'flip'}[e.key]
+ if(op){e.preventDefault();action(op)}
+ if(e.key.toLowerCase()==='r')play(session.a[session.i])
+}
+function syncStars(w){
+ for(const [key,s] of Object.entries(db.sessions)){
+ if(key!=='stars'&&s.f!=='star')continue
+ if(key!=='stars'&&!lesson(+key).some(x=>x.w===w))continue
+ const at=s.a.indexOf(w)
+ if(!db.stars[w]&&at>=0){
+ s.a.splice(at,1)
+ if(at<s.i)s.i--
+ if(s.i>=s.a.length)s.i=Math.max(0,s.a.length-1)
+ }else if(db.stars[w]&&at<0&&(s.f!=='again'||db.marks[w]===-1)){
+ const current=s.a[s.i]
+ s.a.push(w)
+ if(!s.random)s.a.sort((a,b)=>words.findIndex(x=>x.w===a)-words.findIndex(x=>x.w===b))
+ if(current)s.i=s.a.indexOf(current)
+ }
+ }
+ save()
+}
+function favorites(){
+ n='stars'
+ const count=pool('all').length
+ main.innerHTML=`<div class="sectionHead"><h2>${ic('star')}单词收藏</h2><small>跨课复习 · ${count} 个单词</small></div><section id="content"></section>`
+ session=db.sessions.stars
+ if(!count){
+ session=null;delete db.sessions.stars;save()
+ $('#content').innerHTML='<div class="panel empty"><h2>还没有收藏单词</h2><p>点击单词卡右上角的星星，就能在这里一起复习。</p><a class="primary" href="#home">去选课</a></div>'
+ }else if(!session||!session.a.length)newDeck('all')
+ else card()
+}
+function historyPage(){
+ const count=words.filter(active).length
+ main.innerHTML=`<h2>${ic('chart')}学习记录</h2>
+ <div class="metrics">${[['已掌握',count],['待复习',words.filter(x=>db.marks[x.w]===-1).length],['未标记',words.filter(x=>!db.marks[x.w]).length]].map(([title,value])=>`<div class="panel"><small>${title}</small><h2>${value}</h2></div>`).join('')}</div>
+ ${nums.map(i=>`<a class="panel row" href="${link(i)}"><div class="thumb">${scene(i)}</div><div><small>第 ${num(i)} 课</small><h3>${titles[i-9]}</h3></div><div><b>已掌握 ${done(i)} / ${lesson(i).length}</b><br><small>${db.tests[i]===undefined?'尚未练习':'最近练习 '+db.tests[i]}</small></div>${ic('next')}</a>`).join('')}<p class="hint">学习进度只保存在当前浏览器。</p>`
+}
+function popup(title,body){
+ $('.dlg').innerHTML=`<div class="bar"><h2>${title}</h2><button class="icon" id="close" aria-label="关闭">${ic('close')}</button></div>${body}`
+ $('#close').onclick=()=>dialog.close()
+ dialog.showModal()
+}
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+$('#search').onclick=()=>{
+ popup('查找单词','<input id="query" type="search" placeholder="输入日文、假名或中文" aria-label="查找单词"><div id="results"></div>')
+ const field=$('#query')
+ field.focus()
+ field.oninput=()=>{
+ const term=field.value.trim()
+ const hits=term?words.filter(x=>[x.w,x.r,x.m].some(v=>v.includes(term))):[]
+ $('#results').innerHTML=hits.map(x=>`<div class="row"><button class="jump" data-jump="${x.w}"><b>${x.w}</b><small>第 ${num(x.n)} 课 · ${x.m}</small></button>${sound(x)}${star(x)}</div>`).join('')||(term?'<p>没有找到匹配的单词</p>':'')
+ document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
+ const x=words.find(y=>y.w===b.dataset.jump)
+ const a=lesson(x.n).map(y=>y.w)
+ db.sessions[x.n]={a,i:a.indexOf(x.w),f:'all',random:false};save()
+ if(location.hash===link(x.n))render();else location.hash=link(x.n)
+ })
+ }
+}
+$('#info').onclick=()=>popup('复习指南',`<p>点卡片或按空格翻面，左右方向键换词，R 键重听。点击星星收藏单词，再到「单词收藏」跨课复习。</p>
+ <p>「再复习」会将词加入本课待复习组。「已掌握」会更新课程进度。打乱只改变当前组的顺序，浏览器会保存进度。</p>
+ <h3>音调怎么看？</h3><p>⓪ 是平板型，后接助词时不降。① 表示在第一拍后下降，② 表示在第二拍后下降，以此类推。并列数字表示多种读法。小っ、ん、长音各占一拍，きゅ等拗音算一拍。</p>
+ <h3>发音来源</h3><p>音调主要沿用课堂标注。「いっしょに」按一緒标注，「気が付く」分词标示。词典示范的音调可能与卡背的某个变体不同。</p>
+ <p>184 段来自 <a href="https://jisho.org/" target="_blank">Jisho</a>，17 段来自东京大学 <a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/chi/pages/home" target="_blank">OJAD</a>，65 段为 Google 日语合成示范。卡背标注各词来源。仅供个人复习。</p>`)
+render()
+
+</script>
 </body></html>

@@ -20,11 +20,11 @@ nav{height:100%;gap:44px}nav a,.tabs a{height:100%;color:#626579;position:relati
 .on{color:var(--pink);font-weight:650}
 .on:after{content:'';position:absolute;bottom:0;width:80%;left:10%;height:3px;background:#fa859a;border-radius:5px}
 .tools{gap:19px;font-size:18px}.tools button{padding:3px}
-.avatar{border-radius:50%;background:url(assets/avatar.png) 36% 45% / 151% auto;width:39px;height:39px;box-shadow:0 0 0 3px #ffe6ed}
+.avatar{border-radius:50%;background:url(assets/avatar.webp) 36% 45% / 151% auto;width:39px;height:39px;box-shadow:0 0 0 3px #ffe6ed}
 main{padding:30px 0 70px}
 .hero{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(112deg,#ffe2e8,#fff4f2 33%,#fed1de 57%);box-shadow:var(--shadow);isolation:isolate}
 .cover,.pattern,.petals{position:absolute;inset:0;z-index:-1}
-.cover{left:40%;background:url(assets/cover.png) center 26%/cover no-repeat;mask-image:linear-gradient(96deg,transparent 6%,#0003 14%,black 36%)}
+.cover{left:40%;background:url(assets/cover.webp) center 26%/cover no-repeat;mask-image:linear-gradient(96deg,transparent 6%,#0003 14%,black 36%)}
 .pattern{opacity:.55;background:radial-gradient(circle at 50% 100%,transparent 18%,white 19% 21%,transparent 22% 34%,white 35% 37%,transparent 38% 51%,white 52% 54%,transparent 55% 68%,white 69% 71%,transparent 72%) 0 0 /46px 23px;mask-image:radial-gradient(ellipse 50% 45% at 13% 108%,black,transparent)}
 .petals i{position:absolute;width:14px;height:23px;border-radius:90% 0 90% 20%;background:linear-gradient(#f58ea9,#ffc4d2);opacity:.75}
 .intro{padding:40px 5.3% 43px}
