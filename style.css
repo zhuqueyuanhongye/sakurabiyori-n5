@@ -188,3 +188,7 @@ main{padding:18px 0 45px}.hero{border-radius:19px}.intro{padding:185px 20px 20px
 .reader .jumpLesson{display:block;width:100%;margin-bottom:10px;position:sticky;top:6px;z-index:4;background:#fff7f9;border:1px solid #f1d7de;color:#9a3655;border-radius:11px;padding:10px 14px;box-shadow:var(--shadow)}
 .lesson h3{scroll-margin-top:60px}
 }
+
+.audio-status{font-size:14px;color:#a63d58;min-width:6em;text-align:left;cursor:default}
+.sound.playing{background:#ffdbe5!important;color:#af3456;box-shadow:0 0 0 3px #ffedf3}
+@media(max-width:700px){.listen{flex-wrap:wrap;gap:8px}.audio-status{font-size:13px}}

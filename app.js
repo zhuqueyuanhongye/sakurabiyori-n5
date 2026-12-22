@@ -79,8 +79,9 @@ function newDeck(f,random=false){
  db.sessions[n]=session={f,random,a,i:0};save();card()
 }
 function card(show=false){
- back=show;player?.pause()
+ back=show
  const {a,i,f,random}=session,len=a.length,x=words.find(x=>x.w===a[i])
+ if(player && player.dataset.word!==x?.w)player.pause()
  const btn=(act,k,t)=>`<button class="light" data-do="${act}">${ic(k)}${t}</button>`
  $('#content').innerHTML=`<div class="study"><div class="bar"><select aria-label="选择词组" id="scope">${Object.keys(filters).filter(k=>n!=='stars'||['all','again'].includes(k)).map(key=>`<option value="${key}" ${f===key?'selected':''}>${filters[key]} · ${pool(key).length}</option>`).join('')}</select>
  ${random?btn('order','list','恢复顺序'):''}${btn('shuffle','shuffle',random?'重新打乱':'打乱顺序')}</div>
@@ -88,7 +89,7 @@ function card(show=false){
  <button class="face" data-do="flip" aria-label="翻转卡片"><strong lang="ja">${x.w}</strong>
  ${back?`<div class="kana" lang="ja">${x.r}　<b>${x.t}</b></div><div class="meaning"><small>${x.pos}</small>${x.m}</div>
  <div class="example"><div lang="ja">${x.j}</div><span>${x.c}</span></div>${x.w==='段階'?'<small>易混词　階段（かいだん）才是楼梯。</small>':''}`:'<span class="flipHint">'+ic('flip')+' 点击翻面查看释义</span>'}</button>
- <div class="listen">${sound(x)}${back?`<small>${x.src}</small>`:''}</div></div>
+ <div class="listen">${sound(x)}<span class="audio-status" data-audio-status="${x.w}" role="status">${player?.dataset.word===x.w&&!player.paused&&!player.ended?'播放中…':'播放发音'}</span>${back?`<small>${x.src}</small>`:''}</div></div>
  <div class="controls"><button data-do="prev" aria-label="上一个" ${i===0?'disabled':''}>${ic('prev')}</button>
  <button class="retry" data-do="again">${ic('flip')}再复习</button><button class="primary" data-do="yes">${ic('check')}已掌握</button><button data-do="next" aria-label="下一个">${ic('next')}</button></div>
  <p class="hint">← → 切换单词　 ·　 空格翻面　 ·　 R 播放读音</p>`:
@@ -105,9 +106,33 @@ function action(k){
  if(k==='yes'||k==='again')db.marks[a[i]]=k==='yes'?1:-1
  session.i=Math.max(0,Math.min(a.length,i+(k==='prev'?-1:1)));save();card()
 }
+function audioStatus(word,message,playing=false){
+ document.querySelectorAll('[data-audio-status]').forEach(label=>{
+  if(label.dataset.audioStatus===word)label.textContent=message
+ })
+ document.querySelectorAll('[data-sound]').forEach(button=>{
+  if(button.dataset.sound===word)button.classList.toggle('playing',playing)
+ })
+}
 function play(w){
  if(!w)return
- player?.pause();player=new Audio('audio/'+w+'.mp3');player.play().catch(e=>{if(e.name!=='AbortError')toast('未能播放，请检查音频文件')})
+ player?.pause()
+ const recording=typeof pronunciationAudio==='object'?pronunciationAudio[w]:null
+ const audio=new Audio(recording||'audio/'+encodeURIComponent(w)+'.mp3')
+ audio.dataset.word=w
+ audio.preload='auto'
+ player=audio
+ audioStatus(w,'正在准备…')
+ audio.addEventListener('playing',()=>{if(player===audio)audioStatus(w,'播放中…',true)})
+ audio.addEventListener('waiting',()=>{if(player===audio&&!audio.paused)audioStatus(w,'正在加载…')})
+ audio.addEventListener('ended',()=>{if(player===audio)audioStatus(w,'再听一次')})
+ audio.addEventListener('pause',()=>{if(player===audio&&!audio.ended)audioStatus(w,'播放发音')})
+ audio.play().catch(error=>{
+  if(player!==audio||error.name==='AbortError')return
+  const message=error.name==='NotAllowedError'?'请再点一次喇叭':'播放失败，请重试'
+  audioStatus(w,message)
+  toast(message)
+ })
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return
