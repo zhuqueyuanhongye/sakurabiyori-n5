@@ -78,6 +78,42 @@ function newDeck(f,random=false){
  if(random){const first=session?.a[session.i]??a[0];a=mix(a);if(a.length>1&&a[0]===first){const j=1+Math.floor(Math.random()*(a.length-1));[a[0],a[j]]=[a[j],a[0]]}}
  db.sessions[n]=session={f,random,a,i:0};save();card()
 }
+// Each ending gives the ます, て, ない and た forms, in that order.
+const godanEndings={
+ う:['います','って','わない','った'],
+ く:['きます','いて','かない','いた'],
+ ぐ:['ぎます','いで','がない','いだ'],
+ す:['します','して','さない','した'],
+ つ:['ちます','って','たない','った'],
+ ぬ:['にます','んで','なない','んだ'],
+ ぶ:['びます','んで','ばない','んだ'],
+ む:['みます','んで','まない','んだ'],
+ る:['ります','って','らない','った']
+}
+function verbForms(entry){
+ if(!entry.pos.includes('动词'))return ''
+ const isSuruNoun=entry.pos==='名词・する动词'
+ const base=entry.w+(isSuruNoun?'する':'')
+ const reading=entry.r+(isSuruNoun?'する':'')
+ let suffix=base.slice(-1)
+ let endings
+ if(entry.pos==='一类动词'){
+  endings=godanEndings[suffix]
+ }else if(entry.pos==='二类动词'){
+  endings=['ます','て','ない','た']
+ }else{
+  suffix='する'
+  endings=['します','して','しない','した']
+ }
+ const stem=base.slice(0,-suffix.length)
+ const kanaStem=reading.slice(0,-suffix.length)
+ const labels=['原形','ます形','て形','ない形','た形']
+ const rows=[suffix,...endings].map((ending,index)=>{
+  const kana=kanaStem===stem?'':`<span class="form-kana" lang="ja">${kanaStem}${ending}</span>`
+  return `<span class="form-row"><span class="form-label">${labels[index]}</span><span class="form-word" lang="ja">${stem}<b>${ending}</b></span>${kana}</span>`
+ })
+ return `<span class="verb-forms" aria-label="动词活用">${rows.join('')}</span>`
+}
 function card(show=false){
  back=show
  const {a,i,f,random}=session,len=a.length,x=words.find(x=>x.w===a[i])
@@ -88,6 +124,7 @@ function card(show=false){
  ${x?`<div class="flash ${back?'flipped':''}"><div class="bar"><small>${n==='stars'?'第 '+num(x.n)+' 课':x.after?'课后练习':'课堂单词'}　${i+1} / ${len}</small>${db.marks[x.w]?`<small>${active(x)?'已掌握':'待复习'}</small>`:''}${star(x)}</div>
  <button class="face" data-do="flip" aria-label="翻转卡片"><strong lang="ja">${x.w}</strong>
  ${back?`<div class="kana" lang="ja">${x.r}　<b>${x.t}</b></div><div class="meaning"><small>${x.pos}</small>${x.m}</div>
+ ${verbForms(x)}
  <div class="example"><div lang="ja">${x.j}</div><span>${x.c}</span></div>${x.w==='段階'?'<small>易混词　階段（かいだん）才是楼梯。</small>':''}`:'<span class="flipHint">'+ic('flip')+' 点击翻面查看释义</span>'}</button>
  <div class="listen">${sound(x)}<span class="audio-status" data-audio-status="${x.w}" role="status">${player?.dataset.word===x.w&&!player.paused&&!player.ended?'播放中…':'播放发音'}</span>${back?`<small>${x.src}</small>`:''}</div></div>
  <div class="controls"><button data-do="prev" aria-label="上一个" ${i===0?'disabled':''}>${ic('prev')}</button>
