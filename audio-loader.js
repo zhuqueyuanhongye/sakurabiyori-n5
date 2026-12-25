@@ -9,10 +9,10 @@ function packForWord(word){
  if(verbMatch)return verbMatch[1]
  const listeningMatch=/^L(\d+)-(\d+)$/.exec(word)
  if(listeningMatch)return 'listen-'+listeningMatch[1].padStart(2,'0')+'-'+listeningMatch[2]
- const entry=words.find(item=>item.w===word)
+ const entry=words.find(item=>wordId(item)===word)
  if(!entry)return null
  const group=words.filter(item=>item.n===entry.n)
- const index=group.findIndex(item=>item.w===word)
+ const index=group.findIndex(item=>wordId(item)===word)
  return 'words-'+String(entry.n).padStart(2,'0')+'-'+String(Math.floor(index/5)+1).padStart(2,'0')
 }
 function loadAudioPack(word){
